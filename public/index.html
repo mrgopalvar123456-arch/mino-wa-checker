@@ -59,12 +59,12 @@
     /* ==================== SLEEK SAAS HEADER ==================== */
     .topbar {
       position: sticky; top: 0; z-index: 50; height: 64px;
-      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 20px; gap: 12px;
+      padding: 0 18px; gap: 12px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .menu-btn {
       width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
       background: var(--surface); border: 1px solid var(--line); color: var(--ink);
@@ -73,7 +73,7 @@
     }
     .menu-btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
     .brand-mark {
       width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
       background: var(--emerald-dark); color: #fff; font-weight: 800; font-size: 0.85rem;
@@ -82,39 +82,56 @@
     }
     .brand-text { min-width: 0; }
     .brand-name {
-      font-size: 0.96rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      font-size: 0.94rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 240px;
     }
     .brand-meta {
       font-size: 0.72rem; font-weight: 600; color: var(--ink-3);
-      display: flex; align-items: center; gap: 6px; margin-top: 1px;
+      display: flex; align-items: center; gap: 7px; margin-top: 2px;
     }
     .pulse-indicator {
-      position: relative; width: 8px; height: 8px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      position: relative; width: 8px; height: 8px; margin-left: 2px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
     .dot {
       width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: block;
     }
     .dot::after {
       content: ""; position: absolute; inset: -3px; border-radius: 50%;
-      background: currentColor; opacity: 0.35; animation: livePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+      background: currentColor; opacity: 0.3; animation: livePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
     }
     @keyframes livePing {
-      0% { transform: scale(0.8); opacity: 0.6; }
-      75%, 100% { transform: scale(1.9); opacity: 0; }
+      0% { transform: scale(0.8); opacity: 0.55; }
+      75%, 100% { transform: scale(1.8); opacity: 0; }
+    }
+
+    /* Desktop Header Navigation */
+    .top-desktop-nav {
+      display: none; align-items: center; gap: 4px;
+      background: var(--surface-2); padding: 4px; border-radius: 11px; border: 1px solid var(--line);
+    }
+    .top-nav-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      padding: 6px 13px; border-radius: 8px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; white-space: nowrap; transition: 0.14s; min-height: 32px;
+    }
+    .top-nav-btn:hover { color: var(--ink); background: rgba(255,255,255,0.65); }
+    .top-nav-btn.active { background: var(--surface); color: var(--emerald-dark); font-weight: 700; box-shadow: var(--shadow-xs); }
+    @media (min-width: 960px) {
+      body.authed .top-desktop-nav { display: flex; }
     }
 
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
     .header-pill-btn {
-      display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
-      padding: 6px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 600;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px;
+      padding: 6px 11px; border-radius: 9px; font-size: 0.78rem; font-weight: 600;
       background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
       cursor: pointer; transition: 0.15s; text-decoration: none; white-space: nowrap;
     }
     .header-pill-btn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line-strong); }
     .status-badge {
-      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
-      border: 1px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 5px;
     }
     .status-badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
     .status-badge.no { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
@@ -126,9 +143,9 @@
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; z-index: 90; width: 290px; max-width: 84vw;
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 90; width: 292px; max-width: 85vw;
       background: var(--surface); border-right: 1px solid var(--line);
-      box-shadow: 12px 0 36px rgba(15, 23, 42, 0.12);
+      box-shadow: 12px 0 36px rgba(15, 23, 42, 0.14);
       transform: translateX(-102%); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex; flex-direction: column;
     }
@@ -144,7 +161,7 @@
     .drawer-nav { padding: 8px 12px; display: grid; gap: 4px; flex: 1; overflow-y: auto; align-content: start; }
     .drawer-item {
       width: 100%; border: none; background: transparent; color: var(--ink-2);
-      padding: 10px 12px; border-radius: 10px; font-size: 0.87rem; font-weight: 600;
+      padding: 11px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
       display: flex; align-items: center; justify-content: flex-start; gap: 11px; cursor: pointer; text-align: left;
       text-decoration: none; transition: 0.14s;
     }
@@ -155,21 +172,21 @@
 
     /* ==================== MAIN SHELL ==================== */
     .shell {
-      max-width: 1280px; width: 100%; margin: 0 auto; padding: 22px 20px 44px;
-      flex: 1; display: grid; gap: 18px; align-content: start;
+      max-width: 1280px; width: 100%; margin: 0 auto; padding: 18px 18px 42px;
+      flex: 1; display: grid; gap: 16px; align-content: start;
     }
 
-    /* Intro Banner */
+    /* Compact Intro Banner */
     .intro-strip {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
-      padding: 16px 20px; box-shadow: var(--shadow-xs);
-      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+      padding: 14px 18px; box-shadow: var(--shadow-xs);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
     }
-    .intro-strip h1 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
-    .intro-strip p { margin: 3px 0 0; font-size: 0.83rem; color: var(--ink-2); max-width: 640px; line-height: 1.5; }
-    .intro-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .intro-strip h1 { margin: 0; font-size: 1.05rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .intro-strip p { margin: 3px 0 0; font-size: 0.81rem; color: var(--ink-2); max-width: 620px; line-height: 1.45; }
+    .intro-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .chip {
-      font-size: 0.74rem; font-weight: 700; padding: 5px 11px; border-radius: 8px;
+      font-size: 0.72rem; font-weight: 700; padding: 5px 10px; border-radius: 8px;
       background: var(--bg); border: 1px solid var(--line); color: var(--ink-2);
       display: inline-flex; align-items: center; gap: 5px;
     }
@@ -193,9 +210,9 @@
       background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #34D399;
     }
     .tg-auth-aside h2 {
-      margin: 14px 0 8px; font-size: 1.48rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; color: #FFFFFF;
+      margin: 14px 0 8px; font-size: 1.46rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; color: #FFFFFF;
     }
-    .tg-auth-aside p { margin: 0; font-size: 0.86rem; color: #94A3B8; line-height: 1.55; }
+    .tg-auth-aside p { margin: 0; font-size: 0.85rem; color: #94A3B8; line-height: 1.55; }
     .tg-steps { display: grid; gap: 15px; margin-top: 24px; }
     .tg-step { display: flex; gap: 12px; align-items: flex-start; }
     .tg-step-num {
@@ -289,25 +306,6 @@
       padding: 26px; box-shadow: var(--shadow-lg);
     }
 
-    /* ==================== WORKSPACE NAVIGATION ==================== */
-    .ws-nav {
-      display: flex; gap: 6px; overflow-x: auto; padding: 5px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
-      box-shadow: var(--shadow-xs);
-    }
-    .ws-tab {
-      border: none; background: transparent; color: var(--ink-2); padding: 9px 15px;
-      border-radius: 8px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
-      white-space: nowrap; transition: 0.14s; min-height: 38px; display: inline-flex; align-items: center; gap: 7px;
-    }
-    .ws-tab:hover { background: var(--surface-2); color: var(--ink); }
-    .ws-tab.active {
-      background: var(--emerald-dark); color: #fff; font-weight: 700;
-      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
-    }
-    .ws-tab.admin-tab { color: var(--bad); }
-    .ws-tab.admin-tab.active { background: var(--ink); color: #fff; }
-
     /* ==================== CARDS & LAYOUT ==================== */
     .card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
@@ -326,7 +324,6 @@
     .workspace-2col {
       display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 18px; align-items: start;
     }
-    .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
     .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
     .alert { padding: 11px 13px; border-radius: 10px; font-size: 0.83rem; font-weight: 500; margin: 10px 0; display: none; line-height: 1.45; }
@@ -347,7 +344,7 @@
     }
     .seg-btn {
       border: none; background: transparent; color: var(--ink-2); padding: 7px 13px;
-      border-radius: 7px; font-size: 0.81rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.14s; min-height: 34px;
+      border-radius: 7px; font-size: 0.8rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.14s; min-height: 34px;
     }
     .seg-btn.active { background: var(--surface); color: var(--emerald-dark); font-weight: 700; box-shadow: var(--shadow-xs); }
 
@@ -368,11 +365,20 @@
     textarea:focus { background: var(--surface); }
 
     .phone-grid { display: grid; grid-template-columns: 155px 1fr; gap: 10px; }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .flex-row { display: flex; gap: 8px; align-items: center; width: 100%; }
     .flex-row input { flex: 1; min-width: 0; }
     .flex-row button { flex-shrink: 0; }
+
+    .api-key-group { display: grid; gap: 8px; }
+    .api-key-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+    .auth-opts-list { display: flex; flex-wrap: wrap; gap: 6px; }
+    .auth-opt-chip {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
+      padding: 6px 10px; font-family: "JetBrains Mono", monospace; font-size: 0.74rem;
+      color: var(--emerald-darker); white-space: nowrap;
+    }
 
     /* ==================== BUTTONS ==================== */
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
@@ -431,13 +437,13 @@
     }
     .stat-card {
       background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
+      padding: 14px; display: flex; flex-direction: column; gap: 5px;
     }
     .stat-card.valid { background: var(--emerald-soft); border-color: var(--emerald-line); }
     .stat-card.invalid { background: var(--bad-bg); border-color: var(--bad-line); }
     .stat-top {
       display: flex; align-items: center; justify-content: space-between;
-      font-size: 0.73rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em;
+      font-size: 0.72rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em;
     }
     .stat-card.valid .stat-top { color: var(--emerald-darker); }
     .stat-card.invalid .stat-top { color: var(--bad); }
@@ -579,12 +585,7 @@
       font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
     }
 
-    /* ==================== API & ADMIN ==================== */
-    .stats-admin { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
-    .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; }
-    .stat .num { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
-    .stat .lbl { font-size: 0.71rem; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
-
+    /* ==================== API CODE BLOCKS ==================== */
     .code-dark {
       background: #0F172A; color: #F1F5F9; border-radius: 12px; padding: 14px;
       font-family: "JetBrains Mono", monospace; font-size: 0.77rem;
@@ -593,7 +594,7 @@
     .code-light {
       background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
       font-family: "JetBrains Mono", monospace; font-size: 0.77rem; color: var(--emerald-darker);
-      overflow-wrap: anywhere; word-break: break-all;
+      overflow-wrap: anywhere;
     }
     .endpoint-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--bg); }
     .method { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; margin-right: 6px; }
@@ -625,20 +626,19 @@
       .tg-auth-aside { padding: 22px; gap: 12px; }
       .tg-auth-aside h2 { font-size: 1.24rem; margin-top: 10px; }
       .tg-steps { display: none; }
-      .grid-2, .grid-equal { grid-template-columns: 1fr; }
-      .stats-admin { grid-template-columns: repeat(2, 1fr); }
+      .grid-equal { grid-template-columns: 1fr; }
     }
     @media (max-width: 640px) {
       .topbar { padding: 0 12px; height: 58px; }
+      .brand-name { max-width: 135px; font-size: 0.88rem; }
       .hide-mobile { display: none !important; }
-      .shell { padding: 14px 12px 28px; gap: 14px; }
-      .card, .intro-strip { padding: 15px; border-radius: 14px; }
+      .shell { padding: 12px 12px 28px; gap: 12px; }
+      .card, .intro-strip { padding: 14px; border-radius: 14px; }
+      .intro-strip p { display: none; }
       .tg-auth-main { padding: 18px 15px; }
       .otp-boxes { gap: 6px; }
       .otp-box { height: 46px !important; min-height: 46px !important; font-size: 1.15rem !important; }
-      .phone-grid, .row-2, .row-3, .stats-3 { grid-template-columns: 1fr; }
-      .flex-row { flex-wrap: wrap; }
-      .flex-row button { width: 100%; }
+      .phone-grid, .row-3, .stats-3 { grid-template-columns: 1fr; }
       .live-ticker-pill { display: none; }
     }
   </style>
@@ -656,7 +656,7 @@
       <div class="step-list" style="margin-bottom:16px;">
         <div class="step-item">
           <div class="step-num">1</div>
-          <div><strong>Link Your WhatsApp Device:</strong> Open the <em>Link WhatsApp</em> tab and connect via 8-digit Phone Pairing Code or QR scan. Your session stays isolated to your account.</div>
+          <div><strong>Link Your WhatsApp Device:</strong> Open <em>Link WhatsApp</em> from the menu and connect via 8-digit Phone Pairing Code or QR scan. Your session stays private and isolated.</div>
         </div>
         <div class="step-item">
           <div class="step-num">2</div>
@@ -664,7 +664,7 @@
         </div>
         <div class="step-item">
           <div class="step-num">3</div>
-          <div><strong>Real-Time USync Verification &amp; Export:</strong> Click <em>Start Checking</em> to verify WhatsApp registration at high speed, filter Active/Inactive rows, and copy or export CSV/TXT in one click.</div>
+          <div><strong>Real-Time Verification &amp; Export:</strong> Click <em>Start Checking</em> to verify WhatsApp registration instantly, filter Active/Inactive rows, and copy or export CSV/TXT in one click.</div>
         </div>
       </div>
       <div class="code-light" style="color:var(--ink-2);">
@@ -693,17 +693,6 @@
         <button type="button" class="btn-primary" id="saveModalEngineBtn" onclick="saveEngineUrl('modalEngineUrl','saveModalEngineBtn','modalErr')">Connect Engine</button>
         <button type="button" class="btn-ghost" onclick="clearEngineCookie()">Reset Override</button>
       </div>
-    </div>
-  </div>
-
-  <!-- ADMIN USER INSPECTOR MODAL -->
-  <div id="userInspectModal" class="modal-backdrop" onclick="if(event.target===this)closeInspectModal()">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0; font-size:1.05rem; font-weight:800;">User Account Inspector</h3>
-        <button class="menu-btn" onclick="closeInspectModal()" style="width:32px; height:32px;">&times;</button>
-      </div>
-      <div id="inspectBody" style="font-size:0.84rem; color:var(--ink-2);">Loading...</div>
     </div>
   </div>
 
@@ -744,15 +733,11 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
         <span>System Logs</span>
       </button>
-      <button class="drawer-item" id="dNavAdmin" onclick="navTo('admin')" style="display:none; color:var(--bad);">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        <span>Admin Control Center</span>
-      </button>
       <button class="drawer-item" onclick="closeDrawer(); openHowItWorks();">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span>How It Works</span>
       </button>
-      <button class="drawer-item" onclick="closeDrawer(); openEngineModal();">
+      <button class="drawer-item" id="dNavEngine" style="display:none;" onclick="closeDrawer(); openEngineModal();">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         <span>Engine Connection</span>
       </button>
@@ -769,10 +754,6 @@
       <button class="drawer-item" onclick="closeDrawer(); openHowItWorks();">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span>How It Works</span>
-      </button>
-      <button class="drawer-item" onclick="closeDrawer(); openEngineModal();">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        <span>Engine Connection</span>
       </button>
       <a class="drawer-item" id="drawerDevLinkGuest" href="https://t.me/NETBOLDNETMAIR0" target="_blank">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
@@ -810,13 +791,21 @@
       </div>
     </div>
 
+    <!-- Clean Desktop Navigation Inside Header -->
+    <nav class="top-desktop-nav" aria-label="Workspace Navigation">
+      <button type="button" class="top-nav-btn active" id="tNavLink" onclick="showPage('link')">Link WhatsApp</button>
+      <button type="button" class="top-nav-btn" id="tNavCheck" onclick="showPage('checker')">Fast Checker</button>
+      <button type="button" class="top-nav-btn" id="tNavApi" onclick="showPage('api')">API &amp; Docs</button>
+      <button type="button" class="top-nav-btn" id="tNavLogs" onclick="showPage('logs')">System Logs</button>
+    </nav>
+
     <div class="topbar-right">
-      <button type="button" class="header-pill-btn" onclick="openHowItWorks()">
+      <button type="button" class="header-pill-btn" onclick="openHowItWorks()" title="How it works">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         <span class="hide-mobile">How it works</span>
       </button>
-      <button type="button" class="header-pill-btn hide-mobile" id="topEngineBtn" onclick="openEngineModal()" style="display:none;">Engine Node</button>
-      <a class="header-pill-btn hide-mobile" id="navDevLink" href="https://t.me/NETBOLDNETMAIR0" target="_blank" style="color:var(--emerald-dark); border-color:var(--emerald-line); background:var(--emerald-soft);">Dev: @NETBOLDNETMAIR0</a>
+      <button type="button" class="header-pill-btn hide-mobile" id="topEngineBtn" onclick="openEngineModal()" style="display:none;">Engine</button>
+      <a class="header-pill-btn hide-mobile" id="navDevLink" href="https://t.me/NETBOLDNETMAIR0" target="_blank" style="color:var(--emerald-dark); border-color:var(--emerald-line); background:var(--emerald-soft);">Support</a>
       <span class="status-badge no" id="connBadge" style="display:none;">Not Linked</span>
     </div>
   </header>
@@ -842,10 +831,9 @@
       </div>
     </section>
 
-    <div id="maintCard" class="card" style="display:none; max-width:480px; margin:16px auto; text-align:center;">
+    <div id="maintCard" class="card" style="display:none; max-width:480px; margin:20px auto; text-align:center;">
       <h2 style="color:var(--bad); margin-top:0;">Platform Under Maintenance</h2>
-      <p style="color:var(--ink-2); font-size:0.9rem;">Public access is temporarily paused by the administrator. Please check back shortly.</p>
-      <button type="button" class="btn-secondary" onclick="showMaintAdminLogin()" style="margin-top:8px;">Administrator Login</button>
+      <p style="color:var(--ink-2); font-size:0.9rem; margin-bottom:0;">Public access is temporarily paused by the administrator. Please check back shortly.</p>
     </div>
 
     <!-- DEDICATED AUTH GATE -->
@@ -1064,15 +1052,6 @@
         </div>
       </section>
 
-      <!-- Workspace Switcher -->
-      <nav class="ws-nav" aria-label="Workspace Sections">
-        <button type="button" class="ws-tab active" id="wNavLink" onclick="showPage('link')">1. Link WhatsApp</button>
-        <button type="button" class="ws-tab" id="wNavCheck" onclick="showPage('checker')">2. Fast Checker</button>
-        <button type="button" class="ws-tab" id="wNavApi" onclick="showPage('api')">3. API &amp; Docs</button>
-        <button type="button" class="ws-tab" id="wNavLogs" onclick="showPage('logs')">4. System Logs</button>
-        <button type="button" class="ws-tab admin-tab" id="wNavAdmin" onclick="showPage('admin')" style="display:none;">Admin Panel</button>
-      </nav>
-
       <!-- PAGE 1: LINK WHATSAPP -->
       <section id="pageLink">
         <div class="card">
@@ -1090,7 +1069,7 @@
               </div>
               <div>
                 <div style="font-size:0.74rem; font-weight:800; color:var(--ok); text-transform:uppercase; letter-spacing:0.04em;">Active WhatsApp Session</div>
-                <div id="connectedMe" style="font-size:1.1rem; font-weight:800; color:var(--ink); margin-top:2px;"></div>
+                <div id="connectedMe" style="font-size:1.08rem; font-weight:800; color:var(--ink); margin-top:2px;"></div>
               </div>
             </div>
             <div class="btn-row" style="margin-top:0;">
@@ -1190,6 +1169,7 @@
                 <option value="65">Singapore (+65)</option>
                 <option value="62">Indonesia (+62)</option>
                 <option value="">International (+ Prefix in numbers)</option>
+                <option value="custom">Custom Country Code...</option>
               </select>
 
               <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 6px;">
@@ -1248,7 +1228,7 @@
                 Results &amp; Live Analytics
               </h2>
               <div style="display:flex; align-items:center; gap:8px;">
-                <span class="chip" id="stSpeedPill">Speed: <strong id="stSpeed">0/s</strong></span>
+                <span class="chip">Speed: <strong id="stSpeed">0/s</strong></span>
                 <span id="jobMsg" style="font-size:0.77rem; color:var(--emerald-dark); font-weight:700;">Ready</span>
               </div>
             </div>
@@ -1358,15 +1338,21 @@
               <h2>Private API Credentials</h2>
               <span class="chip emerald">CORS Enabled</span>
             </div>
-            <label>API Key</label>
-            <div class="flex-row">
-              <input type="text" id="apiKeyInput" readonly style="font-family:'JetBrains Mono',monospace; font-size:0.82rem;" />
-              <button type="button" class="btn-secondary" onclick="copyText('apiKeyInput')">Copy</button>
-              <button type="button" class="btn-danger" onclick="regenKey()">Regenerate</button>
+            <label for="apiKeyInput" style="margin-top:0;">API Key</label>
+            <div class="api-key-group">
+              <input type="text" id="apiKeyInput" readonly style="font-family:'JetBrains Mono',monospace; font-size:0.82rem; background:var(--bg);" />
+              <div class="api-key-actions">
+                <button type="button" class="btn-secondary" onclick="copyText('apiKeyInput')">Copy Key</button>
+                <button type="button" class="btn-danger" onclick="regenKey()">Regenerate</button>
+              </div>
             </div>
             <label>Authentication Options</label>
-            <div class="code-light">?key=YOUR_KEY &nbsp;|&nbsp; X-API-Key: YOUR_KEY &nbsp;|&nbsp; Bearer YOUR_KEY</div>
-            <label>Live API Tester</label>
+            <div class="auth-opts-list">
+              <span class="auth-opt-chip">?key=YOUR_KEY</span>
+              <span class="auth-opt-chip">X-API-Key: YOUR_KEY</span>
+              <span class="auth-opt-chip">Bearer YOUR_KEY</span>
+            </div>
+            <label for="testApiNum">Live API Tester</label>
             <div class="flex-row">
               <input type="text" id="testApiNum" value="01712345678" />
               <button type="button" class="btn-primary" onclick="testApi()">Test API</button>
@@ -1414,134 +1400,14 @@
       <!-- PAGE 4: LOGS -->
       <section id="pageLogs" style="display:none;">
         <div class="card">
-          <div class="card-head"><h2>Private System Logs</h2><span class="chip emerald">Live Sync</span></div>
-          <div id="logBox" class="code-dark" style="max-height:400px; overflow-y:auto;">Waiting for logs...</div>
-        </div>
-      </section>
-
-      <!-- PAGE 5: WEBSITE ADMIN CONTROL CENTER (OWNER ONLY) -->
-      <section id="pageAdmin" style="display:none;">
-        <div class="card" style="margin-bottom:16px;">
           <div class="card-head">
-            <h2>Web Admin Control Center</h2>
-            <div class="btn-row" style="margin-top:0;">
-              <button type="button" class="btn-secondary" onclick="loadAdminDashboard()" style="min-height:36px;">Refresh All</button>
+            <h2>Private System Logs</h2>
+            <div style="display:flex; align-items:center; gap:8px;">
+              <button type="button" class="btn-secondary btn-mini" onclick="copyEl('logBox')">Copy Logs</button>
+              <span class="chip emerald">Live Sync</span>
             </div>
           </div>
-
-          <div class="stats-admin">
-            <div class="stat"><div class="num" id="admTotalUsers">0</div><div class="lbl">Users</div></div>
-            <div class="stat"><div class="num" id="admLinkedWa" style="color:var(--ok);">0</div><div class="lbl">Linked WA</div></div>
-            <div class="stat"><div class="num" id="admActiveJobs" style="color:var(--emerald-dark);">0</div><div class="lbl">Running Jobs</div></div>
-            <div class="stat"><div class="num" id="admTotalChecks">0</div><div class="lbl">Total Checks</div></div>
-            <div class="stat"><div class="num" id="admCacheCount">0</div><div class="lbl">Cache Size</div></div>
-          </div>
-
-          <div class="seg-tabs" style="margin-bottom:0;">
-            <button type="button" class="seg-btn active" id="admSubUsersBtn" onclick="switchAdminTab('users')">All Users</button>
-            <button type="button" class="seg-btn" id="admSubActivityBtn" onclick="switchAdminTab('activity')">Live Activity</button>
-            <button type="button" class="seg-btn" id="admSubSettingsBtn" onclick="switchAdminTab('settings')">Website Settings</button>
-            <button type="button" class="seg-btn" id="admSubToolsBtn" onclick="switchAdminTab('tools')">Broadcast &amp; Tunnel</button>
-          </div>
-        </div>
-
-        <!-- Admin Tab 1: Users -->
-        <div id="admTabUsers" class="card">
-          <div class="card-head">
-            <h2>All Registered Accounts</h2>
-            <input type="text" id="admUserSearch" placeholder="Search Gmail, TG ID, @username..." oninput="renderAdminUsersTable()" style="width:240px; min-height:38px; padding:7px 11px; font-size:0.84rem;" />
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Name</th><th>Gmail</th><th>Telegram</th><th>WhatsApp</th><th>Checks</th><th>Status</th><th>Inspect</th></tr></thead>
-              <tbody id="admUsersBody">
-                <tr><td colspan="7" style="text-align:center; color:var(--ink-3); padding:24px;">Loading users...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Admin Tab 2: Live Activity -->
-        <div id="admTabActivity" class="card" style="display:none;">
-          <div class="card-head">
-            <h2>Live Platform Activity (All Users)</h2>
-            <span class="chip">Latest 60 Events</span>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>Time</th><th>User / TG ID</th><th>Action</th><th>Details</th></tr></thead>
-              <tbody id="admActivityBody">
-                <tr><td colspan="4" style="text-align:center; color:var(--ink-3); padding:24px;">Loading activity...</td></tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <!-- Admin Tab 3: Website Settings -->
-        <div id="admTabSettings" class="card" style="display:none;">
-          <div class="card-head">
-            <h2>Website Configuration &amp; Controls</h2>
-            <span class="chip emerald">Applies Live</span>
-          </div>
-          <div class="grid-equal">
-            <div>
-              <label for="admSetSiteName">Website Name</label>
-              <input type="text" id="admSetSiteName" />
-              <label for="admSetDevTg">Developer Telegram (@username)</label>
-              <input type="text" id="admSetDevTg" />
-            </div>
-            <div>
-              <label for="admSetFooter">Footer Copyright Text</label>
-              <input type="text" id="admSetFooter" />
-              <label for="admSetHeroSub">Hero Subtitle</label>
-              <input type="text" id="admSetHeroSub" />
-            </div>
-          </div>
-          <div class="grid-equal" style="margin-top:8px;">
-            <div>
-              <label for="admSetMaint">Maintenance Mode</label>
-              <select id="admSetMaint">
-                <option value="0">OFF (Public Access)</option>
-                <option value="1">ON (Locked for Users)</option>
-              </select>
-            </div>
-            <div>
-              <label for="admSetSignup">New User Signups</label>
-              <select id="admSetSignup">
-                <option value="1">OPEN (Allow Registrations)</option>
-                <option value="0">CLOSED (Disable Signups)</option>
-              </select>
-            </div>
-          </div>
-          <div class="btn-row">
-            <button type="button" class="btn-primary" onclick="saveAdminSettings()">Save Website Settings</button>
-            <button type="button" class="btn-danger" onclick="adminClearCache()">Clear Global Number Cache</button>
-          </div>
-        </div>
-
-        <!-- Admin Tab 4: Broadcast & Tunnel -->
-        <div id="admTabTools" class="card" style="display:none;">
-          <div class="grid-equal">
-            <div>
-              <h3 style="margin:0 0 8px; font-size:0.96rem;">Broadcast to All Users (Telegram)</h3>
-              <label for="admBroadcastMsg">Announcement Message (HTML supported)</label>
-              <textarea id="admBroadcastMsg" placeholder="Type announcement to deliver to all active users..." style="min-height:110px; font-family:inherit;"></textarea>
-              <div class="btn-row">
-                <button type="button" class="btn-primary" id="admBroadcastBtn" onclick="sendAdminBroadcast()">Send Broadcast</button>
-              </div>
-            </div>
-            <div>
-              <h3 style="margin:0 0 8px; font-size:0.96rem;">Optional Tunnel &amp; Engine Node</h3>
-              <label>Current Tunnel Status</label>
-              <div class="code-light" id="admTunnelStatus">Disabled (Direct Mode)</div>
-              <label>Public Tunnel URL</label>
-              <div class="code-light" id="admTunnelUrl">-</div>
-              <div class="btn-row">
-                <button type="button" class="btn-primary" onclick="adminTunnelAction('start')">Start / Restart Tunnel</button>
-                <button type="button" class="btn-danger" onclick="adminTunnelAction('stop')">Stop Tunnel</button>
-              </div>
-            </div>
-          </div>
+          <div id="logBox" class="code-dark" style="max-height:420px; overflow-y:auto;">Waiting for logs...</div>
         </div>
       </section>
     </div>
@@ -1566,8 +1432,6 @@
     let toastTimer = null;
     let initialAutoNavDone = false;
     let currentAuthMode = 'signin';
-    let adminUsersCache = [];
-    let isAdminUser = false;
     let isVercelProxy = false;
     const resultTimestamps = new Map();
 
@@ -1682,12 +1546,6 @@
       document.getElementById('tabAuthTg').classList.toggle('active', mode === 'tg');
     }
 
-    function showMaintAdminLogin() {
-      document.getElementById('maintCard').style.display = 'none';
-      document.getElementById('loginGate').style.display = 'block';
-      switchAuthMode('signin');
-    }
-
     function openDrawer() {
       document.getElementById('leftDrawer').classList.add('open');
       document.getElementById('drawerBackdrop').classList.add('open');
@@ -1705,7 +1563,6 @@
       document.getElementById('engineModal').classList.add('open');
     }
     function closeEngineModal() { document.getElementById('engineModal').classList.remove('open'); }
-    function closeInspectModal() { document.getElementById('userInspectModal').classList.remove('open'); }
 
     async function saveEngineUrl(inputId, btnId, errId) {
       const val = document.getElementById(inputId).value.trim();
@@ -1783,7 +1640,6 @@
       document.getElementById('fileLabel').textContent = f ? ('Selected file: ' + f.name) : 'Drop .txt or .csv file here, or click to browse';
     }
 
-    // Setup Drag-and-Drop Upload Zone
     (function setupDropZone() {
       const dz = document.getElementById('dropZone');
       const fi = document.getElementById('fileInput');
@@ -1821,7 +1677,6 @@
       const devHandle = s.dev_tg || '@NETBOLDNETMAIR0';
       const devUrl = 'https://t.me/' + devHandle.replace(/^@/, '');
       document.getElementById('authDevLabel').textContent = 'Support: ' + devHandle;
-      document.getElementById('navDevLink').textContent = 'Dev: ' + devHandle;
       document.getElementById('navDevLink').href = devUrl;
       document.getElementById('drawerDevLink').href = devUrl;
       document.getElementById('drawerDevLinkGuest').href = devUrl;
@@ -1863,6 +1718,7 @@
           isVercelProxy = true;
           const info = await res.json();
           document.getElementById('topEngineBtn').style.display = 'inline-flex';
+          document.getElementById('dNavEngine').style.display = 'flex';
           if (info.engine_url) document.getElementById('modalEngineUrl').value = info.engine_url;
         }
       } catch {}
@@ -1900,6 +1756,7 @@
       document.getElementById('maintCard').style.display = 'none';
       if (data.authenticated) { enterApp(); return; }
 
+      document.body.classList.remove('authed');
       document.getElementById('loginGate').style.display = 'block';
       document.getElementById('appShell').style.display = 'none';
       document.getElementById('connBadge').style.display = 'none';
@@ -2154,6 +2011,7 @@
     }
 
     function enterApp() {
+      document.body.classList.add('authed');
       document.getElementById('loginGate').style.display = 'none';
       document.getElementById('engineSetupCard').style.display = 'none';
       document.getElementById('appShell').style.display = 'grid';
@@ -2183,21 +2041,16 @@
       document.getElementById('pageChecker').style.display = name === 'checker' ? 'block' : 'none';
       document.getElementById('pageApi').style.display = name === 'api' ? 'block' : 'none';
       document.getElementById('pageLogs').style.display = name === 'logs' ? 'block' : 'none';
-      document.getElementById('pageAdmin').style.display = (name === 'admin' && isAdminUser) ? 'block' : 'none';
 
       document.getElementById('dNavLink').classList.toggle('active', name === 'link');
       document.getElementById('dNavCheck').classList.toggle('active', name === 'checker');
       document.getElementById('dNavApi').classList.toggle('active', name === 'api');
       document.getElementById('dNavLogs').classList.toggle('active', name === 'logs');
-      document.getElementById('dNavAdmin').classList.toggle('active', name === 'admin');
 
-      document.getElementById('wNavLink').classList.toggle('active', name === 'link');
-      document.getElementById('wNavCheck').classList.toggle('active', name === 'checker');
-      document.getElementById('wNavApi').classList.toggle('active', name === 'api');
-      document.getElementById('wNavLogs').classList.toggle('active', name === 'logs');
-      document.getElementById('wNavAdmin').classList.toggle('active', name === 'admin');
-
-      if (name === 'admin' && isAdminUser) loadAdminDashboard();
+      document.getElementById('tNavLink').classList.toggle('active', name === 'link');
+      document.getElementById('tNavCheck').classList.toggle('active', name === 'checker');
+      document.getElementById('tNavApi').classList.toggle('active', name === 'api');
+      document.getElementById('tNavLogs').classList.toggle('active', name === 'logs');
     }
 
     function switchLinkTab(tab) {
@@ -2321,10 +2174,6 @@
       applySiteBranding(data.settings);
       currentKey = data.api_key;
       const u = data.user;
-      isAdminUser = Boolean(u.is_admin);
-
-      document.getElementById('dNavAdmin').style.display = isAdminUser ? 'flex' : 'none';
-      document.getElementById('wNavAdmin').style.display = isAdminUser ? 'inline-flex' : 'none';
 
       const labelTxt = (u.first_name || 'User') + (u.username ? ` (@${u.username})` : ` (TG: ${u.tg_id})`);
       document.getElementById('drawerUserBadge').textContent = labelTxt;
@@ -2444,198 +2293,6 @@
       if (data.logs && data.logs.length) { logBox.textContent = data.logs.join('\n'); logBox.scrollTop = logBox.scrollHeight; }
     }
 
-    // ==================== WEB ADMIN CONTROL CENTER LOGIC ====================
-    function switchAdminTab(tab) {
-      ['users', 'activity', 'settings', 'tools'].forEach(t => {
-        document.getElementById('admTab' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tab) ? 'block' : 'none';
-        document.getElementById('admSub' + t.charAt(0).toUpperCase() + t.slice(1) + 'Btn').classList.toggle('active', t === tab);
-      });
-    }
-
-    async function loadAdminDashboard() {
-      try {
-        const res = await fetch('/api/admin/overview');
-        if (!res.ok) return;
-        const data = await res.json();
-        if (!data.ok) return;
-
-        document.getElementById('admTotalUsers').textContent = data.stats.total_users;
-        document.getElementById('admLinkedWa').textContent = data.stats.linked_wa;
-        document.getElementById('admActiveJobs').textContent = data.stats.running_jobs;
-        document.getElementById('admTotalChecks').textContent = data.stats.total_checks;
-        document.getElementById('admCacheCount').textContent = data.stats.cache_count;
-
-        adminUsersCache = data.users || [];
-        renderAdminUsersTable();
-
-        const actBody = document.getElementById('admActivityBody');
-        const logs = data.activity || [];
-        actBody.innerHTML = logs.length ? logs.map(l => {
-          const dt = new Date(l.ts * 1000).toLocaleTimeString();
-          const who = l.email || (l.username ? '@' + l.username : l.tg_id);
-          return `<tr><td>${escapeHtml(dt)}</td><td>${escapeHtml(who)}</td><td><span class="pill avail">${escapeHtml(l.action)}</span></td><td>${escapeHtml(l.details)}</td></tr>`;
-        }).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--ink-3); padding:20px;">No activity yet.</td></tr>';
-
-        const s = data.settings || {};
-        document.getElementById('admSetSiteName').value = s.site_name || '';
-        document.getElementById('admSetDevTg').value = s.dev_tg || '';
-        document.getElementById('admSetFooter').value = s.footer_text || '';
-        document.getElementById('admSetHeroSub').value = s.hero_subtitle || '';
-        document.getElementById('admSetMaint').value = s.maintenance_mode || '0';
-        document.getElementById('admSetSignup').value = s.allow_registration || '1';
-
-        document.getElementById('admTunnelStatus').textContent = data.tunnel?.status || 'Disabled (Direct Mode)';
-        document.getElementById('admTunnelUrl').textContent = data.tunnel?.url || 'Not active';
-      } catch {}
-    }
-
-    function renderAdminUsersTable() {
-      const q = (document.getElementById('admUserSearch').value || '').trim().toLowerCase();
-      const tbody = document.getElementById('admUsersBody');
-      const filtered = adminUsersCache.filter(u => {
-        if (!q) return true;
-        return [u.first_name, u.email, u.tg_id, u.username, u.wa_me].some(v => String(v || '').toLowerCase().includes(q));
-      });
-      if (!filtered.length) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--ink-3); padding:22px;">No matching users found.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = filtered.map(u => {
-        const tgLbl = (u.username ? '@' + u.username + ' ' : '') + `(${u.tg_id})`;
-        const waPill = u.wa_connected ? `<span class="pill avail">${escapeHtml(u.wa_me || 'Linked')}</span>` : '<span class="pill err">Not Linked</span>';
-        const stPill = u.is_banned ? '<span class="pill not">BANNED</span>' : '<span class="pill avail">ACTIVE</span>';
-        return `<tr>
-          <td><strong>${escapeHtml(u.first_name || 'User')}</strong></td>
-          <td>${escapeHtml(u.email || '-')}</td>
-          <td style="font-family:'JetBrains Mono',monospace;">${escapeHtml(tgLbl)}</td>
-          <td>${waPill}</td>
-          <td>${u.total_checks}</td>
-          <td>${stPill}</td>
-          <td><button type="button" class="btn-secondary btn-mini" onclick="inspectUser('${escapeHtml(u.tg_id)}')">Manage</button></td>
-        </tr>`;
-      }).join('');
-    }
-
-    async function inspectUser(tgId) {
-      document.getElementById('userInspectModal').classList.add('open');
-      const body = document.getElementById('inspectBody');
-      body.innerHTML = 'Loading user details...';
-      try {
-        const res = await fetch(`/api/admin/user/${encodeURIComponent(tgId)}`);
-        const data = await res.json();
-        if (!data.ok) { body.textContent = data.error || 'Failed to load'; return; }
-        const u = data.user;
-        body.innerHTML = `
-          <div class="code-light" style="margin-bottom:12px; color:var(--ink);">
-            <strong>Name:</strong> ${escapeHtml(u.first_name)}<br/>
-            <strong>Gmail:</strong> ${escapeHtml(u.email || 'Not set')}<br/>
-            <strong>Telegram ID:</strong> ${escapeHtml(u.tg_id)} (${u.username ? '@' + escapeHtml(u.username) : 'No username'})<br/>
-            <strong>Status:</strong> ${u.is_banned ? 'BANNED' : 'ACTIVE'}<br/>
-            <strong>WhatsApp:</strong> ${u.wa_connected ? escapeHtml(u.wa_me) : 'Not Linked'}<br/>
-            <strong>Total Checks:</strong> ${u.total_checks}<br/>
-            <strong>Current Job:</strong> ${escapeHtml(u.job_message || 'Idle')}<br/>
-            <strong>API Key:</strong> ${escapeHtml(u.api_key)}
-          </div>
-          <label for="admNewUserPw">Set New Password for User</label>
-          <div class="flex-row" style="margin-bottom:12px;">
-            <input type="text" id="admNewUserPw" placeholder="New password (min 6 chars)" />
-            <button type="button" class="btn-primary" onclick="adminSetUserPw('${escapeHtml(u.tg_id)}')">Update PW</button>
-          </div>
-          <div class="btn-row" style="margin-top:0;">
-            ${u.is_banned
-              ? `<button type="button" class="btn-primary" onclick="adminUserAction('${escapeHtml(u.tg_id)}','unban')">Unban User</button>`
-              : `<button type="button" class="btn-danger" onclick="adminUserAction('${escapeHtml(u.tg_id)}','ban')">Ban User</button>`}
-            <button type="button" class="btn-secondary" onclick="adminUserAction('${escapeHtml(u.tg_id)}','unlink_wa')">Unlink WA</button>
-            <button type="button" class="btn-ghost" onclick="adminUserAction('${escapeHtml(u.tg_id)}','unblock_otp')">Clear OTP Block</button>
-            <button type="button" class="btn-ghost" onclick="adminUserAction('${escapeHtml(u.tg_id)}','reset_key')">Reset API Key</button>
-            <button type="button" class="btn-danger" onclick="if(confirm('Delete this user permanently?')) adminUserAction('${escapeHtml(u.tg_id)}','delete')">Delete User</button>
-          </div>
-          <label style="margin-top:14px;">Recent User Logs</label>
-          <pre class="code-dark" style="max-height:140px; overflow:auto; margin:4px 0 0;">${escapeHtml((u.logs || []).join('\n') || 'No recent runtime logs.')}</pre>
-        `;
-      } catch {
-        body.textContent = 'Error loading user details.';
-      }
-    }
-
-    async function adminUserAction(tgId, action) {
-      const res = await fetch('/api/admin/user-action', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tg_id: tgId, action })
-      });
-      const data = await res.json();
-      if (data.ok) {
-        showToast(data.message || 'Action completed');
-        if (action === 'delete') closeInspectModal();
-        else inspectUser(tgId);
-        loadAdminDashboard();
-      } else {
-        showToast(data.error || 'Action failed');
-      }
-    }
-
-    async function adminSetUserPw(tgId) {
-      const pw = document.getElementById('admNewUserPw').value;
-      if (!pw || pw.length < 6) { showToast('Password must be at least 6 characters'); return; }
-      const res = await fetch('/api/admin/user-action', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tg_id: tgId, action: 'set_password', password: pw })
-      });
-      const data = await res.json();
-      showToast(data.ok ? 'Password updated!' : (data.error || 'Failed'));
-    }
-
-    async function saveAdminSettings() {
-      const payload = {
-        site_name: document.getElementById('admSetSiteName').value,
-        dev_tg: document.getElementById('admSetDevTg').value,
-        footer_text: document.getElementById('admSetFooter').value,
-        hero_subtitle: document.getElementById('admSetHeroSub').value,
-        maintenance_mode: document.getElementById('admSetMaint').value,
-        allow_registration: document.getElementById('admSetSignup').value,
-      };
-      const res = await fetch('/api/admin/settings', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload)
-      });
-      const data = await res.json();
-      if (data.ok) { showToast('Website settings saved & applied live!'); loadAdminDashboard(); }
-      else showToast(data.error || 'Failed to save');
-    }
-
-    async function adminClearCache() {
-      const res = await fetch('/api/admin/clear-cache', { method: 'POST' });
-      const data = await res.json();
-      showToast(data.ok ? 'Global number cache cleared!' : (data.error || 'Failed'));
-      loadAdminDashboard();
-    }
-
-    async function sendAdminBroadcast() {
-      const msg = document.getElementById('admBroadcastMsg').value.trim();
-      if (!msg) { showToast('Write a message first'); return; }
-      const btn = document.getElementById('admBroadcastBtn');
-      btn.disabled = true; btn.textContent = 'Sending...';
-      try {
-        const res = await fetch('/api/admin/broadcast', {
-          method: 'POST', headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: msg })
-        });
-        const data = await res.json();
-        showToast(data.ok ? `Broadcast sent to ${data.sent} users` : (data.error || 'Failed'));
-        if (data.ok) document.getElementById('admBroadcastMsg').value = '';
-      } finally { btn.disabled = false; btn.textContent = 'Send Broadcast'; }
-    }
-
-    async function adminTunnelAction(action) {
-      const res = await fetch('/api/admin/tunnel', {
-        method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action })
-      });
-      const data = await res.json();
-      showToast(data.ok ? `Tunnel ${action} triggered` : (data.error || 'Failed'));
-      setTimeout(loadAdminDashboard, 1500);
-    }
-
     function connectStream() {
       if (es) es.close();
       const dot = document.getElementById('liveDot'); const lbl = document.getElementById('liveLabel');
@@ -2673,7 +2330,7 @@
     }
 
     function copyText(id) { safeCopy(document.getElementById(id).value, 'Copied to clipboard'); }
-    function copyEl(id) { safeCopy(document.getElementById(id).textContent, 'Snippet copied to clipboard'); }
+    function copyEl(id) { safeCopy(document.getElementById(id).textContent, 'Copied to clipboard'); }
 
     async function startCheck(e) {
       e.preventDefault();
