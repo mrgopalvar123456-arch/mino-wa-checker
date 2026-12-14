@@ -6,207 +6,223 @@
   <title>MINO WhatsApp Number Checker</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f6f5f0;
-      --surface: #ffffff;
-      --surface-2: #faf9f5;
-      --surface-3: #f0eee6;
-      --ink: #18181b;
-      --ink-2: #52525b;
-      --ink-3: #71717a;
-      --line: #e5e2da;
-      --line-strong: #d3cfc4;
-      --accent: #0f766e;
-      --accent-hover: #115e59;
-      --accent-soft: #f0fdfa;
-      --accent-line: #99f6e4;
-      --tg-blue: #1d6fb8;
-      --tg-blue-hover: #175a96;
-      --tg-soft: #eff6ff;
-      --tg-line: #bfdbfe;
-      --ok: #15803d;
-      --ok-bg: #f0fdf4;
-      --ok-line: #bbf7d0;
-      --bad: #be123c;
-      --bad-bg: #fff1f2;
-      --bad-line: #fecdd3;
-      --warn: #b45309;
-      --warn-bg: #fffbeb;
-      --warn-line: #fde68a;
-      --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
-      --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.05), 0 10px 28px -10px rgba(24, 24, 27, 0.08);
-      --shadow-lg: 0 18px 44px -16px rgba(24, 24, 27, 0.14);
-      --radius: 16px;
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --surface-3: #E2E8F0;
+      --ink: #0F172A;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --line: #E2E8F0;
+      --line-strong: #CBD5E1;
+
+      --emerald: #10B981;
+      --emerald-dark: #059669;
+      --emerald-darker: #047857;
+      --emerald-soft: #ECFDF5;
+      --emerald-line: #A7F3D0;
+
+      --tg-blue: #0284C7;
+      --tg-blue-hover: #0369A1;
+      --tg-soft: #F0F9FF;
+      --tg-line: #BAE6FD;
+
+      --ok: #059669;
+      --ok-bg: #ECFDF5;
+      --ok-line: #A7F3D0;
+
+      --bad: #E11D48;
+      --bad-bg: #FFF1F2;
+      --bad-line: #FECDD3;
+
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+      --warn-line: #FDE68A;
+
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -10px rgba(15, 23, 42, 0.06);
+      --shadow-lg: 0 20px 45px -15px rgba(15, 23, 42, 0.14);
+      --radius: 14px;
     }
 
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; width: 100%; overflow-x: clip;
-      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Topbar */
+    /* ==================== SLEEK SAAS HEADER ==================== */
     .topbar {
-      position: sticky; top: 0; z-index: 50; height: 62px;
-      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+      position: sticky; top: 0; z-index: 50; height: 64px;
+      background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between;
-      padding: 0 18px; gap: 12px;
+      padding: 0 20px; gap: 12px;
     }
-    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
     .menu-btn {
-      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
       background: var(--surface); border: 1px solid var(--line); color: var(--ink);
       display: inline-flex; align-items: center; justify-content: center;
       cursor: pointer; transition: 0.15s; box-shadow: var(--shadow-xs); padding: 0;
     }
-    .menu-btn:hover { background: var(--surface-3); border-color: var(--line-strong); }
-    .menu-btn:active { transform: translateY(1px); }
+    .menu-btn:hover { background: var(--surface-2); border-color: var(--line-strong); }
 
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-mark {
-      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
-      background: var(--accent); color: #fff; font-weight: 800; font-size: 0.84rem;
-      display: flex; align-items: center; justify-content: center; letter-spacing: -0.02em;
+      width: 36px; height: 36px; border-radius: 10px; flex-shrink: 0;
+      background: var(--emerald-dark); color: #fff; font-weight: 800; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 2px 8px rgba(5, 150, 105, 0.28);
     }
     .brand-text { min-width: 0; }
     .brand-name {
-      font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+      font-size: 0.96rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
-    .brand-meta { font-size: 0.7rem; font-weight: 600; color: var(--ink-3); display: flex; align-items: center; gap: 5px; }
-    .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; display: inline-block; flex-shrink: 0; }
+    .brand-meta {
+      font-size: 0.72rem; font-weight: 600; color: var(--ink-3);
+      display: flex; align-items: center; gap: 6px; margin-top: 1px;
+    }
+    .pulse-indicator {
+      position: relative; width: 8px; height: 8px; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%; background: var(--emerald); display: block;
+    }
+    .dot::after {
+      content: ""; position: absolute; inset: -3px; border-radius: 50%;
+      background: currentColor; opacity: 0.35; animation: livePing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+    @keyframes livePing {
+      0% { transform: scale(0.8); opacity: 0.6; }
+      75%, 100% { transform: scale(1.9); opacity: 0; }
+    }
 
     .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .header-pill-btn {
+      display: inline-flex; align-items: center; gap: 6px; min-height: 36px;
+      padding: 6px 12px; border-radius: 9px; font-size: 0.78rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink-2);
+      cursor: pointer; transition: 0.15s; text-decoration: none; white-space: nowrap;
+    }
+    .header-pill-btn:hover { background: var(--surface-2); color: var(--ink); border-color: var(--line-strong); }
     .status-badge {
-      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
-      border: 1px solid transparent; white-space: nowrap;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.74rem; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap; display: inline-flex; align-items: center; gap: 6px;
     }
     .status-badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
     .status-badge.no { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
-    .dev-pill {
-      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
-      font-size: 0.74rem; font-weight: 700; color: var(--accent);
-      background: var(--accent-soft); border: 1px solid var(--accent-line);
-      padding: 6px 11px; border-radius: 9px; white-space: nowrap; transition: 0.15s;
-    }
-    .dev-pill:hover { background: #ccfbf1; }
-    .engine-pill-btn {
-      font-size: 0.72rem; font-weight: 700; padding: 6px 10px; min-height: 32px;
-      border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
-    }
 
-    /* Left Drawer */
+    /* ==================== LEFT DRAWER ==================== */
     .drawer-backdrop {
-      position: fixed; inset: 0; z-index: 80; background: rgba(24, 24, 27, 0.38);
+      position: fixed; inset: 0; z-index: 80; background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
     }
     .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-
     .drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; z-index: 90; width: 288px; max-width: 84vw;
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 90; width: 290px; max-width: 84vw;
       background: var(--surface); border-right: 1px solid var(--line);
-      box-shadow: 12px 0 36px rgba(24, 24, 27, 0.12);
+      box-shadow: 12px 0 36px rgba(15, 23, 42, 0.12);
       transform: translateX(-102%); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
       display: flex; flex-direction: column;
     }
     .drawer.open { transform: translateX(0); }
-
     .drawer-head {
       padding: 16px; border-bottom: 1px solid var(--line);
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
     .drawer-user {
       margin: 12px 14px 6px; padding: 12px; border-radius: 12px;
-      background: var(--surface-2); border: 1px solid var(--line);
+      background: var(--bg); border: 1px solid var(--line);
     }
     .drawer-nav { padding: 8px 12px; display: grid; gap: 4px; flex: 1; overflow-y: auto; align-content: start; }
     .drawer-item {
       width: 100%; border: none; background: transparent; color: var(--ink-2);
-      padding: 11px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      padding: 10px 12px; border-radius: 10px; font-size: 0.87rem; font-weight: 600;
       display: flex; align-items: center; justify-content: flex-start; gap: 11px; cursor: pointer; text-align: left;
       text-decoration: none; transition: 0.14s;
     }
-    .drawer-item:hover { background: var(--surface-3); color: var(--ink); }
-    .drawer-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .drawer-item:hover { background: var(--surface-2); color: var(--ink); }
+    .drawer-item.active { background: var(--emerald-soft); color: var(--emerald-dark); font-weight: 700; }
     .drawer-item svg { width: 18px; height: 18px; flex-shrink: 0; }
     .drawer-foot { padding: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
 
-    /* Shell */
+    /* ==================== MAIN SHELL ==================== */
     .shell {
-      max-width: 1180px; width: 100%; margin: 0 auto; padding: 20px 16px 38px;
+      max-width: 1280px; width: 100%; margin: 0 auto; padding: 22px 20px 44px;
       flex: 1; display: grid; gap: 18px; align-content: start;
     }
 
-    /* Intro Strip */
+    /* Intro Banner */
     .intro-strip {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
       padding: 16px 20px; box-shadow: var(--shadow-xs);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
     }
-    .intro-strip h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
-    .intro-strip p { margin: 3px 0 0; font-size: 0.83rem; color: var(--ink-2); max-width: 620px; line-height: 1.5; }
+    .intro-strip h1 { margin: 0; font-size: 1.12rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .intro-strip p { margin: 3px 0 0; font-size: 0.83rem; color: var(--ink-2); max-width: 640px; line-height: 1.5; }
     .intro-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
-      font-size: 0.74rem; font-weight: 700; padding: 6px 11px; border-radius: 8px;
-      background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
+      font-size: 0.74rem; font-weight: 700; padding: 5px 11px; border-radius: 8px;
+      background: var(--bg); border: 1px solid var(--line); color: var(--ink-2);
       display: inline-flex; align-items: center; gap: 5px;
     }
+    .chip.emerald { background: var(--emerald-soft); border-color: var(--emerald-line); color: var(--emerald-dark); }
 
-    /* ==================== DEDICATED AUTH GATE ==================== */
-    .tg-auth-shell { max-width: 980px; margin: 8px auto; width: 100%; }
+    /* ==================== AUTH GATE ==================== */
+    .tg-auth-shell { max-width: 980px; margin: 10px auto; width: 100%; }
     .tg-auth-grid {
       display: grid; grid-template-columns: 0.92fr 1.18fr;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
       box-shadow: var(--shadow-lg); overflow: hidden;
     }
     .tg-auth-aside {
-      background: #142b28; color: #f4f4f0; padding: 32px 28px;
+      background: #0F172A; color: #F8FAFC; padding: 34px 28px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+      border-right: 1px solid #1E293B;
     }
     .tg-aside-badge {
       display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
       padding: 6px 12px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
-      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #a7f3d0;
+      background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(16, 185, 129, 0.35); color: #34D399;
     }
     .tg-auth-aside h2 {
-      margin: 14px 0 8px; font-size: 1.46rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; color: #ffffff;
+      margin: 14px 0 8px; font-size: 1.48rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; color: #FFFFFF;
     }
-    .tg-auth-aside p { margin: 0; font-size: 0.86rem; color: #cbd5d1; line-height: 1.55; }
-    .tg-steps { display: grid; gap: 14px; margin-top: 22px; }
+    .tg-auth-aside p { margin: 0; font-size: 0.86rem; color: #94A3B8; line-height: 1.55; }
+    .tg-steps { display: grid; gap: 15px; margin-top: 24px; }
     .tg-step { display: flex; gap: 12px; align-items: flex-start; }
     .tg-step-num {
       width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
-      background: rgba(153, 246, 228, 0.14); border: 1px solid rgba(153, 246, 228, 0.28);
-      color: #99f6e4; font-size: 0.78rem; font-weight: 800;
+      background: rgba(16, 185, 129, 0.16); border: 1px solid rgba(16, 185, 129, 0.32);
+      color: #34D399; font-size: 0.78rem; font-weight: 800;
       display: flex; align-items: center; justify-content: center;
     }
-    .tg-step-title { font-size: 0.84rem; font-weight: 700; color: #ffffff; }
-    .tg-step-desc { font-size: 0.77rem; color: #b5c7c2; margin-top: 2px; line-height: 1.4; }
+    .tg-step-title { font-size: 0.85rem; font-weight: 700; color: #F8FAFC; }
+    .tg-step-desc { font-size: 0.77rem; color: #94A3B8; margin-top: 2px; line-height: 1.45; }
     .tg-aside-foot {
-      padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: #9ab3ad;
+      padding-top: 16px; border-top: 1px solid #1E293B;
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: #64748B;
     }
 
-    .tg-auth-main { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
-
+    .tg-auth-main { padding: 30px; display: flex; flex-direction: column; justify-content: center; }
     .auth-mode-tabs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
-      background: var(--surface-3); border: 1px solid var(--line);
+      background: var(--surface-2); border: 1px solid var(--line);
       padding: 4px; border-radius: 12px; margin-bottom: 18px;
     }
     .auth-mode-btn {
       border: none; background: transparent; color: var(--ink-2);
-      padding: 9px 8px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+      padding: 9px 8px; border-radius: 8px; font-size: 0.8rem; font-weight: 700;
       cursor: pointer; transition: 0.14s; min-height: 38px;
     }
-    .auth-mode-btn.active {
-      background: var(--surface); color: var(--accent); box-shadow: var(--shadow-xs);
-    }
+    .auth-mode-btn.active { background: var(--surface); color: var(--emerald-dark); box-shadow: var(--shadow-xs); }
 
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-wrap input { padding-right: 44px; }
@@ -215,13 +231,13 @@
       padding: 0 !important; background: transparent !important; color: var(--ink-3) !important;
       border-radius: 8px; border: none;
     }
-    .pw-eye:hover { color: var(--ink) !important; background: var(--surface-3) !important; }
+    .pw-eye:hover { color: var(--ink) !important; background: var(--surface-2) !important; }
 
     .tg-launch-btn {
       width: 100%; min-height: 46px; background: var(--tg-blue); color: #fff;
-      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 700;
       text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
-      box-shadow: 0 5px 15px rgba(29, 111, 184, 0.22); transition: 0.16s;
+      box-shadow: 0 4px 12px rgba(2, 132, 199, 0.22); transition: 0.16s;
     }
     .tg-launch-btn:hover { background: var(--tg-blue-hover); }
 
@@ -247,51 +263,52 @@
     .divider:not(:empty)::before { margin-right: 10px; }
     .divider:not(:empty)::after { margin-left: 10px; }
 
-    .otp-header-row {
-      display: flex; justify-content: space-between; align-items: center; margin: 12px 0 7px;
-    }
+    .otp-header-row { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 7px; }
     .otp-header-row label { margin: 0; }
     .otp-timer-badge {
-      font-size: 0.72rem; font-weight: 700; color: var(--accent);
-      background: var(--accent-soft); border: 1px solid var(--accent-line);
+      font-size: 0.72rem; font-weight: 700; color: var(--emerald-dark);
+      background: var(--emerald-soft); border: 1px solid var(--emerald-line);
       padding: 3px 9px; border-radius: 999px; display: none;
     }
     .otp-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
     .otp-box {
-      width: 100%; height: 50px !important; min-height: 50px !important;
-      padding: 0 !important; text-align: center;
-      font-family: "JetBrains Mono", monospace !important; font-size: 1.28rem !important; font-weight: 800;
-      border: 1.5px solid var(--line-strong) !important; border-radius: 11px !important;
-      background: var(--surface-2) !important; color: var(--ink); transition: 0.15s;
+      width: 100%; height: 48px !important; min-height: 48px !important; padding: 0 !important; text-align: center;
+      font-family: "JetBrains Mono", monospace !important; font-size: 1.25rem !important; font-weight: 700;
+      border: 1.5px solid var(--line-strong) !important; border-radius: 10px !important;
+      background: var(--bg) !important; color: var(--ink); transition: 0.15s;
     }
     .otp-box:focus {
-      background: #ffffff !important; border-color: var(--tg-blue) !important;
-      box-shadow: 0 0 0 3px rgba(29, 111, 184, 0.15) !important; transform: translateY(-1px);
+      background: #ffffff !important; border-color: var(--emerald-dark) !important;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16) !important;
     }
-    .otp-box.filled { background: #ffffff !important; border-color: var(--accent) !important; }
+    .otp-box.filled { background: #ffffff !important; border-color: var(--emerald) !important; }
 
     .setup-card {
-      max-width: 560px; margin: 16px auto; width: 100%;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-      padding: 24px; box-shadow: var(--shadow-lg);
+      max-width: 560px; margin: 20px auto; width: 100%;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 26px; box-shadow: var(--shadow-lg);
     }
 
-    /* ==================== WORKSPACE & ANIMATIONS ==================== */
+    /* ==================== WORKSPACE NAVIGATION ==================== */
     .ws-nav {
       display: flex; gap: 6px; overflow-x: auto; padding: 5px;
-      background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
       box-shadow: var(--shadow-xs);
     }
     .ws-tab {
-      border: none; background: transparent; color: var(--ink-2); padding: 9px 14px;
-      border-radius: 9px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
-      white-space: nowrap; transition: 0.14s; min-height: 38px;
+      border: none; background: transparent; color: var(--ink-2); padding: 9px 15px;
+      border-radius: 8px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: 0.14s; min-height: 38px; display: inline-flex; align-items: center; gap: 7px;
     }
-    .ws-tab:hover { background: var(--surface-3); color: var(--ink); }
-    .ws-tab.active { background: var(--accent); color: #fff; font-weight: 700; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25); }
+    .ws-tab:hover { background: var(--surface-2); color: var(--ink); }
+    .ws-tab.active {
+      background: var(--emerald-dark); color: #fff; font-weight: 700;
+      box-shadow: 0 2px 6px rgba(5, 150, 105, 0.25);
+    }
     .ws-tab.admin-tab { color: var(--bad); }
-    .ws-tab.admin-tab.active { background: #18181b; color: #fff; box-shadow: 0 2px 6px rgba(24, 24, 27, 0.25); }
+    .ws-tab.admin-tab.active { background: var(--ink); color: #fff; }
 
+    /* ==================== CARDS & LAYOUT ==================== */
     .card {
       background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
       padding: 20px; box-shadow: var(--shadow-sm); min-width: 0;
@@ -300,9 +317,16 @@
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
       margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
     }
-    .card-head h2 { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.015em; color: var(--ink); }
+    .card-head h2 {
+      margin: 0; font-size: 1rem; font-weight: 800; letter-spacing: -0.015em; color: var(--ink);
+      display: flex; align-items: center; gap: 8px;
+    }
 
-    .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    /* Structured 2-Column Workspace */
+    .workspace-2col {
+      display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: 18px; align-items: start;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1.05fr 1fr; gap: 18px; }
     .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 
     .alert { padding: 11px 13px; border-radius: 10px; font-size: 0.83rem; font-weight: 500; margin: 10px 0; display: none; line-height: 1.45; }
@@ -311,70 +335,213 @@
 
     .toast-box {
       position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
-      z-index: 120; background: #18181b; color: #fff; padding: 11px 18px; border-radius: 12px;
-      font-size: 0.84rem; font-weight: 600; box-shadow: 0 12px 28px rgba(24, 24, 27, 0.25);
+      z-index: 120; background: var(--ink); color: #fff; padding: 11px 18px; border-radius: 10px;
+      font-size: 0.84rem; font-weight: 600; box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
       opacity: 0; pointer-events: none; transition: 0.22s ease; max-width: 90vw; text-align: center;
     }
     .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .seg-tabs {
-      display: inline-flex; background: var(--surface-3); border: 1px solid var(--line);
-      padding: 4px; border-radius: 11px; gap: 4px; margin-bottom: 16px; max-width: 100%; overflow-x: auto;
+      display: inline-flex; background: var(--surface-2); border: 1px solid var(--line);
+      padding: 4px; border-radius: 10px; gap: 4px; margin-bottom: 16px; max-width: 100%; overflow-x: auto;
     }
     .seg-btn {
-      border: none; background: transparent; color: var(--ink-2); padding: 8px 13px;
-      border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.14s; min-height: 36px;
+      border: none; background: transparent; color: var(--ink-2); padding: 7px 13px;
+      border-radius: 7px; font-size: 0.81rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.14s; min-height: 34px;
     }
-    .seg-btn.active { background: var(--surface); color: var(--accent); font-weight: 700; box-shadow: var(--shadow-xs); }
+    .seg-btn.active { background: var(--surface); color: var(--emerald-dark); font-weight: 700; box-shadow: var(--shadow-xs); }
 
-    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-2); margin: 11px 0 5px; }
-    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="url"], input[type="file"], select, textarea {
-      width: 100%; max-width: 100%; min-width: 0; min-height: 44px;
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-2); margin: 12px 0 6px; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="url"], select, textarea {
+      width: 100%; max-width: 100%; min-width: 0; min-height: 42px;
       background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink);
-      border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; transition: 0.15s;
+      border-radius: 10px; padding: 9px 12px; font-size: 0.89rem; transition: 0.15s;
       font-family: inherit;
     }
     input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+      outline: none; border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
     }
-    textarea { min-height: 140px; resize: vertical; font-family: "JetBrains Mono", monospace; font-size: 0.85rem; line-height: 1.5; }
+    textarea {
+      min-height: 165px; resize: vertical; font-family: "JetBrains Mono", monospace; font-size: 0.83rem; line-height: 1.55;
+      background: var(--bg);
+    }
+    textarea:focus { background: var(--surface); }
 
     .phone-grid { display: grid; grid-template-columns: 155px 1fr; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .flex-row { display: flex; gap: 8px; align-items: center; width: 100%; }
     .flex-row input { flex: 1; min-width: 0; }
     .flex-row button { flex-shrink: 0; }
 
+    /* ==================== BUTTONS ==================== */
     .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     button, a.btn {
-      min-height: 42px; border: none; border-radius: 10px; padding: 9px 15px; font-size: 0.84rem; font-weight: 700;
-      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.14s;
+      min-height: 40px; border: none; border-radius: 10px; padding: 8px 14px; font-size: 0.83rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 7px; transition: 0.14s;
       font-family: inherit;
     }
     button:active, a.btn:active { transform: translateY(1px); }
-    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 1px 2px rgba(15, 118, 110, 0.25); }
-    .btn-primary:hover { background: var(--accent-hover); }
-    .btn-secondary { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
-    .btn-secondary:hover { background: #ccfbf1; }
-    .btn-ghost { background: var(--surface-3); color: var(--ink-2); border: 1px solid var(--line); }
-    .btn-ghost:hover { background: #e6e3da; color: var(--ink); }
+    .btn-primary {
+      background: var(--emerald-dark); color: #fff;
+      box-shadow: 0 1px 2px rgba(5, 150, 105, 0.24), 0 4px 12px -2px rgba(16, 185, 129, 0.25);
+    }
+    .btn-primary:hover { background: var(--emerald-darker); }
+    .btn-secondary { background: var(--emerald-soft); color: var(--emerald-dark); border: 1px solid var(--emerald-line); }
+    .btn-secondary:hover { background: #D1FAE5; }
+    .btn-ghost { background: var(--surface); color: var(--ink-2); border: 1px solid var(--line-strong); }
+    .btn-ghost:hover { background: var(--surface-2); color: var(--ink); }
     .btn-danger { background: var(--bad); color: #fff; }
-    .btn-danger:hover { background: #9f1239; }
-    button:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
-    .flt-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-danger:hover { background: #BE123C; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+    .flt-btn.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* Animations */
+    .btn-mini {
+      min-height: 28px !important; padding: 4px 10px !important; font-size: 0.74rem !important; border-radius: 7px !important;
+    }
+
+    .btn-spinner {
+      width: 15px; height: 15px; border: 2px solid rgba(255,255,255,0.35); border-top-color: #fff;
+      border-radius: 50%; animation: spin 0.75s linear infinite; display: none;
+    }
+    .is-loading .btn-spinner { display: inline-block; }
+
+    /* ==================== DRAG & DROP UPLOAD ZONE ==================== */
+    .drop-zone {
+      position: relative; border: 1.5px dashed var(--line-strong); border-radius: 12px;
+      background: var(--bg); padding: 16px 14px; text-align: center; cursor: pointer;
+      transition: 0.16s ease; margin-top: 12px;
+    }
+    .drop-zone:hover, .drop-zone.drag-over {
+      border-color: var(--emerald); background: var(--emerald-soft);
+    }
+    .drop-zone input[type="file"] {
+      position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+    }
+    .drop-icon {
+      width: 34px; height: 34px; border-radius: 9px; background: var(--surface); border: 1px solid var(--line);
+      color: var(--emerald-dark); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px;
+    }
+    .drop-title { font-size: 0.82rem; font-weight: 700; color: var(--ink); }
+    .drop-sub { font-size: 0.73rem; color: var(--ink-3); margin-top: 2px; }
+
+    /* ==================== RIGHT PANEL: 3 MINI STATS + PROGRESS + EXPORT + TABLE ==================== */
+    .stats-3 {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    .stat-card {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 14px; display: flex; flex-direction: column; gap: 6px; position: relative; overflow: hidden;
+    }
+    .stat-card.valid { background: var(--emerald-soft); border-color: var(--emerald-line); }
+    .stat-card.invalid { background: var(--bad-bg); border-color: var(--bad-line); }
+    .stat-top {
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 0.73rem; font-weight: 700; color: var(--ink-2); text-transform: uppercase; letter-spacing: 0.04em;
+    }
+    .stat-card.valid .stat-top { color: var(--emerald-darker); }
+    .stat-card.invalid .stat-top { color: var(--bad); }
+    .stat-val {
+      font-size: 1.55rem; font-weight: 800; letter-spacing: -0.03em; color: var(--ink);
+      font-variant-numeric: tabular-nums; line-height: 1.1;
+    }
+    .stat-card.valid .stat-val { color: var(--emerald-dark); }
+    .stat-card.invalid .stat-val { color: var(--bad); }
+    .stat-sub { font-size: 0.72rem; font-weight: 600; color: var(--ink-3); }
+
+    .verify-stage {
+      background: var(--bg); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 12px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .verify-stage.is-running { background: var(--emerald-soft); border-color: var(--emerald-line); }
+    .verify-stage.is-done { background: var(--ok-bg); border-color: var(--ok-line); }
+    .radar-wrap {
+      position: relative; width: 38px; height: 38px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ink-3);
+    }
+    .verify-stage.is-running .radar-wrap { background: var(--emerald-dark); border-color: var(--emerald-dark); color: #fff; }
+    .verify-stage.is-done .radar-wrap { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .radar-ring {
+      position: absolute; inset: -4px; border-radius: 13px; border: 2px solid var(--emerald);
+      opacity: 0; pointer-events: none;
+    }
+    .verify-stage.is-running .radar-ring { animation: radarRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    @keyframes radarRipple { 0% { transform: scale(0.92); opacity: 0.65; } 100% { transform: scale(1.26); opacity: 0; } }
+    .verify-meta { min-width: 0; flex: 1; }
+    .verify-title { font-size: 0.84rem; font-weight: 700; color: var(--ink); }
+    .verify-sub { font-size: 0.75rem; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .live-ticker-pill {
+      font-family: "JetBrains Mono", monospace; font-size: 0.73rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+      color: var(--ink); white-space: nowrap; flex-shrink: 0;
+    }
+
+    .progress-wrap { margin-bottom: 14px; }
+    .progress-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.74rem; font-weight: 600; color: var(--ink-3); margin-bottom: 6px;
+    }
+    .progress-bar { height: 9px; background: var(--surface-2); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+    .progress-fill { height: 100%; background: var(--emerald); width: 0%; transition: width 0.25s ease; border-radius: 999px; }
+    .progress-fill.running {
+      background-image: linear-gradient(120deg, rgba(255,255,255,0.22) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.22) 50%, rgba(255,255,255,0.22) 75%, transparent 75%, transparent);
+      background-size: 24px 24px; animation: stripeMove 0.8s linear infinite;
+    }
+    @keyframes stripeMove { from { background-position: 0 0; } to { background-position: 24px 0; } }
+
+    .export-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 12px; background: var(--bg); border: 1px solid var(--line);
+      margin-bottom: 16px;
+    }
+    .export-bar-label { font-size: 0.77rem; font-weight: 700; color: var(--ink-2); }
+    .export-actions { display: flex; flex-wrap: wrap; gap: 7px; }
+
+    /* ==================== DATA TABLE ==================== */
+    .table-toolbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin-bottom: 12px;
+    }
+    .table-wrap { max-height: 430px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.81rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th {
+      background: var(--bg); color: var(--ink-3); position: sticky; top: 0;
+      font-weight: 700; font-size: 0.71rem; text-transform: uppercase; letter-spacing: 0.05em; z-index: 2;
+      border-bottom: 1px solid var(--line-strong);
+    }
+    tbody tr { transition: background 0.12s; }
+    tbody tr:hover { background: var(--emerald-soft); }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .pill {
+      padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .pill::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .pill.avail { background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-line); }
+    .pill.not { background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-line); }
+    .pill.err { background: var(--warn-bg); color: var(--warn); border: 1px solid var(--warn-line); }
+
+    .country-badge {
+      display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
+      font-size: 0.73rem; font-weight: 600; background: var(--surface-2); color: var(--ink-2);
+      border: 1px solid var(--line);
+    }
+
+    /* ==================== LINK WHATSAPP ANIMATIONS ==================== */
     .pair-card {
-      background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
-      padding: 16px; text-align: center; margin-top: 14px;
-      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      background: var(--emerald-soft); border: 1.5px solid var(--emerald); border-radius: 14px;
+      padding: 16px; text-align: center; margin-top: 14px; animation: popIn 0.25s ease;
     }
     .pair-code {
       font-family: "JetBrains Mono", monospace; font-size: 1.85rem; font-weight: 800;
-      letter-spacing: 3px; color: var(--accent-hover); margin: 8px 0 12px;
+      letter-spacing: 3px; color: var(--emerald-darker); margin: 8px 0 12px;
     }
     .qr-stage {
-      background: var(--surface-2); border: 1.5px dashed var(--accent-line); border-radius: 14px;
+      background: var(--bg); border: 1.5px dashed var(--emerald-line); border-radius: 14px;
       padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 245px; text-align: center;
     }
     .qr-frame {
@@ -385,18 +552,11 @@
     .qr-frame img { max-width: 200px; width: 100%; height: auto; display: block; border-radius: 6px; }
     .qr-scan-line {
       position: absolute; left: 8px; right: 8px; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent), transparent);
-      box-shadow: 0 0 8px rgba(15, 118, 110, 0.55);
-      animation: qrSweep 2.4s ease-in-out infinite;
+      background: linear-gradient(90deg, transparent, var(--emerald), transparent);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.6); animation: qrSweep 2.4s ease-in-out infinite;
     }
-    @keyframes qrSweep {
-      0%, 100% { top: 12px; opacity: 0.35; }
-      50% { top: calc(100% - 14px); opacity: 0.95; }
-    }
-    @keyframes popIn {
-      from { opacity: 0; transform: scale(0.95) translateY(4px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
+    @keyframes qrSweep { 0%, 100% { top: 12px; opacity: 0.35; } 50% { top: calc(100% - 14px); opacity: 0.95; } }
+    @keyframes popIn { from { opacity: 0; transform: scale(0.96) translateY(4px); } to { opacity: 1; transform: scale(1) translateY(0); } }
 
     .connected-banner {
       background: var(--ok-bg); border: 1px solid var(--ok-line); border-radius: 14px;
@@ -406,105 +566,49 @@
       width: 40px; height: 40px; border-radius: 50%; background: var(--ok); color: #fff;
       display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
     }
-    .check-circle-anim svg path {
-      stroke-dasharray: 32; stroke-dashoffset: 32;
-      animation: drawCheck 0.45s 0.1s ease forwards;
-    }
-    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
-
     .spinner {
-      width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent);
+      width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--emerald-dark);
       border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 10px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
 
-    .step-list { display: grid; gap: 11px; }
+    .step-list { display: grid; gap: 12px; }
     .step-item { display: flex; gap: 11px; align-items: flex-start; font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
     .step-num {
-      width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff;
+      width: 24px; height: 24px; border-radius: 50%; background: var(--emerald-dark); color: #fff;
       font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
     }
 
-    /* Live Verification Telemetry Display */
-    .verify-stage {
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
-      padding: 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 14px;
-      transition: border-color 0.25s, background 0.25s;
-    }
-    .verify-stage.is-running { background: var(--accent-soft); border-color: var(--accent-line); }
-    .verify-stage.is-done { background: var(--ok-bg); border-color: var(--ok-line); }
-    .radar-wrap {
-      position: relative; width: 44px; height: 44px; border-radius: 12px;
-      background: var(--surface); border: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ink-3);
-    }
-    .verify-stage.is-running .radar-wrap { background: var(--accent); border-color: var(--accent); color: #fff; }
-    .verify-stage.is-done .radar-wrap { background: var(--ok); border-color: var(--ok); color: #fff; }
-    .radar-ring {
-      position: absolute; inset: -4px; border-radius: 15px; border: 2px solid var(--accent);
-      opacity: 0; pointer-events: none;
-    }
-    .verify-stage.is-running .radar-ring { animation: radarRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
-    @keyframes radarRipple { 0% { transform: scale(0.92); opacity: 0.65; } 100% { transform: scale(1.26); opacity: 0; } }
-    .verify-meta { min-width: 0; flex: 1; }
-    .verify-title { font-size: 0.86rem; font-weight: 800; color: var(--ink); }
-    .verify-sub { font-size: 0.77rem; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .live-ticker-pill {
-      font-family: "JetBrains Mono", monospace; font-size: 0.73rem; font-weight: 700;
-      padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-      color: var(--ink-2); white-space: nowrap; flex-shrink: 0;
-    }
-
-    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 12px; }
-    .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 8px; text-align: center; }
+    /* ==================== API & ADMIN ==================== */
+    .stats-admin { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 14px; }
+    .stat { background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 12px 8px; text-align: center; }
     .stat .num { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
     .stat .lbl { font-size: 0.71rem; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
 
-    .progress-bar { height: 10px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid var(--line); }
-    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; border-radius: 999px; }
-    .progress-fill.running {
-      background-image: linear-gradient(120deg, rgba(255,255,255,0.18) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.18) 75%, transparent 75%, transparent);
-      background-size: 24px 24px; animation: stripeMove 0.8s linear infinite;
-    }
-    @keyframes stripeMove { from { background-position: 0 0; } to { background-position: 24px 0; } }
-
-    .table-wrap { max-height: 410px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
-    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
-    th { background: var(--surface-2); color: var(--ink-2); position: sticky; top: 0; font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; z-index: 2; }
-    tbody tr { animation: rowFade 0.18s ease; }
-    tbody tr:hover { background: var(--accent-soft); }
-    @keyframes rowFade { from { opacity: 0.3; } to { opacity: 1; } }
-
-    .pill { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; }
-    .pill.avail { background: var(--ok-bg); color: var(--ok); }
-    .pill.not { background: var(--bad-bg); color: var(--bad); }
-    .pill.err { background: var(--warn-bg); color: var(--warn); }
-
     .code-dark {
-      background: #18181b; color: #f4f4f5; border-radius: 12px; padding: 13px;
+      background: #0F172A; color: #F1F5F9; border-radius: 12px; padding: 14px;
       font-family: "JetBrains Mono", monospace; font-size: 0.77rem;
-      overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.5;
+      overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.55;
     }
     .code-light {
-      background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
-      font-family: "JetBrains Mono", monospace; font-size: 0.77rem; color: var(--accent-hover);
+      background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.77rem; color: var(--emerald-darker);
       overflow-wrap: anywhere; word-break: break-all;
     }
-    .endpoint-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--surface-2); }
+    .endpoint-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--bg); }
     .method { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; margin-right: 6px; }
-    .method.get { background: #e0f2fe; color: #0369a1; }
-    .method.post { background: #dcfce7; color: #15803d; }
+    .method.get { background: #E0F2FE; color: #0369A1; }
+    .method.post { background: var(--emerald-soft); color: var(--emerald-dark); }
 
-    /* Modal */
+    /* ==================== MODALS ==================== */
     .modal-backdrop {
-      position: fixed; inset: 0; z-index: 100; background: rgba(24, 24, 27, 0.45);
+      position: fixed; inset: 0; z-index: 100; background: rgba(15, 23, 42, 0.48);
       backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
     .modal-card {
       background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
-      padding: 22px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      padding: 24px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
       box-shadow: var(--shadow-lg); animation: popIn 0.2s ease;
     }
 
@@ -513,23 +617,26 @@
       padding: 16px; border-top: 1px solid var(--line); background: var(--surface); margin-top: auto;
     }
 
+    @media (max-width: 1020px) {
+      .workspace-2col { grid-template-columns: 1fr; }
+    }
     @media (max-width: 900px) {
       .tg-auth-grid { grid-template-columns: 1fr; }
-      .tg-auth-aside { padding: 20px; gap: 12px; }
+      .tg-auth-aside { padding: 22px; gap: 12px; }
       .tg-auth-aside h2 { font-size: 1.24rem; margin-top: 10px; }
       .tg-steps { display: none; }
       .grid-2, .grid-equal { grid-template-columns: 1fr; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
+      .stats-admin { grid-template-columns: repeat(2, 1fr); }
     }
-    @media (max-width: 600px) {
+    @media (max-width: 640px) {
       .topbar { padding: 0 12px; height: 58px; }
-      .dev-pill { display: none; }
+      .hide-mobile { display: none !important; }
       .shell { padding: 14px 12px 28px; gap: 14px; }
       .card, .intro-strip { padding: 15px; border-radius: 14px; }
       .tg-auth-main { padding: 18px 15px; }
       .otp-boxes { gap: 6px; }
-      .otp-box { height: 46px !important; min-height: 46px !important; font-size: 1.15rem !important; border-radius: 10px !important; }
-      .phone-grid, .row-3 { grid-template-columns: 1fr; }
+      .otp-box { height: 46px !important; min-height: 46px !important; font-size: 1.15rem !important; }
+      .phone-grid, .row-2, .row-3, .stats-3 { grid-template-columns: 1fr; }
       .flex-row { flex-wrap: wrap; }
       .flex-row button { width: 100%; }
       .live-ticker-pill { display: none; }
@@ -539,7 +646,37 @@
 <body>
   <div id="toastBox" class="toast-box"></div>
 
-  <!-- Engine Connection Modal -->
+  <!-- HOW IT WORKS MODAL -->
+  <div id="howItWorksModal" class="modal-backdrop" onclick="if(event.target===this)closeHowItWorks()">
+    <div class="modal-card" style="max-width:520px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h3 style="margin:0; font-size:1.08rem; font-weight:800;">How MINO Checker Works</h3>
+        <button class="menu-btn" onclick="closeHowItWorks()" style="width:32px; height:32px;">&times;</button>
+      </div>
+      <div class="step-list" style="margin-bottom:16px;">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div><strong>Link Your WhatsApp Device:</strong> Open the <em>Link WhatsApp</em> tab and connect via 8-digit Phone Pairing Code or QR scan. Your session stays isolated to your account.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div><strong>Input Numbers or Upload CSV/TXT:</strong> Pick a default Country Code, paste bulk phone numbers (one per line or comma-separated), or drag &amp; drop a <code>.txt</code> / <code>.csv</code> file.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div><strong>Real-Time USync Verification &amp; Export:</strong> Click <em>Start Checking</em> to verify WhatsApp registration at high speed, filter Active/Inactive rows, and copy or export CSV/TXT in one click.</div>
+        </div>
+      </div>
+      <div class="code-light" style="color:var(--ink-2);">
+        Tip: Numbers starting with <code>+</code> or <code>00</code> automatically keep their own country code regardless of the dropdown selection.
+      </div>
+      <div class="btn-row" style="justify-content:flex-end;">
+        <button type="button" class="btn-primary" onclick="closeHowItWorks()">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ENGINE CONNECTION MODAL -->
   <div id="engineModal" class="modal-backdrop" onclick="if(event.target===this)closeEngineModal()">
     <div class="modal-card" style="max-width:460px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
@@ -547,7 +684,7 @@
         <button class="menu-btn" onclick="closeEngineModal()" style="width:32px; height:32px;">&times;</button>
       </div>
       <p style="margin:0 0 12px; font-size:0.83rem; color:var(--ink-2); line-height:1.5;">
-        Paste your live <strong>Backend Engine HTTPS URL</strong> (Railway, Render, Koyeb, or VPS) where <code>backend/main.py</code> is running.
+        Paste your live <strong>Backend Engine HTTPS URL</strong> (Render, Railway, Koyeb, or VPS) where <code>backend/main.py</code> is running.
       </p>
       <div id="modalErr" class="alert err"></div>
       <label for="modalEngineUrl">Engine HTTPS URL</label>
@@ -559,7 +696,7 @@
     </div>
   </div>
 
-  <!-- Admin User Inspector Modal -->
+  <!-- ADMIN USER INSPECTOR MODAL -->
   <div id="userInspectModal" class="modal-backdrop" onclick="if(event.target===this)closeInspectModal()">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
@@ -570,7 +707,7 @@
     </div>
   </div>
 
-  <!-- Left 3-Line Menu Drawer -->
+  <!-- LEFT NAVIGATION DRAWER -->
   <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
   <aside id="leftDrawer" class="drawer" aria-label="Navigation Menu">
     <div class="drawer-head">
@@ -584,10 +721,10 @@
     </div>
 
     <div class="drawer-user" id="drawerUserBox" style="display:none;">
-      <div style="font-size:0.72rem; color:var(--ink-3); font-weight:700; text-transform:uppercase;">Signed In</div>
+      <div style="font-size:0.7rem; color:var(--ink-3); font-weight:700; text-transform:uppercase; letter-spacing:0.04em;">Signed In</div>
       <div id="drawerUserBadge" style="font-size:0.88rem; font-weight:800; color:var(--ink); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">User</div>
       <div id="drawerEmailBadge" style="font-size:0.75rem; color:var(--ink-2); margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
-      <div id="drawerWaStatus" style="font-size:0.76rem; font-weight:600; color:var(--accent); margin-top:5px;">WhatsApp: Not Linked</div>
+      <div id="drawerWaStatus" style="font-size:0.76rem; font-weight:700; color:var(--emerald-dark); margin-top:6px;">WhatsApp: Not Linked</div>
     </div>
 
     <nav class="drawer-nav" id="drawerNavAuthed" style="display:none;">
@@ -611,6 +748,10 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         <span>Admin Control Center</span>
       </button>
+      <button class="drawer-item" onclick="closeDrawer(); openHowItWorks();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>How It Works</span>
+      </button>
       <button class="drawer-item" onclick="closeDrawer(); openEngineModal();">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         <span>Engine Connection</span>
@@ -625,6 +766,10 @@
       <div style="padding:10px 8px; font-size:0.84rem; color:var(--ink-2); line-height:1.5;">
         Sign in with Gmail &amp; Password or create a new Telegram-verified account to access your private workspace.
       </div>
+      <button class="drawer-item" onclick="closeDrawer(); openHowItWorks();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span>How It Works</span>
+      </button>
       <button class="drawer-item" onclick="closeDrawer(); openEngineModal();">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
         <span>Engine Connection</span>
@@ -641,28 +786,37 @@
     </div>
   </aside>
 
-  <!-- Sticky Topbar -->
+  <!-- STICKY SAAS HEADER -->
   <header class="topbar">
     <div class="topbar-left">
       <button class="menu-btn" onclick="openDrawer()" aria-label="Open menu">
-        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
+        <svg viewBox="0 0 24 24" width="19" height="19" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
           <line x1="3" y1="6" x2="21" y2="6"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="18" x2="21" y2="18"></line>
         </svg>
       </button>
       <div class="brand">
-        <div class="brand-mark">MN</div>
+        <div class="brand-mark">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
         <div class="brand-text">
           <div class="brand-name" id="navSiteTitle">MINO WhatsApp Number Checker</div>
-          <div class="brand-meta"><span class="dot" id="liveDot"></span><span id="liveLabel">Live System</span></div>
+          <div class="brand-meta">
+            <span class="pulse-indicator"><span class="dot" id="liveDot" style="color:#10B981;"></span></span>
+            <span id="liveLabel">API Online</span>
+          </div>
         </div>
       </div>
     </div>
 
     <div class="topbar-right">
-      <button type="button" class="engine-pill-btn" id="topEngineBtn" onclick="openEngineModal()" style="display:none;">Engine Node</button>
-      <a class="dev-pill" id="navDevLink" href="https://t.me/NETBOLDNETMAIR0" target="_blank">Dev: @NETBOLDNETMAIR0</a>
+      <button type="button" class="header-pill-btn" onclick="openHowItWorks()">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <span class="hide-mobile">How it works</span>
+      </button>
+      <button type="button" class="header-pill-btn hide-mobile" id="topEngineBtn" onclick="openEngineModal()" style="display:none;">Engine Node</button>
+      <a class="header-pill-btn hide-mobile" id="navDevLink" href="https://t.me/NETBOLDNETMAIR0" target="_blank" style="color:var(--emerald-dark); border-color:var(--emerald-line); background:var(--emerald-soft);">Dev: @NETBOLDNETMAIR0</a>
       <span class="status-badge no" id="connBadge" style="display:none;">Not Linked</span>
     </div>
   </header>
@@ -678,7 +832,7 @@
         </div>
       </div>
       <p style="font-size:0.85rem; color:var(--ink-2); line-height:1.55; margin:0 0 12px;">
-        Deploy <code>backend/main.py</code> on Railway, Render, Koyeb, or your VPS and paste its HTTPS URL below (or set <code>BACKEND_URL</code> in Vercel Environment Variables).
+        Deploy <code>backend/main.py</code> on Render, Railway, Koyeb, or your VPS and paste its HTTPS URL below (or set <code>BACKEND_URL</code> in Vercel Environment Variables).
       </p>
       <div id="setupErr" class="alert err"></div>
       <label for="setupEngineUrl">Engine HTTPS URL</label>
@@ -759,7 +913,7 @@
 
             <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.78rem;">
               <button type="button" onclick="switchAuthMode('reset')" style="background:none; color:var(--tg-blue); padding:0; min-height:auto; font-size:0.78rem;">Forgot Password?</button>
-              <button type="button" onclick="switchAuthMode('signup')" style="background:none; color:var(--accent); padding:0; min-height:auto; font-size:0.78rem;">New user? Create Account &rarr;</button>
+              <button type="button" onclick="switchAuthMode('signup')" style="background:none; color:var(--emerald-dark); padding:0; min-height:auto; font-size:0.78rem;">New user? Create Account &rarr;</button>
             </div>
 
             <button type="button" class="btn-primary" id="loginBtn" onclick="loginWithPassword()" style="width:100%; min-height:46px; margin-top:16px;">Sign In to Workspace</button>
@@ -904,7 +1058,7 @@
         </div>
         <div class="intro-chips">
           <span class="chip" id="userEmailChip" style="display:none;"></span>
-          <span class="chip">Unlimited Checks</span>
+          <span class="chip emerald">Unlimited Checks</span>
           <span class="chip">0ms USync</span>
           <span class="chip">Cache: <strong id="heroCacheCount">0</strong></span>
         </div>
@@ -927,7 +1081,7 @@
             <span class="chip" id="engineTag">Initializing Engine...</span>
           </div>
           <div id="errBanner" class="alert err"></div>
-          <div id="statusText" style="font-size:0.86rem; color:var(--accent); font-weight:700; margin-bottom:14px;">Initializing...</div>
+          <div id="statusText" style="font-size:0.86rem; color:var(--emerald-dark); font-weight:700; margin-bottom:14px;">Initializing...</div>
 
           <div id="connectedBox" class="connected-banner" style="display:none;">
             <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
@@ -996,7 +1150,7 @@
                 </div>
               </div>
 
-              <div style="background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:16px;">
+              <div style="background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:18px;">
                 <div style="font-size:0.92rem; font-weight:800; color:var(--ink); margin-bottom:12px;">How to Link WhatsApp</div>
                 <div class="step-list">
                   <div class="step-item"><div class="step-num">1</div><div>Open <strong>WhatsApp</strong> on your phone and go to <strong>Settings &rarr; Linked Devices</strong>.</div></div>
@@ -1009,99 +1163,189 @@
         </div>
       </section>
 
-      <!-- PAGE 2: FAST CHECKER -->
+      <!-- PAGE 2: STRUCTURED 2-COLUMN FAST CHECKER WORKSPACE -->
       <section id="pageChecker" style="display:none;">
-        <div class="grid-2">
+        <div class="workspace-2col">
+          <!-- LEFT / TOP INPUT PANEL -->
           <div class="card">
             <div class="card-head">
-              <h2>Fast Number Checker</h2>
-              <span class="chip">0ms Delay &bull; USync</span>
+              <h2>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--emerald-dark)" stroke-width="2.2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+                Number Input Panel
+              </h2>
+              <span class="chip emerald">USync 0ms</span>
             </div>
+
             <form id="checkForm" onsubmit="startCheck(event)">
-              <div style="display:flex; justify-content:space-between; align-items:center;">
-                <label style="margin:0;" for="numbersTextarea">Paste Phone Numbers</label>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span id="lineCountBadge" style="font-size:0.75rem; color:var(--accent); font-weight:700;">0 numbers</span>
-                  <button type="button" class="btn-ghost" onclick="clearNumbers()" style="min-height:26px; padding:2px 8px; font-size:0.72rem;">Clear</button>
+              <label for="checkerCcSelect" style="margin-top:0;">Default Country Code</label>
+              <select id="checkerCcSelect" name="default_cc" onchange="onCountrySelectChange(this)">
+                <option value="880" selected>Bangladesh (+880)</option>
+                <option value="91">India (+91)</option>
+                <option value="92">Pakistan (+92)</option>
+                <option value="1">USA / Canada (+1)</option>
+                <option value="44">United Kingdom (+44)</option>
+                <option value="971">UAE (+971)</option>
+                <option value="966">Saudi Arabia (+966)</option>
+                <option value="60">Malaysia (+60)</option>
+                <option value="65">Singapore (+65)</option>
+                <option value="62">Indonesia (+62)</option>
+                <option value="">International (+ Prefix in numbers)</option>
+              </select>
+
+              <div style="display:flex; justify-content:space-between; align-items:center; margin:14px 0 6px;">
+                <label style="margin:0;" for="numbersTextarea">Bulk Phone Numbers</label>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  <span id="lineCountBadge" style="font-size:0.74rem; color:var(--emerald-dark); font-weight:700; margin-right:2px;">0 numbers</span>
+                  <button type="button" class="btn-secondary btn-mini" onclick="pasteNumbers()">Paste</button>
+                  <button type="button" class="btn-ghost btn-mini" onclick="clearNumbers()">Clear</button>
                 </div>
               </div>
               <textarea id="numbersTextarea" name="numbers_text" oninput="updateLineCount()" placeholder="01712345678&#10;01812345678&#10;+14155552671"></textarea>
-              <div class="row-3">
-                <div>
-                  <label for="fileInput" id="fileLabel">Upload .txt / .csv</label>
-                  <input type="file" id="fileInput" name="file" accept=".txt,.csv" onchange="onFilePicked(this)" />
+
+              <!-- Drag & Drop .txt/.csv Upload Zone -->
+              <div class="drop-zone" id="dropZone">
+                <input type="file" id="fileInput" name="file" accept=".txt,.csv" onchange="onFilePicked(this)" />
+                <div class="drop-icon">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                 </div>
-                <div><label>Country Code</label><input type="text" name="default_cc" value="880" /></div>
+                <div class="drop-title" id="fileLabel">Drop .txt or .csv file here, or click to browse</div>
+                <div class="drop-sub">Supports unlimited lines, comma or newline separated</div>
+              </div>
+
+              <div class="row-3" style="margin-top:4px;">
                 <div>
-                  <label>Cache Mode</label>
-                  <select name="use_cache">
-                    <option value="1">Fast Cache + Live</option>
-                    <option value="0">Force Live Only</option>
+                  <label for="cacheModeSel">Cache Mode</label>
+                  <select id="cacheModeSel" name="use_cache">
+                    <option value="1">Cache + Live</option>
+                    <option value="0">Live Only</option>
                   </select>
                 </div>
+                <div>
+                  <label for="batchSizeInp">Batch Size</label>
+                  <input type="number" id="batchSizeInp" name="batch_size" value="300" min="10" max="1000" />
+                </div>
+                <div>
+                  <label for="workersInp">Workers</label>
+                  <input type="number" id="workersInp" name="concurrency" value="6" min="1" max="8" />
+                </div>
               </div>
-              <div class="grid-equal" style="gap:10px;">
-                <div><label>Batch Size (10–1000)</label><input type="number" name="batch_size" value="300" min="10" max="1000" /></div>
-                <div><label>Parallel Workers (1–8)</label><input type="number" name="concurrency" value="6" min="1" max="8" /></div>
-              </div>
-              <div class="btn-row">
-                <button type="submit" id="startBtn" class="btn-primary">Run Verification</button>
-                <button type="button" id="stopBtn" class="btn-danger" onclick="stopCheck()" disabled>Stop</button>
+
+              <div class="btn-row" style="margin-top:16px;">
+                <button type="submit" id="startBtn" class="btn-primary" style="flex:1; min-height:46px; font-size:0.9rem;">
+                  <span class="btn-spinner" id="startBtnSpinner"></span>
+                  <span id="startBtnText">Start Checking</span>
+                </button>
+                <button type="button" id="stopBtn" class="btn-danger" onclick="stopCheck()" style="min-height:46px;" disabled>Stop</button>
               </div>
             </form>
           </div>
 
+          <!-- RIGHT / BOTTOM RESULTS & ANALYTICS PANEL -->
           <div class="card">
             <div class="card-head">
-              <h2>Live Verification Display</h2>
-              <span id="jobMsg" style="font-size:0.78rem; color:var(--accent); font-weight:700;">Ready</span>
+              <h2>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="var(--emerald-dark)" stroke-width="2.2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+                Results &amp; Live Analytics
+              </h2>
+              <div style="display:flex; align-items:center; gap:8px;">
+                <span class="chip" id="stSpeedPill">Speed: <strong id="stSpeed">0/s</strong></span>
+                <span id="jobMsg" style="font-size:0.77rem; color:var(--emerald-dark); font-weight:700;">Ready</span>
+              </div>
             </div>
 
+            <!-- 3 Mini Live Stats Cards -->
+            <div class="stats-3">
+              <div class="stat-card">
+                <div class="stat-top">
+                  <span>Total Checked</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                </div>
+                <div class="stat-val" id="stChecked">0</div>
+                <div class="stat-sub">of <strong id="stTotal">0</strong> queued</div>
+              </div>
+
+              <div class="stat-card valid">
+                <div class="stat-top">
+                  <span>Valid / Active</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                </div>
+                <div class="stat-val" id="stActive">0</div>
+                <div class="stat-sub">Registered on WhatsApp</div>
+              </div>
+
+              <div class="stat-card invalid">
+                <div class="stat-top">
+                  <span>Invalid / Inactive</span>
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </div>
+                <div class="stat-val" id="stInactive">0</div>
+                <div class="stat-sub">Not registered</div>
+              </div>
+            </div>
+
+            <!-- Live Verification Telemetry -->
             <div class="verify-stage" id="verifyStage">
               <div class="radar-wrap">
                 <span class="radar-ring"></span>
-                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
               </div>
               <div class="verify-meta">
                 <div class="verify-title" id="verifyStageTitle">Verification Engine Idle</div>
-                <div class="verify-sub" id="verifyStageSub">Paste numbers or upload a file to begin real-time WhatsApp USync verification.</div>
+                <div class="verify-sub" id="verifyStageSub">Paste numbers or drop a file on the left to start real-time WhatsApp verification.</div>
               </div>
               <div class="live-ticker-pill" id="liveTickerPill">0%</div>
             </div>
 
-            <div class="stats">
-              <div class="stat"><div class="num" id="stTotal">0</div><div class="lbl">Total</div></div>
-              <div class="stat"><div class="num" id="stChecked">0</div><div class="lbl">Checked</div></div>
-              <div class="stat"><div class="num" id="stActive" style="color:var(--ok);">0</div><div class="lbl">Available</div></div>
-              <div class="stat"><div class="num" id="stInactive" style="color:var(--bad);">0</div><div class="lbl">Not Found</div></div>
-              <div class="stat"><div class="num" id="stSpeed" style="color:var(--accent);">0/s</div><div class="lbl">Speed</div></div>
+            <!-- Progress Bar -->
+            <div class="progress-wrap">
+              <div class="progress-meta">
+                <span>Verification Progress</span>
+                <span id="progPercentLbl">0%</span>
+              </div>
+              <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
             </div>
-            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
-            <div class="btn-row">
-              <button type="button" class="btn-primary" onclick="downloadResults('active')">Download Active (.txt)</button>
-              <button type="button" class="btn-secondary" onclick="downloadResults('inactive')">Not Found (.txt)</button>
-              <button type="button" class="btn-ghost" onclick="downloadResults('all')">Export Full CSV</button>
-            </div>
-          </div>
-        </div>
 
-        <div class="card" style="margin-top:16px;">
-          <div class="card-head">
-            <h2>Results Explorer</h2>
-            <div class="flex-row" style="width:auto; flex-wrap:wrap;">
-              <input type="text" id="searchBox" placeholder="Search number..." oninput="renderTable(lastResults)" style="width:170px; min-height:38px; padding:7px 11px; font-size:0.84rem;" />
-              <button type="button" class="btn-ghost flt-btn active" id="fltAllBtn" onclick="setFilter('all')" style="min-height:38px;">All</button>
-              <button type="button" class="btn-ghost flt-btn" id="fltAvailBtn" onclick="setFilter('Available')" style="min-height:38px;">Available</button>
-              <button type="button" class="btn-ghost flt-btn" id="fltNotBtn" onclick="setFilter('Not Available')" style="min-height:38px;">Not Found</button>
+            <!-- One-Click Export Bar -->
+            <div class="export-bar">
+              <span class="export-bar-label">Quick Export:</span>
+              <div class="export-actions">
+                <button type="button" class="btn-secondary btn-mini" onclick="copyActiveNumbers()">
+                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                  Copy Active Numbers
+                </button>
+                <button type="button" class="btn-primary btn-mini" onclick="downloadResults('all')">Export CSV</button>
+                <button type="button" class="btn-ghost btn-mini" onclick="downloadResults('active')">Download Active TXT</button>
+                <button type="button" class="btn-ghost btn-mini" onclick="downloadResults('inactive')">Not Found TXT</button>
+              </div>
             </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead><tr><th>#</th><th>Input</th><th>Formatted</th><th>Status</th><th>WhatsApp JID</th><th>Source</th></tr></thead>
-              <tbody id="resBody">
-                <tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:28px;">No numbers checked yet. Paste numbers or upload a file above to begin.</td></tr>
-              </tbody>
-            </table>
+
+            <!-- Filterable Data Table -->
+            <div class="table-toolbar">
+              <input type="text" id="searchBox" placeholder="Filter by number..." oninput="renderTable(lastResults)" style="max-width:220px; min-height:36px; padding:6px 11px; font-size:0.82rem;" />
+              <div style="display:flex; flex-wrap:wrap; gap:6px;">
+                <button type="button" class="btn-ghost btn-mini flt-btn active" id="fltAllBtn" onclick="setFilter('all')">All</button>
+                <button type="button" class="btn-ghost btn-mini flt-btn" id="fltAvailBtn" onclick="setFilter('Available')">Active</button>
+                <button type="button" class="btn-ghost btn-mini flt-btn" id="fltNotBtn" onclick="setFilter('Not Available')">Inactive</button>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Number</th>
+                    <th>Country</th>
+                    <th>Status</th>
+                    <th>Source / JID</th>
+                    <th>Timestamp</th>
+                  </tr>
+                </thead>
+                <tbody id="resBody">
+                  <tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:32px;">No numbers checked yet. Paste numbers or upload a file to begin.</td></tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
       </section>
@@ -1112,7 +1356,7 @@
           <div class="card">
             <div class="card-head">
               <h2>Private API Credentials</h2>
-              <span class="chip">CORS Enabled</span>
+              <span class="chip emerald">CORS Enabled</span>
             </div>
             <label>API Key</label>
             <div class="flex-row">
@@ -1170,7 +1414,7 @@
       <!-- PAGE 4: LOGS -->
       <section id="pageLogs" style="display:none;">
         <div class="card">
-          <div class="card-head"><h2>Private System Logs</h2><span class="chip">Live Sync</span></div>
+          <div class="card-head"><h2>Private System Logs</h2><span class="chip emerald">Live Sync</span></div>
           <div id="logBox" class="code-dark" style="max-height:400px; overflow-y:auto;">Waiting for logs...</div>
         </div>
       </section>
@@ -1185,10 +1429,10 @@
             </div>
           </div>
 
-          <div class="stats" style="margin-bottom:14px;">
+          <div class="stats-admin">
             <div class="stat"><div class="num" id="admTotalUsers">0</div><div class="lbl">Users</div></div>
             <div class="stat"><div class="num" id="admLinkedWa" style="color:var(--ok);">0</div><div class="lbl">Linked WA</div></div>
-            <div class="stat"><div class="num" id="admActiveJobs" style="color:var(--accent);">0</div><div class="lbl">Running Jobs</div></div>
+            <div class="stat"><div class="num" id="admActiveJobs" style="color:var(--emerald-dark);">0</div><div class="lbl">Running Jobs</div></div>
             <div class="stat"><div class="num" id="admTotalChecks">0</div><div class="lbl">Total Checks</div></div>
             <div class="stat"><div class="num" id="admCacheCount">0</div><div class="lbl">Cache Size</div></div>
           </div>
@@ -1237,7 +1481,7 @@
         <div id="admTabSettings" class="card" style="display:none;">
           <div class="card-head">
             <h2>Website Configuration &amp; Controls</h2>
-            <span class="chip">Applies Live</span>
+            <span class="chip emerald">Applies Live</span>
           </div>
           <div class="grid-equal">
             <div>
@@ -1304,7 +1548,7 @@
   </main>
 
   <footer>
-    <span id="footerTxt">&copy;2026 ALL RIGHTS RESERVED BY MINO</span> &bull; Developer: <a id="footerDev" href="https://t.me/NETBOLDNETMAIR0" target="_blank" style="color:var(--accent); text-decoration:none;">@NETBOLDNETMAIR0</a>
+    <span id="footerTxt">&copy;2026 ALL RIGHTS RESERVED BY MINO</span> &bull; Developer: <a id="footerDev" href="https://t.me/NETBOLDNETMAIR0" target="_blank" style="color:var(--emerald-dark); text-decoration:none;">@NETBOLDNETMAIR0</a>
   </footer>
 
   <script>
@@ -1325,6 +1569,7 @@
     let adminUsersCache = [];
     let isAdminUser = false;
     let isVercelProxy = false;
+    const resultTimestamps = new Map();
 
     function showToast(msg) {
       const box = document.getElementById('toastBox');
@@ -1452,16 +1697,15 @@
       document.getElementById('drawerBackdrop').classList.remove('open');
     }
 
+    function openHowItWorks() { document.getElementById('howItWorksModal').classList.add('open'); }
+    function closeHowItWorks() { document.getElementById('howItWorksModal').classList.remove('open'); }
+
     function openEngineModal() {
       document.getElementById('modalErr').style.display = 'none';
       document.getElementById('engineModal').classList.add('open');
     }
-    function closeEngineModal() {
-      document.getElementById('engineModal').classList.remove('open');
-    }
-    function closeInspectModal() {
-      document.getElementById('userInspectModal').classList.remove('open');
-    }
+    function closeEngineModal() { document.getElementById('engineModal').classList.remove('open'); }
+    function closeInspectModal() { document.getElementById('userInspectModal').classList.remove('open'); }
 
     async function saveEngineUrl(inputId, btnId, errId) {
       const val = document.getElementById(inputId).value.trim();
@@ -1489,21 +1733,80 @@
 
     function navTo(name) { showPage(name); closeDrawer(); }
 
+    function onCountrySelectChange(sel) {
+      if (sel.value === 'custom') {
+        const custom = prompt('Enter custom country calling code (digits only, e.g. 61):', '880');
+        if (custom && /^\d+$/.test(custom.trim())) {
+          const opt = document.createElement('option');
+          opt.value = custom.trim();
+          opt.textContent = `Custom (+${custom.trim()})`;
+          sel.insertBefore(opt, sel.lastElementChild);
+          sel.value = custom.trim();
+        } else {
+          sel.value = '880';
+        }
+      }
+    }
+
     function updateLineCount() {
       const txt = document.getElementById('numbersTextarea').value;
       const cnt = txt.split(/[\r\n,;]+/).filter(x => x.trim().length > 0).length;
       document.getElementById('lineCountBadge').textContent = cnt + ' numbers';
     }
+
+    async function pasteNumbers() {
+      try {
+        if (navigator.clipboard && navigator.clipboard.readText) {
+          const clip = await navigator.clipboard.readText();
+          if (clip) {
+            const ta = document.getElementById('numbersTextarea');
+            ta.value = ta.value ? (ta.value.trimEnd() + '\n' + clip) : clip;
+            updateLineCount();
+            showToast('Pasted from clipboard');
+            return;
+          }
+        }
+      } catch {}
+      document.getElementById('numbersTextarea').focus();
+      showToast('Press Ctrl+V / long-press Paste inside the box');
+    }
+
     function clearNumbers() {
       document.getElementById('numbersTextarea').value = '';
       document.getElementById('fileInput').value = '';
-      document.getElementById('fileLabel').textContent = 'Upload .txt / .csv';
+      document.getElementById('fileLabel').textContent = 'Drop .txt or .csv file here, or click to browse';
       updateLineCount();
     }
+
     function onFilePicked(input) {
       const f = input.files && input.files[0];
-      document.getElementById('fileLabel').textContent = f ? ('File: ' + f.name) : 'Upload .txt / .csv';
+      document.getElementById('fileLabel').textContent = f ? ('Selected file: ' + f.name) : 'Drop .txt or .csv file here, or click to browse';
     }
+
+    // Setup Drag-and-Drop Upload Zone
+    (function setupDropZone() {
+      const dz = document.getElementById('dropZone');
+      const fi = document.getElementById('fileInput');
+      if (!dz || !fi) return;
+      ['dragenter', 'dragover'].forEach(ev => dz.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation(); dz.classList.add('drag-over');
+      }));
+      ['dragleave', 'drop'].forEach(ev => dz.addEventListener(ev, (e) => {
+        e.preventDefault(); e.stopPropagation(); dz.classList.remove('drag-over');
+      }));
+      dz.addEventListener('drop', (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (files && files.length) {
+          try {
+            const dt = new DataTransfer();
+            dt.items.add(files[0]);
+            fi.files = dt.files;
+          } catch {}
+          onFilePicked(fi);
+          showToast('File attached: ' + files[0].name);
+        }
+      });
+    })();
 
     function applySiteBranding(s) {
       if (!s) return;
@@ -1864,8 +2167,9 @@
       if (!isVercelProxy) {
         connectStream();
       } else {
-        document.getElementById('liveDot').style.background = '#16a34a';
-        document.getElementById('liveLabel').textContent = 'Live System';
+        document.getElementById('liveDot').style.color = '#10B981';
+        document.getElementById('liveDot').style.background = '#10B981';
+        document.getElementById('liveLabel').textContent = 'API Online';
       }
 
       if (fallbackPollTimer) clearInterval(fallbackPollTimer);
@@ -1938,10 +2242,30 @@
 
     function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
 
+    const CC_MAP = [
+      ['+880', 'BD +880'], ['+971', 'AE +971'], ['+966', 'SA +966'], ['+974', 'QA +974'],
+      ['+965', 'KW +965'], ['+968', 'OM +968'], ['+973', 'BH +973'], ['+91', 'IN +91'],
+      ['+92', 'PK +92'], ['+60', 'MY +60'], ['+65', 'SG +65'], ['+62', 'ID +62'],
+      ['+63', 'PH +63'], ['+84', 'VN +84'], ['+66', 'TH +66'], ['+44', 'UK +44'],
+      ['+49', 'DE +49'], ['+33', 'FR +33'], ['+39', 'IT +39'], ['+34', 'ES +34'],
+      ['+61', 'AU +61'], ['+81', 'JP +81'], ['+82', 'KR +82'], ['+86', 'CN +86'],
+      ['+90', 'TR +90'], ['+20', 'EG +20'], ['+234', 'NG +234'], ['+27', 'ZA +27'],
+      ['+55', 'BR +55'], ['+52', 'MX +52'], ['+1', 'US/CA +1']
+    ];
+
+    function detectCountryLabel(formatted) {
+      const f = String(formatted || '');
+      for (const [prefix, label] of CC_MAP) {
+        if (f.startsWith(prefix)) return label;
+      }
+      const m = f.match(/^\+(\d{1,3})/);
+      return m ? `Intl +${m[1]}` : 'Intl';
+    }
+
     function renderTable(results) {
       const tbody = document.getElementById('resBody');
       if (!results || results.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:28px;">No numbers checked yet. Paste numbers or upload a file above to begin.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:32px;">No numbers checked yet. Paste numbers or upload a file to begin.</td></tr>';
         return;
       }
       const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
@@ -1951,15 +2275,37 @@
         return true;
       });
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:22px;">No matching numbers found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:24px;">No matching numbers found.</td></tr>';
         return;
       }
       tbody.innerHTML = filtered.map((r, idx) => {
-        let cls = 'err', label = r.status;
-        if (r.status === 'Available') { cls = 'avail'; label = 'Available'; }
-        else if (r.status === 'Not Available') { cls = 'not'; label = 'Not Found'; }
-        return `<tr><td>${idx + 1}</td><td>${escapeHtml(r.raw)}</td><td style="font-family:'JetBrains Mono',monospace;">${escapeHtml(r.formatted)}</td><td><span class="pill ${cls}">${label}</span></td><td style="font-family:'JetBrains Mono',monospace;">${escapeHtml(r.jid)}</td><td>${r.cached ? 'Cache' : 'Live'}</td></tr>`;
+        let cls = 'err', label = 'Error';
+        if (r.status === 'Available') { cls = 'avail'; label = 'Active'; }
+        else if (r.status === 'Not Available') { cls = 'not'; label = 'Inactive'; }
+        const country = detectCountryLabel(r.formatted);
+        const ts = resultTimestamps.get(r.formatted) || '--:--:--';
+        const srcTag = r.cached ? 'Cache' : 'Live';
+        return `<tr>
+          <td style="color:var(--ink-3); font-weight:600;">${idx + 1}</td>
+          <td>
+            <div style="font-family:'JetBrains Mono',monospace; font-weight:700; color:var(--ink);">${escapeHtml(r.formatted)}</div>
+            ${r.raw !== r.formatted ? `<div style="font-size:0.7rem; color:var(--ink-3);">Input: ${escapeHtml(r.raw)}</div>` : ''}
+          </td>
+          <td><span class="country-badge">${escapeHtml(country)}</span></td>
+          <td><span class="pill ${cls}">${label}</span></td>
+          <td style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--ink-2);">${escapeHtml(srcTag)} &bull; ${escapeHtml(r.jid)}</td>
+          <td style="font-family:'JetBrains Mono',monospace; font-size:0.75rem; color:var(--ink-3);">${escapeHtml(ts)}</td>
+        </tr>`;
       }).join('');
+    }
+
+    function copyActiveNumbers() {
+      const actives = (lastResults || []).filter(r => r.status === 'Available').map(r => r.formatted);
+      if (!actives.length) {
+        showToast('No active numbers available to copy yet.');
+        return;
+      }
+      safeCopy(actives.join('\n'), `Copied ${actives.length} active numbers!`);
     }
 
     function downloadResults(mode) {
@@ -2036,6 +2382,17 @@
       renderSnippets();
 
       const j = data.job;
+      if (j.checked === 0 && (!j.results || j.results.length === 0)) {
+        resultTimestamps.clear();
+      } else if (j.results && j.results.length) {
+        const nowTs = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        for (const r of j.results) {
+          if (!resultTimestamps.has(r.formatted)) {
+            resultTimestamps.set(r.formatted, nowTs);
+          }
+        }
+      }
+
       const pct = j.total > 0 ? Math.round((j.checked / j.total) * 100) : 0;
       document.getElementById('stTotal').textContent = j.total;
       document.getElementById('stChecked').textContent = j.checked;
@@ -2047,6 +2404,7 @@
       const progFill = document.getElementById('progFill');
       progFill.style.width = pct + '%';
       progFill.classList.toggle('running', Boolean(j.running));
+      document.getElementById('progPercentLbl').textContent = pct + '%';
 
       const stage = document.getElementById('verifyStage');
       const stTitle = document.getElementById('verifyStageTitle');
@@ -2068,11 +2426,15 @@
         ticker.textContent = '100%';
       } else {
         stTitle.textContent = 'Verification Engine Idle';
-        stSub.textContent = 'Paste numbers or upload a file to begin real-time WhatsApp USync verification.';
+        stSub.textContent = 'Paste numbers or drop a file on the left to start real-time WhatsApp verification.';
         ticker.textContent = '0%';
       }
 
-      document.getElementById('startBtn').disabled = j.running || !data.wa.connected;
+      const startBtn = document.getElementById('startBtn');
+      const startBtnText = document.getElementById('startBtnText');
+      startBtn.disabled = j.running || !data.wa.connected;
+      startBtn.classList.toggle('is-loading', Boolean(j.running));
+      startBtnText.textContent = j.running ? 'Checking Numbers...' : 'Start Checking';
       document.getElementById('stopBtn').disabled = !j.running;
 
       lastResults = j.results || [];
@@ -2149,7 +2511,7 @@
           <td>${waPill}</td>
           <td>${u.total_checks}</td>
           <td>${stPill}</td>
-          <td><button type="button" class="btn-secondary" onclick="inspectUser('${escapeHtml(u.tg_id)}')" style="min-height:30px; padding:4px 10px; font-size:0.76rem;">Manage</button></td>
+          <td><button type="button" class="btn-secondary btn-mini" onclick="inspectUser('${escapeHtml(u.tg_id)}')">Manage</button></td>
         </tr>`;
       }).join('');
     }
@@ -2278,9 +2640,9 @@
       if (es) es.close();
       const dot = document.getElementById('liveDot'); const lbl = document.getElementById('liveLabel');
       es = new EventSource('/api/stream');
-      es.onopen = () => { dot.style.background = '#16a34a'; lbl.textContent = 'Live System'; };
+      es.onopen = () => { dot.style.color = '#10B981'; dot.style.background = '#10B981'; lbl.textContent = 'API Online'; };
       es.onmessage = (ev) => { try { applyState(JSON.parse(ev.data)); } catch {} };
-      es.onerror = () => { dot.style.background = '#d97706'; lbl.textContent = 'Reconnecting...'; };
+      es.onerror = () => { dot.style.color = '#D97706'; dot.style.background = '#D97706'; lbl.textContent = 'Reconnecting...'; };
     }
 
     function copyCode() { safeCopy(document.getElementById('pairCodeDisplay').textContent, 'Pairing code copied'); }
@@ -2315,11 +2677,31 @@
 
     async function startCheck(e) {
       e.preventDefault();
-      const res = await fetch('/api/check', { method: 'POST', body: new FormData(document.getElementById('checkForm')) });
-      const data = await res.json();
-      if (data.ok) showToast(`Verification started for ${data.total} numbers`);
-      else showToast(data.error || 'Unable to start verification');
+      const startBtn = document.getElementById('startBtn');
+      const startBtnText = document.getElementById('startBtnText');
+      startBtn.disabled = true;
+      startBtn.classList.add('is-loading');
+      startBtnText.textContent = 'Starting...';
+      try {
+        const res = await fetch('/api/check', { method: 'POST', body: new FormData(document.getElementById('checkForm')) });
+        const data = await res.json();
+        if (data.ok) {
+          resultTimestamps.clear();
+          showToast(`Verification started for ${data.total} numbers`);
+        } else {
+          showToast(data.error || 'Unable to start verification');
+          startBtn.disabled = false;
+          startBtn.classList.remove('is-loading');
+          startBtnText.textContent = 'Start Checking';
+        }
+      } catch {
+        showToast('Network error while starting check');
+        startBtn.disabled = false;
+        startBtn.classList.remove('is-loading');
+        startBtnText.textContent = 'Start Checking';
+      }
     }
+
     async function stopCheck() { await fetch('/api/stop', { method: 'POST' }); showToast('Stopping verification...'); }
     async function logoutWa() {
       const res = await fetch('/api/logout-wa', { method: 'POST' });
