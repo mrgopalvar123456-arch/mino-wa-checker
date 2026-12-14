@@ -1,0 +1,9 @@
+{
+  "name": "mino-whatsapp-checker-web",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vercel dev"
+  }
+}
