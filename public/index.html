@@ -1,0 +1,2333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>MINO WhatsApp Number Checker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f5f0;
+      --surface: #ffffff;
+      --surface-2: #faf9f5;
+      --surface-3: #f0eee6;
+      --ink: #18181b;
+      --ink-2: #52525b;
+      --ink-3: #71717a;
+      --line: #e5e2da;
+      --line-strong: #d3cfc4;
+      --accent: #0f766e;
+      --accent-hover: #115e59;
+      --accent-soft: #f0fdfa;
+      --accent-line: #99f6e4;
+      --tg-blue: #1d6fb8;
+      --tg-blue-hover: #175a96;
+      --tg-soft: #eff6ff;
+      --tg-line: #bfdbfe;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-line: #bbf7d0;
+      --bad: #be123c;
+      --bad-bg: #fff1f2;
+      --bad-line: #fecdd3;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+      --warn-line: #fde68a;
+      --shadow-xs: 0 1px 2px rgba(24, 24, 27, 0.04);
+      --shadow-sm: 0 1px 3px rgba(24, 24, 27, 0.05), 0 10px 28px -10px rgba(24, 24, 27, 0.08);
+      --shadow-lg: 0 18px 44px -16px rgba(24, 24, 27, 0.14);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; overflow-x: clip;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50; height: 62px;
+      background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 18px; gap: 12px;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .menu-btn {
+      width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+      background: var(--surface); border: 1px solid var(--line); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: 0.15s; box-shadow: var(--shadow-xs); padding: 0;
+    }
+    .menu-btn:hover { background: var(--surface-3); border-color: var(--line-strong); }
+    .menu-btn:active { transform: translateY(1px); }
+
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-mark {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: var(--accent); color: #fff; font-weight: 800; font-size: 0.84rem;
+      display: flex; align-items: center; justify-content: center; letter-spacing: -0.02em;
+    }
+    .brand-text { min-width: 0; }
+    .brand-name {
+      font-size: 0.95rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .brand-meta { font-size: 0.7rem; font-weight: 600; color: var(--ink-3); display: flex; align-items: center; gap: 5px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; display: inline-block; flex-shrink: 0; }
+
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .status-badge {
+      padding: 5px 11px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
+      border: 1px solid transparent; white-space: nowrap;
+    }
+    .status-badge.ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-line); }
+    .status-badge.no { background: var(--warn-bg); color: var(--warn); border-color: var(--warn-line); }
+    .dev-pill {
+      display: inline-flex; align-items: center; gap: 5px; text-decoration: none;
+      font-size: 0.74rem; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-line);
+      padding: 6px 11px; border-radius: 9px; white-space: nowrap; transition: 0.15s;
+    }
+    .dev-pill:hover { background: #ccfbf1; }
+    .engine-pill-btn {
+      font-size: 0.72rem; font-weight: 700; padding: 6px 10px; min-height: 32px;
+      border-radius: 9px; background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
+    }
+
+    /* Left Drawer */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 80; background: rgba(24, 24, 27, 0.38);
+      backdrop-filter: blur(2px); opacity: 0; pointer-events: none; transition: opacity 0.22s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+
+    .drawer {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 90; width: 288px; max-width: 84vw;
+      background: var(--surface); border-right: 1px solid var(--line);
+      box-shadow: 12px 0 36px rgba(24, 24, 27, 0.12);
+      transform: translateX(-102%); transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex; flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 16px; border-bottom: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .drawer-user {
+      margin: 12px 14px 6px; padding: 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px solid var(--line);
+    }
+    .drawer-nav { padding: 8px 12px; display: grid; gap: 4px; flex: 1; overflow-y: auto; align-content: start; }
+    .drawer-item {
+      width: 100%; border: none; background: transparent; color: var(--ink-2);
+      padding: 11px 12px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+      display: flex; align-items: center; justify-content: flex-start; gap: 11px; cursor: pointer; text-align: left;
+      text-decoration: none; transition: 0.14s;
+    }
+    .drawer-item:hover { background: var(--surface-3); color: var(--ink); }
+    .drawer-item.active { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .drawer-item svg { width: 18px; height: 18px; flex-shrink: 0; }
+    .drawer-foot { padding: 14px; border-top: 1px solid var(--line); display: grid; gap: 8px; }
+
+    /* Shell */
+    .shell {
+      max-width: 1180px; width: 100%; margin: 0 auto; padding: 20px 16px 38px;
+      flex: 1; display: grid; gap: 18px; align-content: start;
+    }
+
+    /* Intro Strip */
+    .intro-strip {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 16px 20px; box-shadow: var(--shadow-xs);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    }
+    .intro-strip h1 { margin: 0; font-size: 1.15rem; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); }
+    .intro-strip p { margin: 3px 0 0; font-size: 0.83rem; color: var(--ink-2); max-width: 620px; line-height: 1.5; }
+    .intro-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      font-size: 0.74rem; font-weight: 700; padding: 6px 11px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--line); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+
+    /* ==================== DEDICATED AUTH GATE ==================== */
+    .tg-auth-shell { max-width: 980px; margin: 8px auto; width: 100%; }
+    .tg-auth-grid {
+      display: grid; grid-template-columns: 0.92fr 1.18fr;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 22px;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .tg-auth-aside {
+      background: #142b28; color: #f4f4f0; padding: 32px 28px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 24px;
+    }
+    .tg-aside-badge {
+      display: inline-flex; align-items: center; gap: 7px; align-self: flex-start;
+      padding: 6px 12px; border-radius: 999px; font-size: 0.73rem; font-weight: 700;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16); color: #a7f3d0;
+    }
+    .tg-auth-aside h2 {
+      margin: 14px 0 8px; font-size: 1.46rem; font-weight: 800; letter-spacing: -0.025em; line-height: 1.25; color: #ffffff;
+    }
+    .tg-auth-aside p { margin: 0; font-size: 0.86rem; color: #cbd5d1; line-height: 1.55; }
+    .tg-steps { display: grid; gap: 14px; margin-top: 22px; }
+    .tg-step { display: flex; gap: 12px; align-items: flex-start; }
+    .tg-step-num {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      background: rgba(153, 246, 228, 0.14); border: 1px solid rgba(153, 246, 228, 0.28);
+      color: #99f6e4; font-size: 0.78rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .tg-step-title { font-size: 0.84rem; font-weight: 700; color: #ffffff; }
+    .tg-step-desc { font-size: 0.77rem; color: #b5c7c2; margin-top: 2px; line-height: 1.4; }
+    .tg-aside-foot {
+      padding-top: 16px; border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 0.75rem; color: #9ab3ad;
+    }
+
+    .tg-auth-main { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+
+    .auth-mode-tabs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px;
+      background: var(--surface-3); border: 1px solid var(--line);
+      padding: 4px; border-radius: 12px; margin-bottom: 18px;
+    }
+    .auth-mode-btn {
+      border: none; background: transparent; color: var(--ink-2);
+      padding: 9px 8px; border-radius: 9px; font-size: 0.8rem; font-weight: 700;
+      cursor: pointer; transition: 0.14s; min-height: 38px;
+    }
+    .auth-mode-btn.active {
+      background: var(--surface); color: var(--accent); box-shadow: var(--shadow-xs);
+    }
+
+    .pw-wrap { position: relative; display: flex; align-items: center; }
+    .pw-wrap input { padding-right: 44px; }
+    .pw-eye {
+      position: absolute; right: 6px; width: 34px; height: 34px !important; min-height: 34px !important;
+      padding: 0 !important; background: transparent !important; color: var(--ink-3) !important;
+      border-radius: 8px; border: none;
+    }
+    .pw-eye:hover { color: var(--ink) !important; background: var(--surface-3) !important; }
+
+    .tg-launch-btn {
+      width: 100%; min-height: 46px; background: var(--tg-blue); color: #fff;
+      padding: 10px 16px; border-radius: 12px; font-size: 0.88rem; font-weight: 700;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      box-shadow: 0 5px 15px rgba(29, 111, 184, 0.22); transition: 0.16s;
+    }
+    .tg-launch-btn:hover { background: var(--tg-blue-hover); }
+
+    .nonce-wait {
+      margin-top: 8px; padding: 8px 12px; border-radius: 10px;
+      background: var(--tg-soft); border: 1px solid var(--tg-line); color: var(--tg-blue);
+      font-size: 0.76rem; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .pulse-dot {
+      width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+      animation: pulseBeat 1.4s ease-in-out infinite;
+    }
+    @keyframes pulseBeat {
+      0%, 100% { transform: scale(0.85); opacity: 0.55; }
+      50% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .divider {
+      display: flex; align-items: center; color: var(--ink-3);
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em; margin: 16px 0;
+    }
+    .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid var(--line); }
+    .divider:not(:empty)::before { margin-right: 10px; }
+    .divider:not(:empty)::after { margin-left: 10px; }
+
+    .otp-header-row {
+      display: flex; justify-content: space-between; align-items: center; margin: 12px 0 7px;
+    }
+    .otp-header-row label { margin: 0; }
+    .otp-timer-badge {
+      font-size: 0.72rem; font-weight: 700; color: var(--accent);
+      background: var(--accent-soft); border: 1px solid var(--accent-line);
+      padding: 3px 9px; border-radius: 999px; display: none;
+    }
+    .otp-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin-bottom: 14px; }
+    .otp-box {
+      width: 100%; height: 50px !important; min-height: 50px !important;
+      padding: 0 !important; text-align: center;
+      font-family: "JetBrains Mono", monospace !important; font-size: 1.28rem !important; font-weight: 800;
+      border: 1.5px solid var(--line-strong) !important; border-radius: 11px !important;
+      background: var(--surface-2) !important; color: var(--ink); transition: 0.15s;
+    }
+    .otp-box:focus {
+      background: #ffffff !important; border-color: var(--tg-blue) !important;
+      box-shadow: 0 0 0 3px rgba(29, 111, 184, 0.15) !important; transform: translateY(-1px);
+    }
+    .otp-box.filled { background: #ffffff !important; border-color: var(--accent) !important; }
+
+    .setup-card {
+      max-width: 560px; margin: 16px auto; width: 100%;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
+      padding: 24px; box-shadow: var(--shadow-lg);
+    }
+
+    /* ==================== WORKSPACE & ANIMATIONS ==================== */
+    .ws-nav {
+      display: flex; gap: 6px; overflow-x: auto; padding: 5px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 13px;
+      box-shadow: var(--shadow-xs);
+    }
+    .ws-tab {
+      border: none; background: transparent; color: var(--ink-2); padding: 9px 14px;
+      border-radius: 9px; font-size: 0.83rem; font-weight: 600; cursor: pointer;
+      white-space: nowrap; transition: 0.14s; min-height: 38px;
+    }
+    .ws-tab:hover { background: var(--surface-3); color: var(--ink); }
+    .ws-tab.active { background: var(--accent); color: #fff; font-weight: 700; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25); }
+    .ws-tab.admin-tab { color: var(--bad); }
+    .ws-tab.admin-tab.active { background: #18181b; color: #fff; box-shadow: 0 2px 6px rgba(24, 24, 27, 0.25); }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 20px; box-shadow: var(--shadow-sm); min-width: 0;
+    }
+    .card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line);
+    }
+    .card-head h2 { margin: 0; font-size: 1.02rem; font-weight: 800; letter-spacing: -0.015em; color: var(--ink); }
+
+    .grid-2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 18px; }
+    .grid-equal { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+
+    .alert { padding: 11px 13px; border-radius: 10px; font-size: 0.83rem; font-weight: 500; margin: 10px 0; display: none; line-height: 1.45; }
+    .alert.err { background: var(--bad-bg); border: 1px solid var(--bad-line); color: var(--bad); }
+    .alert.ok { background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok); }
+
+    .toast-box {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      z-index: 120; background: #18181b; color: #fff; padding: 11px 18px; border-radius: 12px;
+      font-size: 0.84rem; font-weight: 600; box-shadow: 0 12px 28px rgba(24, 24, 27, 0.25);
+      opacity: 0; pointer-events: none; transition: 0.22s ease; max-width: 90vw; text-align: center;
+    }
+    .toast-box.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .seg-tabs {
+      display: inline-flex; background: var(--surface-3); border: 1px solid var(--line);
+      padding: 4px; border-radius: 11px; gap: 4px; margin-bottom: 16px; max-width: 100%; overflow-x: auto;
+    }
+    .seg-btn {
+      border: none; background: transparent; color: var(--ink-2); padding: 8px 13px;
+      border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.14s; min-height: 36px;
+    }
+    .seg-btn.active { background: var(--surface); color: var(--accent); font-weight: 700; box-shadow: var(--shadow-xs); }
+
+    label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--ink-2); margin: 11px 0 5px; }
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="url"], input[type="file"], select, textarea {
+      width: 100%; max-width: 100%; min-width: 0; min-height: 44px;
+      background: var(--surface); border: 1.5px solid var(--line-strong); color: var(--ink);
+      border-radius: 10px; padding: 10px 12px; font-size: 0.94rem; transition: 0.15s;
+      font-family: inherit;
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+    textarea { min-height: 140px; resize: vertical; font-family: "JetBrains Mono", monospace; font-size: 0.85rem; line-height: 1.5; }
+
+    .phone-grid { display: grid; grid-template-columns: 155px 1fr; gap: 10px; }
+    .row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .flex-row { display: flex; gap: 8px; align-items: center; width: 100%; }
+    .flex-row input { flex: 1; min-width: 0; }
+    .flex-row button { flex-shrink: 0; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    button, a.btn {
+      min-height: 42px; border: none; border-radius: 10px; padding: 9px 15px; font-size: 0.84rem; font-weight: 700;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; transition: 0.14s;
+      font-family: inherit;
+    }
+    button:active, a.btn:active { transform: translateY(1px); }
+    .btn-primary { background: var(--accent); color: #fff; box-shadow: 0 1px 2px rgba(15, 118, 110, 0.25); }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-secondary { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent-line); }
+    .btn-secondary:hover { background: #ccfbf1; }
+    .btn-ghost { background: var(--surface-3); color: var(--ink-2); border: 1px solid var(--line); }
+    .btn-ghost:hover { background: #e6e3da; color: var(--ink); }
+    .btn-danger { background: var(--bad); color: #fff; }
+    .btn-danger:hover { background: #9f1239; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .flt-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* Animations */
+    .pair-card {
+      background: var(--accent-soft); border: 1.5px solid var(--accent); border-radius: 14px;
+      padding: 16px; text-align: center; margin-top: 14px;
+      animation: popIn 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .pair-code {
+      font-family: "JetBrains Mono", monospace; font-size: 1.85rem; font-weight: 800;
+      letter-spacing: 3px; color: var(--accent-hover); margin: 8px 0 12px;
+    }
+    .qr-stage {
+      background: var(--surface-2); border: 1.5px dashed var(--accent-line); border-radius: 14px;
+      padding: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 245px; text-align: center;
+    }
+    .qr-frame {
+      position: relative; display: inline-block; padding: 10px; background: #fff;
+      border-radius: 14px; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+      overflow: hidden; animation: popIn 0.3s ease;
+    }
+    .qr-frame img { max-width: 200px; width: 100%; height: auto; display: block; border-radius: 6px; }
+    .qr-scan-line {
+      position: absolute; left: 8px; right: 8px; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      box-shadow: 0 0 8px rgba(15, 118, 110, 0.55);
+      animation: qrSweep 2.4s ease-in-out infinite;
+    }
+    @keyframes qrSweep {
+      0%, 100% { top: 12px; opacity: 0.35; }
+      50% { top: calc(100% - 14px); opacity: 0.95; }
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95) translateY(4px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .connected-banner {
+      background: var(--ok-bg); border: 1px solid var(--ok-line); border-radius: 14px;
+      padding: 18px; animation: popIn 0.28s ease;
+    }
+    .check-circle-anim {
+      width: 40px; height: 40px; border-radius: 50%; background: var(--ok); color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .check-circle-anim svg path {
+      stroke-dasharray: 32; stroke-dashoffset: 32;
+      animation: drawCheck 0.45s 0.1s ease forwards;
+    }
+    @keyframes drawCheck { to { stroke-dashoffset: 0; } }
+
+    .spinner {
+      width: 28px; height: 28px; border: 3px solid var(--line); border-top-color: var(--accent);
+      border-radius: 50%; animation: spin 0.8s linear infinite; margin-bottom: 10px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .step-list { display: grid; gap: 11px; }
+    .step-item { display: flex; gap: 11px; align-items: flex-start; font-size: 0.84rem; color: var(--ink-2); line-height: 1.5; }
+    .step-num {
+      width: 24px; height: 24px; border-radius: 50%; background: var(--accent); color: #fff;
+      font-size: 0.75rem; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* Live Verification Telemetry Display */
+    .verify-stage {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 14px;
+      padding: 14px; margin-bottom: 14px; display: flex; align-items: center; gap: 14px;
+      transition: border-color 0.25s, background 0.25s;
+    }
+    .verify-stage.is-running { background: var(--accent-soft); border-color: var(--accent-line); }
+    .verify-stage.is-done { background: var(--ok-bg); border-color: var(--ok-line); }
+    .radar-wrap {
+      position: relative; width: 44px; height: 44px; border-radius: 12px;
+      background: var(--surface); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: var(--ink-3);
+    }
+    .verify-stage.is-running .radar-wrap { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .verify-stage.is-done .radar-wrap { background: var(--ok); border-color: var(--ok); color: #fff; }
+    .radar-ring {
+      position: absolute; inset: -4px; border-radius: 15px; border: 2px solid var(--accent);
+      opacity: 0; pointer-events: none;
+    }
+    .verify-stage.is-running .radar-ring { animation: radarRipple 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
+    @keyframes radarRipple { 0% { transform: scale(0.92); opacity: 0.65; } 100% { transform: scale(1.26); opacity: 0; } }
+    .verify-meta { min-width: 0; flex: 1; }
+    .verify-title { font-size: 0.86rem; font-weight: 800; color: var(--ink); }
+    .verify-sub { font-size: 0.77rem; color: var(--ink-2); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .live-ticker-pill {
+      font-family: "JetBrains Mono", monospace; font-size: 0.73rem; font-weight: 700;
+      padding: 4px 10px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
+      color: var(--ink-2); white-space: nowrap; flex-shrink: 0;
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 9px; margin-bottom: 12px; }
+    .stat { background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 11px 8px; text-align: center; }
+    .stat .num { font-size: 1.2rem; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .stat .lbl { font-size: 0.71rem; color: var(--ink-3); font-weight: 600; margin-top: 2px; }
+
+    .progress-bar { height: 10px; background: var(--surface-3); border-radius: 999px; overflow: hidden; margin: 10px 0; border: 1px solid var(--line); }
+    .progress-fill { height: 100%; background: var(--accent); width: 0%; transition: width 0.25s ease; border-radius: 999px; }
+    .progress-fill.running {
+      background-image: linear-gradient(120deg, rgba(255,255,255,0.18) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.18) 50%, rgba(255,255,255,0.18) 75%, transparent 75%, transparent);
+      background-size: 24px 24px; animation: stripeMove 0.8s linear infinite;
+    }
+    @keyframes stripeMove { from { background-position: 0 0; } to { background-position: 24px 0; } }
+
+    .table-wrap { max-height: 410px; overflow: auto; border: 1px solid var(--line); border-radius: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    th { background: var(--surface-2); color: var(--ink-2); position: sticky; top: 0; font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.04em; z-index: 2; }
+    tbody tr { animation: rowFade 0.18s ease; }
+    tbody tr:hover { background: var(--accent-soft); }
+    @keyframes rowFade { from { opacity: 0.3; } to { opacity: 1; } }
+
+    .pill { padding: 3px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; display: inline-flex; align-items: center; }
+    .pill.avail { background: var(--ok-bg); color: var(--ok); }
+    .pill.not { background: var(--bad-bg); color: var(--bad); }
+    .pill.err { background: var(--warn-bg); color: var(--warn); }
+
+    .code-dark {
+      background: #18181b; color: #f4f4f5; border-radius: 12px; padding: 13px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.77rem;
+      overflow-wrap: anywhere; white-space: pre-wrap; line-height: 1.5;
+    }
+    .code-light {
+      background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
+      font-family: "JetBrains Mono", monospace; font-size: 0.77rem; color: var(--accent-hover);
+      overflow-wrap: anywhere; word-break: break-all;
+    }
+    .endpoint-card { border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; background: var(--surface-2); }
+    .method { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 800; margin-right: 6px; }
+    .method.get { background: #e0f2fe; color: #0369a1; }
+    .method.post { background: #dcfce7; color: #15803d; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 100; background: rgba(24, 24, 27, 0.45);
+      backdrop-filter: blur(3px); display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      padding: 22px; width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      box-shadow: var(--shadow-lg); animation: popIn 0.2s ease;
+    }
+
+    footer {
+      text-align: center; color: var(--ink-3); font-size: 0.78rem; font-weight: 600;
+      padding: 16px; border-top: 1px solid var(--line); background: var(--surface); margin-top: auto;
+    }
+
+    @media (max-width: 900px) {
+      .tg-auth-grid { grid-template-columns: 1fr; }
+      .tg-auth-aside { padding: 20px; gap: 12px; }
+      .tg-auth-aside h2 { font-size: 1.24rem; margin-top: 10px; }
+      .tg-steps { display: none; }
+      .grid-2, .grid-equal { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .topbar { padding: 0 12px; height: 58px; }
+      .dev-pill { display: none; }
+      .shell { padding: 14px 12px 28px; gap: 14px; }
+      .card, .intro-strip { padding: 15px; border-radius: 14px; }
+      .tg-auth-main { padding: 18px 15px; }
+      .otp-boxes { gap: 6px; }
+      .otp-box { height: 46px !important; min-height: 46px !important; font-size: 1.15rem !important; border-radius: 10px !important; }
+      .phone-grid, .row-3 { grid-template-columns: 1fr; }
+      .flex-row { flex-wrap: wrap; }
+      .flex-row button { width: 100%; }
+      .live-ticker-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBox" class="toast-box"></div>
+
+  <!-- Engine Connection Modal -->
+  <div id="engineModal" class="modal-backdrop" onclick="if(event.target===this)closeEngineModal()">
+    <div class="modal-card" style="max-width:460px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h3 style="margin:0; font-size:1.05rem; font-weight:800;">Backend Engine Connection</h3>
+        <button class="menu-btn" onclick="closeEngineModal()" style="width:32px; height:32px;">&times;</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:0.83rem; color:var(--ink-2); line-height:1.5;">
+        Paste your live <strong>Backend Engine HTTPS URL</strong> (Railway, Render, Koyeb, or VPS) where <code>backend/main.py</code> is running.
+      </p>
+      <div id="modalErr" class="alert err"></div>
+      <label for="modalEngineUrl">Engine HTTPS URL</label>
+      <input type="url" id="modalEngineUrl" placeholder="https://your-engine-domain.com" />
+      <div class="btn-row">
+        <button type="button" class="btn-primary" id="saveModalEngineBtn" onclick="saveEngineUrl('modalEngineUrl','saveModalEngineBtn','modalErr')">Connect Engine</button>
+        <button type="button" class="btn-ghost" onclick="clearEngineCookie()">Reset Override</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin User Inspector Modal -->
+  <div id="userInspectModal" class="modal-backdrop" onclick="if(event.target===this)closeInspectModal()">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:1.05rem; font-weight:800;">User Account Inspector</h3>
+        <button class="menu-btn" onclick="closeInspectModal()" style="width:32px; height:32px;">&times;</button>
+      </div>
+      <div id="inspectBody" style="font-size:0.84rem; color:var(--ink-2);">Loading...</div>
+    </div>
+  </div>
+
+  <!-- Left 3-Line Menu Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop" onclick="closeDrawer()"></div>
+  <aside id="leftDrawer" class="drawer" aria-label="Navigation Menu">
+    <div class="drawer-head">
+      <div class="brand">
+        <div class="brand-mark">MN</div>
+        <div class="brand-name" id="drawerSiteTitle">MINO Checker</div>
+      </div>
+      <button class="menu-btn" onclick="closeDrawer()" aria-label="Close menu" style="width:34px;height:34px;">
+        <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2.2" fill="none"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="drawer-user" id="drawerUserBox" style="display:none;">
+      <div style="font-size:0.72rem; color:var(--ink-3); font-weight:700; text-transform:uppercase;">Signed In</div>
+      <div id="drawerUserBadge" style="font-size:0.88rem; font-weight:800; color:var(--ink); margin-top:2px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">User</div>
+      <div id="drawerEmailBadge" style="font-size:0.75rem; color:var(--ink-2); margin-top:1px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"></div>
+      <div id="drawerWaStatus" style="font-size:0.76rem; font-weight:600; color:var(--accent); margin-top:5px;">WhatsApp: Not Linked</div>
+    </div>
+
+    <nav class="drawer-nav" id="drawerNavAuthed" style="display:none;">
+      <button class="drawer-item active" id="dNavLink" onclick="navTo('link')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        <span>Link WhatsApp</span>
+      </button>
+      <button class="drawer-item" id="dNavCheck" onclick="navTo('checker')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>Fast Number Checker</span>
+      </button>
+      <button class="drawer-item" id="dNavApi" onclick="navTo('api')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        <span>API &amp; Documentation</span>
+      </button>
+      <button class="drawer-item" id="dNavLogs" onclick="navTo('logs')">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        <span>System Logs</span>
+      </button>
+      <button class="drawer-item" id="dNavAdmin" onclick="navTo('admin')" style="display:none; color:var(--bad);">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span>Admin Control Center</span>
+      </button>
+      <button class="drawer-item" onclick="closeDrawer(); openEngineModal();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Engine Connection</span>
+      </button>
+      <a class="drawer-item" id="drawerDevLink" href="https://t.me/NETBOLDNETMAIR0" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Developer Support</span>
+      </a>
+    </nav>
+
+    <nav class="drawer-nav" id="drawerNavGuest">
+      <div style="padding:10px 8px; font-size:0.84rem; color:var(--ink-2); line-height:1.5;">
+        Sign in with Gmail &amp; Password or create a new Telegram-verified account to access your private workspace.
+      </div>
+      <button class="drawer-item" onclick="closeDrawer(); openEngineModal();">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        <span>Engine Connection</span>
+      </button>
+      <a class="drawer-item" id="drawerDevLinkGuest" href="https://t.me/NETBOLDNETMAIR0" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span>Developer (@NETBOLDNETMAIR0)</span>
+      </a>
+    </nav>
+
+    <div class="drawer-foot" id="drawerFoot" style="display:none;">
+      <button class="btn-ghost" onclick="logoutWa(); closeDrawer();" style="width:100%;">Unlink WhatsApp</button>
+      <button class="btn-danger" onclick="logoutAccount()" style="width:100%;">Logout Account</button>
+    </div>
+  </aside>
+
+  <!-- Sticky Topbar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="menu-btn" onclick="openDrawer()" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand">
+        <div class="brand-mark">MN</div>
+        <div class="brand-text">
+          <div class="brand-name" id="navSiteTitle">MINO WhatsApp Number Checker</div>
+          <div class="brand-meta"><span class="dot" id="liveDot"></span><span id="liveLabel">Live System</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <button type="button" class="engine-pill-btn" id="topEngineBtn" onclick="openEngineModal()" style="display:none;">Engine Node</button>
+      <a class="dev-pill" id="navDevLink" href="https://t.me/NETBOLDNETMAIR0" target="_blank">Dev: @NETBOLDNETMAIR0</a>
+      <span class="status-badge no" id="connBadge" style="display:none;">Not Linked</span>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ENGINE SETUP GATE -->
+    <section id="engineSetupCard" class="setup-card" style="display:none;">
+      <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+        <div class="brand-mark">EN</div>
+        <div>
+          <h2 style="margin:0; font-size:1.1rem; font-weight:800;">Connect Your MINO Backend Engine</h2>
+          <div style="font-size:0.78rem; color:var(--ink-3);">Vercel Frontend Ready &bull; Link Python + Baileys Server</div>
+        </div>
+      </div>
+      <p style="font-size:0.85rem; color:var(--ink-2); line-height:1.55; margin:0 0 12px;">
+        Deploy <code>backend/main.py</code> on Railway, Render, Koyeb, or your VPS and paste its HTTPS URL below (or set <code>BACKEND_URL</code> in Vercel Environment Variables).
+      </p>
+      <div id="setupErr" class="alert err"></div>
+      <label for="setupEngineUrl">Engine HTTPS URL</label>
+      <div class="flex-row">
+        <input type="url" id="setupEngineUrl" placeholder="https://your-engine-domain.com" onkeydown="if(event.key==='Enter')saveEngineUrl('setupEngineUrl','setupSaveBtn','setupErr')" />
+        <button type="button" class="btn-primary" id="setupSaveBtn" onclick="saveEngineUrl('setupEngineUrl','setupSaveBtn','setupErr')">Connect</button>
+      </div>
+    </section>
+
+    <div id="maintCard" class="card" style="display:none; max-width:480px; margin:16px auto; text-align:center;">
+      <h2 style="color:var(--bad); margin-top:0;">Platform Under Maintenance</h2>
+      <p style="color:var(--ink-2); font-size:0.9rem;">Public access is temporarily paused by the administrator. Please check back shortly.</p>
+      <button type="button" class="btn-secondary" onclick="showMaintAdminLogin()" style="margin-top:8px;">Administrator Login</button>
+    </div>
+
+    <!-- DEDICATED AUTH GATE -->
+    <section id="loginGate" class="tg-auth-shell" style="display:none;">
+      <div class="tg-auth-grid">
+        <aside class="tg-auth-aside">
+          <div>
+            <span class="tg-aside-badge"><span class="pulse-dot"></span> Telegram Identity Verified</span>
+            <h2 id="authSiteTitle">MINO WhatsApp Number Checker</h2>
+            <p id="authSiteSub">Private Telegram-verified workspace for fast WhatsApp availability checks and REST API automation.</p>
+
+            <div class="tg-steps">
+              <div class="tg-step">
+                <div class="tg-step-num">1</div>
+                <div>
+                  <div class="tg-step-title">Verify Identity via Telegram</div>
+                  <div class="tg-step-desc">During Sign Up, confirm your Telegram account with a 6-digit one-time verification code.</div>
+                </div>
+              </div>
+              <div class="tg-step">
+                <div class="tg-step-num">2</div>
+                <div>
+                  <div class="tg-step-title">Sign In Anytime with Gmail &amp; Password</div>
+                  <div class="tg-step-desc">Once verified, log straight into your private workspace using your Gmail and password.</div>
+                </div>
+              </div>
+              <div class="tg-step">
+                <div class="tg-step-num">3</div>
+                <div>
+                  <div class="tg-step-title">Isolated WhatsApp &amp; API Key</div>
+                  <div class="tg-step-desc">Your WhatsApp device link, checker telemetry, and REST API key stay completely isolated.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tg-aside-foot">
+            <span>Zero-Delay USync Engine</span>
+            <span id="authDevLabel">Support: @NETBOLDNETMAIR0</span>
+          </div>
+        </aside>
+
+        <div class="tg-auth-main">
+          <div class="auth-mode-tabs">
+            <button type="button" class="auth-mode-btn active" id="tabAuthSignin" onclick="switchAuthMode('signin')">Sign In</button>
+            <button type="button" class="auth-mode-btn" id="tabAuthSignup" onclick="switchAuthMode('signup')">Create Account</button>
+            <button type="button" class="auth-mode-btn" id="tabAuthTg" onclick="switchAuthMode('tg')">Telegram OTP</button>
+          </div>
+
+          <div id="authErr" class="alert err"></div>
+          <div id="authOk" class="alert ok"></div>
+
+          <!-- MODE 1: SIGN IN WITH GMAIL & PASSWORD -->
+          <div id="panelSignin">
+            <label for="loginEmail" style="margin-top:0;">Gmail / Email Address</label>
+            <input type="email" id="loginEmail" placeholder="example@gmail.com" autocomplete="email" onkeydown="if(event.key==='Enter')document.getElementById('loginPassword').focus()" />
+
+            <label for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="current-password" onkeydown="if(event.key==='Enter')loginWithPassword()" />
+              <button type="button" class="pw-eye" onclick="togglePw('loginPassword')" aria-label="Toggle password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:10px; font-size:0.78rem;">
+              <button type="button" onclick="switchAuthMode('reset')" style="background:none; color:var(--tg-blue); padding:0; min-height:auto; font-size:0.78rem;">Forgot Password?</button>
+              <button type="button" onclick="switchAuthMode('signup')" style="background:none; color:var(--accent); padding:0; min-height:auto; font-size:0.78rem;">New user? Create Account &rarr;</button>
+            </div>
+
+            <button type="button" class="btn-primary" id="loginBtn" onclick="loginWithPassword()" style="width:100%; min-height:46px; margin-top:16px;">Sign In to Workspace</button>
+
+            <div class="divider">OR QUICK ACCESS</div>
+            <button type="button" class="btn-ghost" onclick="switchAuthMode('tg')" style="width:100%;">Login via Telegram OTP Instead</button>
+          </div>
+
+          <!-- MODE 2: CREATE ACCOUNT -->
+          <div id="panelSignup" style="display:none;">
+            <div class="grid-equal" style="gap:10px;">
+              <div>
+                <label for="signupName" style="margin-top:0;">Full Name</label>
+                <input type="text" id="signupName" placeholder="Your Name" autocomplete="name" />
+              </div>
+              <div>
+                <label for="signupEmail" style="margin-top:0;">Gmail Address</label>
+                <input type="email" id="signupEmail" placeholder="you@gmail.com" autocomplete="email" />
+              </div>
+            </div>
+
+            <label for="signupPassword">Create Password (min 6 chars)</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupPassword" placeholder="Minimum 6 characters" autocomplete="new-password" />
+              <button type="button" class="pw-eye" onclick="togglePw('signupPassword')" aria-label="Toggle password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <div class="divider">TELEGRAM IDENTITY VERIFICATION</div>
+
+            <a id="tgSignupLinkBtn" class="tg-launch-btn" href="#" target="_blank">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.87 7.97-3.43 3.79-1.58 4.58-1.85 5.1-1.86.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06-.01.24-.03.33z"/></svg>
+              <span>Open Telegram Bot &amp; Get Verification Code</span>
+            </a>
+
+            <label for="signupTgIdent">Telegram ID or @username</label>
+            <div class="flex-row">
+              <input type="text" id="signupTgIdent" placeholder="e.g. 123456789 or @username" />
+              <button type="button" class="btn-secondary" id="signupSendOtpBtn" onclick="sendSignupOtp()">Send Code</button>
+            </div>
+
+            <div class="otp-header-row">
+              <label for="sOtp0">Telegram 6-Digit Code</label>
+              <span class="otp-timer-badge" id="signupOtpBadge">Valid 05:00</span>
+            </div>
+            <div class="otp-boxes">
+              <input type="text" class="otp-box s-otp" id="sOtp0" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="text" class="otp-box s-otp" id="sOtp1" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box s-otp" id="sOtp2" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box s-otp" id="sOtp3" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box s-otp" id="sOtp4" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box s-otp" id="sOtp5" maxlength="1" inputmode="numeric" />
+            </div>
+
+            <button type="button" class="btn-primary" id="signupSubmitBtn" onclick="createAccountSubmit()" style="width:100%; min-height:46px;">Verify Telegram &amp; Create Account</button>
+          </div>
+
+          <!-- MODE 3: QUICK TELEGRAM OTP LOGIN -->
+          <div id="panelTg" style="display:none;">
+            <a id="tgDeepLinkBtn" class="tg-launch-btn" href="#" target="_blank">
+              <svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.37-.49 1.02-.74 3.98-1.73 6.64-2.87 7.97-3.43 3.79-1.58 4.58-1.85 5.1-1.86.11 0 .37.03.54.17.14.12.18.28.2.45-.01.06-.01.24-.03.33z"/></svg>
+              <span>Open Telegram Bot &amp; Get OTP</span>
+            </a>
+
+            <div class="nonce-wait" id="nonceWaitBox">
+              <span class="pulse-dot"></span>
+              <span id="nonceWaitText">Waiting for Telegram /start confirmation...</span>
+            </div>
+
+            <div class="divider">OR ENTER TELEGRAM ID / @USERNAME</div>
+
+            <label for="tgIdentInput" style="margin-top:0;">Telegram User ID or @username</label>
+            <div class="flex-row">
+              <input type="text" id="tgIdentInput" placeholder="e.g. 123456789 or @username" onkeydown="if(event.key==='Enter')sendQuickOtp()" />
+              <button type="button" class="btn-primary" id="sendOtpBtn" onclick="sendQuickOtp()">Send OTP</button>
+            </div>
+
+            <div class="otp-header-row">
+              <label for="qOtp0">6-Digit OTP Code</label>
+              <span class="otp-timer-badge" id="otpExpiryBadge">Valid 05:00</span>
+            </div>
+            <div class="otp-boxes">
+              <input type="text" class="otp-box q-otp" id="qOtp0" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="text" class="otp-box q-otp" id="qOtp1" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box q-otp" id="qOtp2" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box q-otp" id="qOtp3" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box q-otp" id="qOtp4" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box q-otp" id="qOtp5" maxlength="1" inputmode="numeric" />
+            </div>
+
+            <button type="button" class="btn-primary" id="verifyOtpBtn" onclick="verifyQuickOtp()" style="width:100%; min-height:46px;">Verify &amp; Open Workspace</button>
+          </div>
+
+          <!-- MODE 4: FORGOT PASSWORD RESET VIA TELEGRAM OTP -->
+          <div id="panelReset" style="display:none;">
+            <p style="margin:0 0 12px; font-size:0.83rem; color:var(--ink-2); line-height:1.45;">
+              Enter your registered Gmail address. We will send a 6-digit verification code to your linked Telegram account.
+            </p>
+            <label for="resetEmail" style="margin-top:0;">Registered Gmail Address</label>
+            <div class="flex-row">
+              <input type="email" id="resetEmail" placeholder="you@gmail.com" />
+              <button type="button" class="btn-secondary" id="resetSendBtn" onclick="sendResetOtp()">Send OTP</button>
+            </div>
+
+            <div class="otp-header-row">
+              <label for="rOtp0">Telegram 6-Digit Reset Code</label>
+              <span class="otp-timer-badge" id="resetOtpBadge">Valid 05:00</span>
+            </div>
+            <div class="otp-boxes">
+              <input type="text" class="otp-box r-otp" id="rOtp0" maxlength="1" inputmode="numeric" autocomplete="one-time-code" />
+              <input type="text" class="otp-box r-otp" id="rOtp1" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box r-otp" id="rOtp2" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box r-otp" id="rOtp3" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box r-otp" id="rOtp4" maxlength="1" inputmode="numeric" />
+              <input type="text" class="otp-box r-otp" id="rOtp5" maxlength="1" inputmode="numeric" />
+            </div>
+
+            <label for="resetNewPw">New Password (min 6 chars)</label>
+            <div class="pw-wrap">
+              <input type="password" id="resetNewPw" placeholder="Enter new password" />
+              <button type="button" class="pw-eye" onclick="togglePw('resetNewPw')" aria-label="Toggle password">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="resetSubmitBtn" onclick="resetPasswordSubmit()" style="flex:1;">Update Password &amp; Login</button>
+              <button type="button" class="btn-ghost" onclick="switchAuthMode('signin')">Back</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AUTHENTICATED WORKSPACE -->
+    <div id="appShell" style="display:none; gap:16px;">
+      <section class="intro-strip">
+        <div>
+          <h1 id="heroTitle">MINO WhatsApp Number Checker</h1>
+          <p id="heroSub">Private Telegram-verified workspace for fast WhatsApp availability checks and REST API automation.</p>
+        </div>
+        <div class="intro-chips">
+          <span class="chip" id="userEmailChip" style="display:none;"></span>
+          <span class="chip">Unlimited Checks</span>
+          <span class="chip">0ms USync</span>
+          <span class="chip">Cache: <strong id="heroCacheCount">0</strong></span>
+        </div>
+      </section>
+
+      <!-- Workspace Switcher -->
+      <nav class="ws-nav" aria-label="Workspace Sections">
+        <button type="button" class="ws-tab active" id="wNavLink" onclick="showPage('link')">1. Link WhatsApp</button>
+        <button type="button" class="ws-tab" id="wNavCheck" onclick="showPage('checker')">2. Fast Checker</button>
+        <button type="button" class="ws-tab" id="wNavApi" onclick="showPage('api')">3. API &amp; Docs</button>
+        <button type="button" class="ws-tab" id="wNavLogs" onclick="showPage('logs')">4. System Logs</button>
+        <button type="button" class="ws-tab admin-tab" id="wNavAdmin" onclick="showPage('admin')" style="display:none;">Admin Panel</button>
+      </nav>
+
+      <!-- PAGE 1: LINK WHATSAPP -->
+      <section id="pageLink">
+        <div class="card">
+          <div class="card-head">
+            <h2>Link Your WhatsApp Account</h2>
+            <span class="chip" id="engineTag">Initializing Engine...</span>
+          </div>
+          <div id="errBanner" class="alert err"></div>
+          <div id="statusText" style="font-size:0.86rem; color:var(--accent); font-weight:700; margin-bottom:14px;">Initializing...</div>
+
+          <div id="connectedBox" class="connected-banner" style="display:none;">
+            <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+              <div class="check-circle-anim">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <div style="font-size:0.74rem; font-weight:800; color:var(--ok); text-transform:uppercase; letter-spacing:0.04em;">Active WhatsApp Session</div>
+                <div id="connectedMe" style="font-size:1.1rem; font-weight:800; color:var(--ink); margin-top:2px;"></div>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top:0;">
+              <button class="btn-primary" onclick="navTo('checker')">Open Fast Checker</button>
+              <button class="btn-secondary" onclick="navTo('api')">Open API &amp; Docs</button>
+              <button class="btn-danger" onclick="logoutWa()">Unlink / Switch Account</button>
+            </div>
+          </div>
+
+          <div id="unlinkedBox">
+            <div class="seg-tabs">
+              <button type="button" class="seg-btn active" id="tabPhoneBtn" onclick="switchLinkTab('phone')">Phone Pairing Code</button>
+              <button type="button" class="seg-btn" id="tabQrBtn" onclick="switchLinkTab('qr')">QR Code Scan</button>
+            </div>
+
+            <div class="grid-equal">
+              <div>
+                <div id="tabPhone">
+                  <div class="phone-grid">
+                    <div>
+                      <label for="pairCc">Country Code</label>
+                      <input type="text" id="pairCc" list="ccPresets" value="880" />
+                      <datalist id="ccPresets">
+                        <option value="880">Bangladesh (+880)</option>
+                        <option value="91">India (+91)</option>
+                        <option value="92">Pakistan (+92)</option>
+                        <option value="1">USA/Canada (+1)</option>
+                        <option value="44">UK (+44)</option>
+                        <option value="971">UAE (+971)</option>
+                        <option value="">Full International</option>
+                      </datalist>
+                    </div>
+                    <div>
+                      <label for="pairPhone">WhatsApp Number (Any Country)</label>
+                      <input type="text" id="pairPhone" placeholder="01712345678 or +14155552671" onkeydown="if(event.key==='Enter')requestPair()" />
+                    </div>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn-primary" id="pairBtn" onclick="requestPair()">Get Link Code</button>
+                    <button type="button" class="btn-ghost" onclick="logoutWa()">Reset Session</button>
+                  </div>
+                  <div class="pair-card" id="pairResultBox" style="display:none;">
+                    <div style="font-size:0.74rem; font-weight:800; color:var(--ink-2); letter-spacing:0.06em;">8-DIGIT PAIRING CODE</div>
+                    <div class="pair-code" id="pairCodeDisplay">----</div>
+                    <button type="button" class="btn-primary" onclick="copyCode()">Copy Link Code</button>
+                  </div>
+                </div>
+
+                <div id="tabQr" style="display:none;">
+                  <div class="qr-stage" id="qrBox">
+                    <div class="spinner"></div>
+                    <div style="color:var(--ink-3); font-size:0.86rem;">Connecting WhatsApp engine &amp; generating QR automatically...</div>
+                  </div>
+                  <div class="btn-row">
+                    <button type="button" class="btn-secondary" onclick="logoutWa()">Refresh QR Code</button>
+                  </div>
+                </div>
+              </div>
+
+              <div style="background:var(--surface-2); border:1px solid var(--line); border-radius:14px; padding:16px;">
+                <div style="font-size:0.92rem; font-weight:800; color:var(--ink); margin-bottom:12px;">How to Link WhatsApp</div>
+                <div class="step-list">
+                  <div class="step-item"><div class="step-num">1</div><div>Open <strong>WhatsApp</strong> on your phone and go to <strong>Settings &rarr; Linked Devices</strong>.</div></div>
+                  <div class="step-item"><div class="step-num">2</div><div>Tap <strong>Link a Device</strong>. For single-phone setup, tap <em>"Link with phone number instead"</em> and enter your 8-digit code.</div></div>
+                  <div class="step-item"><div class="step-num">3</div><div>Or switch to <strong>QR Code Scan</strong> — QR codes auto-generate and refresh without reloading the page.</div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 2: FAST CHECKER -->
+      <section id="pageChecker" style="display:none;">
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <h2>Fast Number Checker</h2>
+              <span class="chip">0ms Delay &bull; USync</span>
+            </div>
+            <form id="checkForm" onsubmit="startCheck(event)">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <label style="margin:0;" for="numbersTextarea">Paste Phone Numbers</label>
+                <div style="display:flex; align-items:center; gap:8px;">
+                  <span id="lineCountBadge" style="font-size:0.75rem; color:var(--accent); font-weight:700;">0 numbers</span>
+                  <button type="button" class="btn-ghost" onclick="clearNumbers()" style="min-height:26px; padding:2px 8px; font-size:0.72rem;">Clear</button>
+                </div>
+              </div>
+              <textarea id="numbersTextarea" name="numbers_text" oninput="updateLineCount()" placeholder="01712345678&#10;01812345678&#10;+14155552671"></textarea>
+              <div class="row-3">
+                <div>
+                  <label for="fileInput" id="fileLabel">Upload .txt / .csv</label>
+                  <input type="file" id="fileInput" name="file" accept=".txt,.csv" onchange="onFilePicked(this)" />
+                </div>
+                <div><label>Country Code</label><input type="text" name="default_cc" value="880" /></div>
+                <div>
+                  <label>Cache Mode</label>
+                  <select name="use_cache">
+                    <option value="1">Fast Cache + Live</option>
+                    <option value="0">Force Live Only</option>
+                  </select>
+                </div>
+              </div>
+              <div class="grid-equal" style="gap:10px;">
+                <div><label>Batch Size (10–1000)</label><input type="number" name="batch_size" value="300" min="10" max="1000" /></div>
+                <div><label>Parallel Workers (1–8)</label><input type="number" name="concurrency" value="6" min="1" max="8" /></div>
+              </div>
+              <div class="btn-row">
+                <button type="submit" id="startBtn" class="btn-primary">Run Verification</button>
+                <button type="button" id="stopBtn" class="btn-danger" onclick="stopCheck()" disabled>Stop</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Live Verification Display</h2>
+              <span id="jobMsg" style="font-size:0.78rem; color:var(--accent); font-weight:700;">Ready</span>
+            </div>
+
+            <div class="verify-stage" id="verifyStage">
+              <div class="radar-wrap">
+                <span class="radar-ring"></span>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="verify-meta">
+                <div class="verify-title" id="verifyStageTitle">Verification Engine Idle</div>
+                <div class="verify-sub" id="verifyStageSub">Paste numbers or upload a file to begin real-time WhatsApp USync verification.</div>
+              </div>
+              <div class="live-ticker-pill" id="liveTickerPill">0%</div>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><div class="num" id="stTotal">0</div><div class="lbl">Total</div></div>
+              <div class="stat"><div class="num" id="stChecked">0</div><div class="lbl">Checked</div></div>
+              <div class="stat"><div class="num" id="stActive" style="color:var(--ok);">0</div><div class="lbl">Available</div></div>
+              <div class="stat"><div class="num" id="stInactive" style="color:var(--bad);">0</div><div class="lbl">Not Found</div></div>
+              <div class="stat"><div class="num" id="stSpeed" style="color:var(--accent);">0/s</div><div class="lbl">Speed</div></div>
+            </div>
+            <div class="progress-bar"><div class="progress-fill" id="progFill"></div></div>
+            <div class="btn-row">
+              <button type="button" class="btn-primary" onclick="downloadResults('active')">Download Active (.txt)</button>
+              <button type="button" class="btn-secondary" onclick="downloadResults('inactive')">Not Found (.txt)</button>
+              <button type="button" class="btn-ghost" onclick="downloadResults('all')">Export Full CSV</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="card-head">
+            <h2>Results Explorer</h2>
+            <div class="flex-row" style="width:auto; flex-wrap:wrap;">
+              <input type="text" id="searchBox" placeholder="Search number..." oninput="renderTable(lastResults)" style="width:170px; min-height:38px; padding:7px 11px; font-size:0.84rem;" />
+              <button type="button" class="btn-ghost flt-btn active" id="fltAllBtn" onclick="setFilter('all')" style="min-height:38px;">All</button>
+              <button type="button" class="btn-ghost flt-btn" id="fltAvailBtn" onclick="setFilter('Available')" style="min-height:38px;">Available</button>
+              <button type="button" class="btn-ghost flt-btn" id="fltNotBtn" onclick="setFilter('Not Available')" style="min-height:38px;">Not Found</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Input</th><th>Formatted</th><th>Status</th><th>WhatsApp JID</th><th>Source</th></tr></thead>
+              <tbody id="resBody">
+                <tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:28px;">No numbers checked yet. Paste numbers or upload a file above to begin.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 3: API & DOCS -->
+      <section id="pageApi" style="display:none;">
+        <div class="grid-equal">
+          <div class="card">
+            <div class="card-head">
+              <h2>Private API Credentials</h2>
+              <span class="chip">CORS Enabled</span>
+            </div>
+            <label>API Key</label>
+            <div class="flex-row">
+              <input type="text" id="apiKeyInput" readonly style="font-family:'JetBrains Mono',monospace; font-size:0.82rem;" />
+              <button type="button" class="btn-secondary" onclick="copyText('apiKeyInput')">Copy</button>
+              <button type="button" class="btn-danger" onclick="regenKey()">Regenerate</button>
+            </div>
+            <label>Authentication Options</label>
+            <div class="code-light">?key=YOUR_KEY &nbsp;|&nbsp; X-API-Key: YOUR_KEY &nbsp;|&nbsp; Bearer YOUR_KEY</div>
+            <label>Live API Tester</label>
+            <div class="flex-row">
+              <input type="text" id="testApiNum" value="01712345678" />
+              <button type="button" class="btn-primary" onclick="testApi()">Test API</button>
+            </div>
+            <pre id="apiTestOut" class="code-dark" style="margin-top:10px; max-height:160px; overflow:auto; display:none;"></pre>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Integration Snippets</h2>
+              <div class="seg-tabs" style="margin:0;">
+                <button type="button" class="seg-btn active" id="snipCurlBtn" onclick="showSnippet('curl')">cURL</button>
+                <button type="button" class="seg-btn" id="snipPythonBtn" onclick="showSnippet('python')">Python</button>
+                <button type="button" class="seg-btn" id="snipJsBtn" onclick="showSnippet('js')">JS</button>
+                <button type="button" class="seg-btn" id="snipPhpBtn" onclick="showSnippet('php')">PHP</button>
+              </div>
+            </div>
+            <pre id="snippetBox" class="code-dark" style="min-height:195px;"></pre>
+            <div class="btn-row"><button type="button" class="btn-secondary" onclick="copyEl('snippetBox')">Copy Snippet</button></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <div class="card-head"><h2>MINO REST API v1 Reference</h2><span class="chip">Unlimited</span></div>
+          <div class="endpoint-card">
+            <div><span class="method get">GET</span> <strong>/api/v1/health</strong> — Account &amp; Connection Status</div>
+            <div class="code-light" id="docHealthUrl" style="margin-top:8px;"></div>
+          </div>
+          <div class="endpoint-card">
+            <div><span class="method get">GET</span><span class="method post">POST</span> <strong>/api/v1/check</strong> — Single Number Lookup</div>
+            <div class="code-light" id="docSingleUrl" style="margin-top:8px;"></div>
+          </div>
+          <div class="endpoint-card">
+            <div><span class="method post">POST</span> <strong>/api/v1/bulk</strong> — Unlimited Batch Lookup</div>
+            <div class="code-dark" style="margin-top:8px;">POST /api/v1/bulk?key=YOUR_API_KEY
+{"cc": "880", "batch_size": 300, "concurrency": 6, "numbers": ["01712345678", "01812345678"]}</div>
+          </div>
+          <div class="endpoint-card" style="margin-bottom:0;">
+            <div><span class="method post">POST</span> <strong>/api/v1/bulk-async</strong> &amp; <span class="method get">GET</span> <strong>/api/v1/job/&lt;job_id&gt;</strong></div>
+            <p style="margin:6px 0 0; font-size:0.82rem; color:var(--ink-3);">For large lists (5k–50k+). Download via <code>/api/v1/download/&lt;job_id&gt;?format=txt|csv&amp;filter=active|all&amp;key=...</code></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PAGE 4: LOGS -->
+      <section id="pageLogs" style="display:none;">
+        <div class="card">
+          <div class="card-head"><h2>Private System Logs</h2><span class="chip">Live Sync</span></div>
+          <div id="logBox" class="code-dark" style="max-height:400px; overflow-y:auto;">Waiting for logs...</div>
+        </div>
+      </section>
+
+      <!-- PAGE 5: WEBSITE ADMIN CONTROL CENTER (OWNER ONLY) -->
+      <section id="pageAdmin" style="display:none;">
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <h2>Web Admin Control Center</h2>
+            <div class="btn-row" style="margin-top:0;">
+              <button type="button" class="btn-secondary" onclick="loadAdminDashboard()" style="min-height:36px;">Refresh All</button>
+            </div>
+          </div>
+
+          <div class="stats" style="margin-bottom:14px;">
+            <div class="stat"><div class="num" id="admTotalUsers">0</div><div class="lbl">Users</div></div>
+            <div class="stat"><div class="num" id="admLinkedWa" style="color:var(--ok);">0</div><div class="lbl">Linked WA</div></div>
+            <div class="stat"><div class="num" id="admActiveJobs" style="color:var(--accent);">0</div><div class="lbl">Running Jobs</div></div>
+            <div class="stat"><div class="num" id="admTotalChecks">0</div><div class="lbl">Total Checks</div></div>
+            <div class="stat"><div class="num" id="admCacheCount">0</div><div class="lbl">Cache Size</div></div>
+          </div>
+
+          <div class="seg-tabs" style="margin-bottom:0;">
+            <button type="button" class="seg-btn active" id="admSubUsersBtn" onclick="switchAdminTab('users')">All Users</button>
+            <button type="button" class="seg-btn" id="admSubActivityBtn" onclick="switchAdminTab('activity')">Live Activity</button>
+            <button type="button" class="seg-btn" id="admSubSettingsBtn" onclick="switchAdminTab('settings')">Website Settings</button>
+            <button type="button" class="seg-btn" id="admSubToolsBtn" onclick="switchAdminTab('tools')">Broadcast &amp; Tunnel</button>
+          </div>
+        </div>
+
+        <!-- Admin Tab 1: Users -->
+        <div id="admTabUsers" class="card">
+          <div class="card-head">
+            <h2>All Registered Accounts</h2>
+            <input type="text" id="admUserSearch" placeholder="Search Gmail, TG ID, @username..." oninput="renderAdminUsersTable()" style="width:240px; min-height:38px; padding:7px 11px; font-size:0.84rem;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Gmail</th><th>Telegram</th><th>WhatsApp</th><th>Checks</th><th>Status</th><th>Inspect</th></tr></thead>
+              <tbody id="admUsersBody">
+                <tr><td colspan="7" style="text-align:center; color:var(--ink-3); padding:24px;">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 2: Live Activity -->
+        <div id="admTabActivity" class="card" style="display:none;">
+          <div class="card-head">
+            <h2>Live Platform Activity (All Users)</h2>
+            <span class="chip">Latest 60 Events</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>User / TG ID</th><th>Action</th><th>Details</th></tr></thead>
+              <tbody id="admActivityBody">
+                <tr><td colspan="4" style="text-align:center; color:var(--ink-3); padding:24px;">Loading activity...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Admin Tab 3: Website Settings -->
+        <div id="admTabSettings" class="card" style="display:none;">
+          <div class="card-head">
+            <h2>Website Configuration &amp; Controls</h2>
+            <span class="chip">Applies Live</span>
+          </div>
+          <div class="grid-equal">
+            <div>
+              <label for="admSetSiteName">Website Name</label>
+              <input type="text" id="admSetSiteName" />
+              <label for="admSetDevTg">Developer Telegram (@username)</label>
+              <input type="text" id="admSetDevTg" />
+            </div>
+            <div>
+              <label for="admSetFooter">Footer Copyright Text</label>
+              <input type="text" id="admSetFooter" />
+              <label for="admSetHeroSub">Hero Subtitle</label>
+              <input type="text" id="admSetHeroSub" />
+            </div>
+          </div>
+          <div class="grid-equal" style="margin-top:8px;">
+            <div>
+              <label for="admSetMaint">Maintenance Mode</label>
+              <select id="admSetMaint">
+                <option value="0">OFF (Public Access)</option>
+                <option value="1">ON (Locked for Users)</option>
+              </select>
+            </div>
+            <div>
+              <label for="admSetSignup">New User Signups</label>
+              <select id="admSetSignup">
+                <option value="1">OPEN (Allow Registrations)</option>
+                <option value="0">CLOSED (Disable Signups)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn-primary" onclick="saveAdminSettings()">Save Website Settings</button>
+            <button type="button" class="btn-danger" onclick="adminClearCache()">Clear Global Number Cache</button>
+          </div>
+        </div>
+
+        <!-- Admin Tab 4: Broadcast & Tunnel -->
+        <div id="admTabTools" class="card" style="display:none;">
+          <div class="grid-equal">
+            <div>
+              <h3 style="margin:0 0 8px; font-size:0.96rem;">Broadcast to All Users (Telegram)</h3>
+              <label for="admBroadcastMsg">Announcement Message (HTML supported)</label>
+              <textarea id="admBroadcastMsg" placeholder="Type announcement to deliver to all active users..." style="min-height:110px; font-family:inherit;"></textarea>
+              <div class="btn-row">
+                <button type="button" class="btn-primary" id="admBroadcastBtn" onclick="sendAdminBroadcast()">Send Broadcast</button>
+              </div>
+            </div>
+            <div>
+              <h3 style="margin:0 0 8px; font-size:0.96rem;">Optional Tunnel &amp; Engine Node</h3>
+              <label>Current Tunnel Status</label>
+              <div class="code-light" id="admTunnelStatus">Disabled (Direct Mode)</div>
+              <label>Public Tunnel URL</label>
+              <div class="code-light" id="admTunnelUrl">-</div>
+              <div class="btn-row">
+                <button type="button" class="btn-primary" onclick="adminTunnelAction('start')">Start / Restart Tunnel</button>
+                <button type="button" class="btn-danger" onclick="adminTunnelAction('stop')">Stop Tunnel</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <span id="footerTxt">&copy;2026 ALL RIGHTS RESERVED BY MINO</span> &bull; Developer: <a id="footerDev" href="https://t.me/NETBOLDNETMAIR0" target="_blank" style="color:var(--accent); text-decoration:none;">@NETBOLDNETMAIR0</a>
+  </footer>
+
+  <script>
+    let currentFilter = 'all';
+    let lastResults = [];
+    let currentSnip = 'curl';
+    let currentKey = '';
+    let loginNonce = '';
+    let nonceTimer = null;
+    let botRetryTimer = null;
+    let otpCooldownTimer = null;
+    let otpExpiryTimer = null;
+    let fallbackPollTimer = null;
+    let es = null;
+    let toastTimer = null;
+    let initialAutoNavDone = false;
+    let currentAuthMode = 'signin';
+    let adminUsersCache = [];
+    let isAdminUser = false;
+    let isVercelProxy = false;
+
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.classList.add('show');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    function safeCopy(text, successMsg) {
+      if (!text) return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try { document.execCommand('copy'); showToast(successMsg); } catch { showToast('Copy manually'); }
+      document.body.removeChild(ta);
+    }
+
+    function togglePw(id) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function bindOtpGroup(selector, onComplete) {
+      const boxes = Array.from(document.querySelectorAll(selector));
+      const getVal = () => boxes.map(b => b.value.replace(/\D/g, '')).join('');
+      const setVal = (code) => {
+        const clean = String(code || '').replace(/\D/g, '').slice(0, 6);
+        boxes.forEach((b, i) => { b.value = clean[i] || ''; b.classList.toggle('filled', Boolean(b.value)); });
+      };
+
+      boxes.forEach((box, idx) => {
+        box.addEventListener('input', () => {
+          const digits = box.value.replace(/\D/g, '');
+          if (digits.length > 1) {
+            setVal(digits);
+            boxes[Math.min(5, digits.length - 1)].focus();
+            if (digits.length === 6 && onComplete) onComplete();
+            return;
+          }
+          box.value = digits;
+          box.classList.toggle('filled', Boolean(digits));
+          if (digits && idx < 5) boxes[idx + 1].focus();
+          if (getVal().length === 6 && onComplete) onComplete();
+        });
+        box.addEventListener('keydown', (e) => {
+          if (e.key === 'Backspace' && !box.value && idx > 0) {
+            boxes[idx - 1].value = '';
+            boxes[idx - 1].classList.remove('filled');
+            boxes[idx - 1].focus();
+          } else if (e.key === 'ArrowLeft' && idx > 0) boxes[idx - 1].focus();
+          else if (e.key === 'ArrowRight' && idx < 5) boxes[idx + 1].focus();
+          else if (e.key === 'Enter' && onComplete) onComplete();
+        });
+        box.addEventListener('paste', (e) => {
+          const txt = (e.clipboardData || window.clipboardData).getData('text');
+          const digits = txt.replace(/\D/g, '').slice(0, 6);
+          if (digits.length > 0) {
+            e.preventDefault();
+            setVal(digits);
+            boxes[Math.min(5, digits.length - 1)].focus();
+            if (digits.length === 6 && onComplete) onComplete();
+          }
+        });
+      });
+      return { boxes, getVal, setVal };
+    }
+
+    const signupOtpGroup = bindOtpGroup('.s-otp');
+    const quickOtpGroup = bindOtpGroup('.q-otp', () => verifyQuickOtp());
+    const resetOtpGroup = bindOtpGroup('.r-otp');
+
+    function startBadgeTimer(badgeId) {
+      const badge = document.getElementById(badgeId);
+      if (otpExpiryTimer) clearInterval(otpExpiryTimer);
+      let secs = 300;
+      badge.style.display = 'inline-block';
+      const render = () => {
+        badge.textContent = `Valid ${String(Math.floor(secs/60)).padStart(2,'0')}:${String(secs%60).padStart(2,'0')}`;
+      };
+      render();
+      otpExpiryTimer = setInterval(() => {
+        secs -= 1;
+        if (secs <= 0) { clearInterval(otpExpiryTimer); badge.textContent = 'Expired'; }
+        else render();
+      }, 1000);
+    }
+
+    function switchAuthMode(mode) {
+      currentAuthMode = mode;
+      showAuthErr(''); showAuthOk('');
+      document.getElementById('panelSignin').style.display = mode === 'signin' ? 'block' : 'none';
+      document.getElementById('panelSignup').style.display = mode === 'signup' ? 'block' : 'none';
+      document.getElementById('panelTg').style.display = mode === 'tg' ? 'block' : 'none';
+      document.getElementById('panelReset').style.display = mode === 'reset' ? 'block' : 'none';
+      document.getElementById('tabAuthSignin').classList.toggle('active', mode === 'signin' || mode === 'reset');
+      document.getElementById('tabAuthSignup').classList.toggle('active', mode === 'signup');
+      document.getElementById('tabAuthTg').classList.toggle('active', mode === 'tg');
+    }
+
+    function showMaintAdminLogin() {
+      document.getElementById('maintCard').style.display = 'none';
+      document.getElementById('loginGate').style.display = 'block';
+      switchAuthMode('signin');
+    }
+
+    function openDrawer() {
+      document.getElementById('leftDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('leftDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+
+    function openEngineModal() {
+      document.getElementById('modalErr').style.display = 'none';
+      document.getElementById('engineModal').classList.add('open');
+    }
+    function closeEngineModal() {
+      document.getElementById('engineModal').classList.remove('open');
+    }
+    function closeInspectModal() {
+      document.getElementById('userInspectModal').classList.remove('open');
+    }
+
+    async function saveEngineUrl(inputId, btnId, errId) {
+      const val = document.getElementById(inputId).value.trim();
+      const btn = document.getElementById(btnId);
+      const errBox = document.getElementById(errId);
+      errBox.style.display = 'none';
+      btn.disabled = true; btn.textContent = 'Testing...';
+      try {
+        const res = await fetch('/api/_vercel/set-engine', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ url: val }),
+        });
+        const data = await res.json();
+        if (data.ok) { showToast('Engine Node connected!'); closeEngineModal(); location.reload(); }
+        else { errBox.style.display = 'block'; errBox.textContent = data.error || 'Could not connect to Engine Node.'; }
+      } catch {
+        errBox.style.display = 'block'; errBox.textContent = 'Network error while testing Engine URL.';
+      } finally { btn.disabled = false; btn.textContent = 'Connect'; }
+    }
+
+    async function clearEngineCookie() {
+      await fetch('/api/_vercel/clear-engine', { method: 'POST' });
+      showToast('Engine override cleared');
+      location.reload();
+    }
+
+    function navTo(name) { showPage(name); closeDrawer(); }
+
+    function updateLineCount() {
+      const txt = document.getElementById('numbersTextarea').value;
+      const cnt = txt.split(/[\r\n,;]+/).filter(x => x.trim().length > 0).length;
+      document.getElementById('lineCountBadge').textContent = cnt + ' numbers';
+    }
+    function clearNumbers() {
+      document.getElementById('numbersTextarea').value = '';
+      document.getElementById('fileInput').value = '';
+      document.getElementById('fileLabel').textContent = 'Upload .txt / .csv';
+      updateLineCount();
+    }
+    function onFilePicked(input) {
+      const f = input.files && input.files[0];
+      document.getElementById('fileLabel').textContent = f ? ('File: ' + f.name) : 'Upload .txt / .csv';
+    }
+
+    function applySiteBranding(s) {
+      if (!s) return;
+      document.title = s.site_name || 'MINO WhatsApp Number Checker';
+      document.getElementById('navSiteTitle').textContent = s.site_name;
+      document.getElementById('drawerSiteTitle').textContent = s.site_name;
+      document.getElementById('authSiteTitle').textContent = s.site_name;
+      document.getElementById('authSiteSub').textContent = s.hero_subtitle;
+      document.getElementById('heroTitle').textContent = s.site_name;
+      document.getElementById('heroSub').textContent = s.hero_subtitle;
+      document.getElementById('footerTxt').textContent = s.footer_text;
+      const devHandle = s.dev_tg || '@NETBOLDNETMAIR0';
+      const devUrl = 'https://t.me/' + devHandle.replace(/^@/, '');
+      document.getElementById('authDevLabel').textContent = 'Support: ' + devHandle;
+      document.getElementById('navDevLink').textContent = 'Dev: ' + devHandle;
+      document.getElementById('navDevLink').href = devUrl;
+      document.getElementById('drawerDevLink').href = devUrl;
+      document.getElementById('drawerDevLinkGuest').href = devUrl;
+      document.getElementById('footerDev').textContent = devHandle;
+      document.getElementById('footerDev').href = devUrl;
+    }
+
+    function showAuthErr(msg) {
+      const e = document.getElementById('authErr'); const o = document.getElementById('authOk');
+      o.style.display = 'none'; e.style.display = msg ? 'block' : 'none'; e.textContent = msg || '';
+    }
+    function showAuthOk(msg) {
+      const e = document.getElementById('authErr'); const o = document.getElementById('authOk');
+      e.style.display = 'none'; o.style.display = msg ? 'block' : 'none'; o.textContent = msg || '';
+    }
+
+    function startCooldownBtn(btnId, sec, defaultLabel) {
+      const btn = document.getElementById(btnId);
+      if (otpCooldownTimer) clearInterval(otpCooldownTimer);
+      let left = Math.max(0, Math.floor(sec));
+      if (left <= 0) { btn.disabled = false; btn.textContent = defaultLabel; return; }
+      btn.disabled = true;
+      btn.textContent = `Wait (${left}s)`;
+      otpCooldownTimer = setInterval(() => {
+        left -= 1;
+        if (left <= 0) {
+          clearInterval(otpCooldownTimer);
+          btn.disabled = false; btn.textContent = defaultLabel;
+        } else {
+          btn.textContent = `Wait (${left}s)`;
+        }
+      }, 1000);
+    }
+
+    async function checkVercelProxyMode() {
+      try {
+        const res = await fetch('/api/_vercel/engine-status');
+        if (res.ok) {
+          isVercelProxy = true;
+          const info = await res.json();
+          document.getElementById('topEngineBtn').style.display = 'inline-flex';
+          if (info.engine_url) document.getElementById('modalEngineUrl').value = info.engine_url;
+        }
+      } catch {}
+    }
+
+    async function initAuth() {
+      await checkVercelProxyMode();
+      let res, data;
+      try {
+        res = await fetch('/api/auth/init-login');
+        data = await res.json();
+      } catch {
+        document.getElementById('engineSetupCard').style.display = 'block';
+        return;
+      }
+
+      if (data.setup_required || data.engine_unreachable) {
+        document.getElementById('engineSetupCard').style.display = 'block';
+        document.getElementById('loginGate').style.display = 'none';
+        document.getElementById('appShell').style.display = 'none';
+        if (data.error) {
+          const se = document.getElementById('setupErr');
+          se.style.display = 'block'; se.textContent = data.error;
+        }
+        return;
+      }
+
+      document.getElementById('engineSetupCard').style.display = 'none';
+      applySiteBranding(data.settings);
+      if (data.maintenance && !data.authenticated) {
+        document.getElementById('maintCard').style.display = 'block';
+        document.getElementById('loginGate').style.display = 'none';
+        return;
+      }
+      document.getElementById('maintCard').style.display = 'none';
+      if (data.authenticated) { enterApp(); return; }
+
+      document.getElementById('loginGate').style.display = 'block';
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('connBadge').style.display = 'none';
+      document.getElementById('drawerNavAuthed').style.display = 'none';
+      document.getElementById('drawerNavGuest').style.display = 'grid';
+      document.getElementById('drawerUserBox').style.display = 'none';
+      document.getElementById('drawerFoot').style.display = 'none';
+
+      loginNonce = data.nonce;
+      const btnQuick = document.getElementById('tgDeepLinkBtn');
+      const btnSignup = document.getElementById('tgSignupLinkBtn');
+      if (data.deep_link) {
+        btnQuick.href = data.deep_link;
+        btnQuick.querySelector('span').textContent = `Open @${data.bot_username} & Get OTP`;
+        btnSignup.href = data.deep_link;
+        btnSignup.querySelector('span').textContent = `Open @${data.bot_username} & Get Verification Code`;
+        if (botRetryTimer) { clearTimeout(botRetryTimer); botRetryTimer = null; }
+      } else {
+        btnQuick.href = '#'; btnSignup.href = '#';
+        btnQuick.querySelector('span').textContent = 'Connecting to Telegram Bot...';
+        btnSignup.querySelector('span').textContent = 'Connecting to Telegram Bot...';
+        botRetryTimer = setTimeout(initAuth, 1800);
+      }
+      if (nonceTimer) clearInterval(nonceTimer);
+      nonceTimer = setInterval(pollNonce, 1800);
+    }
+
+    async function pollNonce() {
+      if (!loginNonce) return;
+      try {
+        const res = await fetch(`/api/auth/check-nonce?nonce=${encodeURIComponent(loginNonce)}`);
+        const data = await res.json();
+        if (data.linked && data.tg_id) {
+          clearInterval(nonceTimer);
+          document.getElementById('tgIdentInput').value = data.tg_id;
+          document.getElementById('signupTgIdent').value = data.tg_id;
+          if (data.first_name && !document.getElementById('signupName').value) {
+            document.getElementById('signupName').value = data.first_name;
+          }
+          document.getElementById('nonceWaitText').textContent = `Telegram ID ${data.tg_id} linked! Enter your 6-digit OTP.`;
+          showAuthOk(`Verification code sent to Telegram ID ${data.tg_id}! Enter the 6 digits below.`);
+          if (currentAuthMode === 'signup') {
+            startBadgeTimer('signupOtpBadge');
+            signupOtpGroup.boxes[0].focus();
+          } else {
+            startBadgeTimer('otpExpiryBadge');
+            quickOtpGroup.boxes[0].focus();
+          }
+        }
+      } catch {}
+    }
+
+    async function loginWithPassword() {
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value;
+      const btn = document.getElementById('loginBtn');
+      showAuthErr(''); showAuthOk('');
+      if (!email || !password) { showAuthErr('Please enter both Gmail and password.'); return; }
+      btn.disabled = true; btn.textContent = 'Signing in...';
+      try {
+        const res = await fetch('/api/auth/login-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          if (nonceTimer) clearInterval(nonceTimer);
+          showToast('Signed in successfully!');
+          enterApp();
+        } else {
+          showAuthErr(data.error || 'Invalid Gmail or password.');
+        }
+      } catch {
+        showAuthErr('Network error while signing in.');
+      } finally { btn.disabled = false; btn.textContent = 'Sign In to Workspace'; }
+    }
+
+    async function sendSignupOtp() {
+      const ident = document.getElementById('signupTgIdent').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const btn = document.getElementById('signupSendOtpBtn');
+      showAuthErr(''); showAuthOk('');
+      if (!ident) { showAuthErr('Enter your Telegram ID/@username or tap the Telegram Bot button above.'); return; }
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/auth/send-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tg_identifier: ident, email, purpose: 'signup' })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          if (data.tg_id) document.getElementById('signupTgIdent').value = data.tg_id;
+          showAuthOk(data.message);
+          startCooldownBtn('signupSendOtpBtn', data.cooldown || 15, 'Resend Code');
+          startBadgeTimer('signupOtpBadge');
+          signupOtpGroup.setVal('');
+          signupOtpGroup.boxes[0].focus();
+        } else {
+          showAuthErr(data.error || 'Failed to send verification code');
+          if (data.retry_after) startCooldownBtn('signupSendOtpBtn', data.retry_after, 'Send Code');
+          else { btn.disabled = false; btn.textContent = 'Send Code'; }
+        }
+      } catch {
+        btn.disabled = false; btn.textContent = 'Send Code';
+        showAuthErr('Network error.');
+      }
+    }
+
+    async function createAccountSubmit() {
+      const name = document.getElementById('signupName').value.trim();
+      const email = document.getElementById('signupEmail').value.trim();
+      const password = document.getElementById('signupPassword').value;
+      const ident = document.getElementById('signupTgIdent').value.trim();
+      const otp = signupOtpGroup.getVal();
+      const btn = document.getElementById('signupSubmitBtn');
+      showAuthErr(''); showAuthOk('');
+      if (!email || !password || !ident || otp.length !== 6) {
+        showAuthErr('Fill Gmail, password (min 6 chars), Telegram ID, and all 6 Telegram OTP digits.');
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Creating Account...';
+      try {
+        const res = await fetch('/api/auth/register', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, password, tg_identifier: ident, otp })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          if (nonceTimer) clearInterval(nonceTimer);
+          showToast('Account created & verified! Welcome.');
+          enterApp();
+        } else {
+          showAuthErr(data.error || 'Registration failed');
+        }
+      } catch {
+        showAuthErr('Network error during registration.');
+      } finally { btn.disabled = false; btn.textContent = 'Verify Telegram & Create Account'; }
+    }
+
+    async function sendResetOtp() {
+      const email = document.getElementById('resetEmail').value.trim();
+      const btn = document.getElementById('resetSendBtn');
+      showAuthErr(''); showAuthOk('');
+      if (!email) { showAuthErr('Enter your registered Gmail address.'); return; }
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/auth/send-reset-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showAuthOk(data.message);
+          startCooldownBtn('resetSendBtn', data.cooldown || 15, 'Resend');
+          startBadgeTimer('resetOtpBadge');
+          resetOtpGroup.setVal('');
+          resetOtpGroup.boxes[0].focus();
+        } else {
+          showAuthErr(data.error || 'Could not send reset code.');
+          if (data.retry_after) startCooldownBtn('resetSendBtn', data.retry_after, 'Send OTP');
+          else { btn.disabled = false; btn.textContent = 'Send OTP'; }
+        }
+      } catch {
+        btn.disabled = false; btn.textContent = 'Send OTP';
+        showAuthErr('Network error.');
+      }
+    }
+
+    async function resetPasswordSubmit() {
+      const email = document.getElementById('resetEmail').value.trim();
+      const otp = resetOtpGroup.getVal();
+      const new_password = document.getElementById('resetNewPw').value;
+      const btn = document.getElementById('resetSubmitBtn');
+      showAuthErr(''); showAuthOk('');
+      if (!email || otp.length !== 6 || new_password.length < 6) {
+        showAuthErr('Enter Gmail, 6-digit Telegram code, and a new password (min 6 chars).');
+        return;
+      }
+      btn.disabled = true; btn.textContent = 'Updating...';
+      try {
+        const res = await fetch('/api/auth/reset-password', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, otp, new_password })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          showToast('Password updated! Opening workspace...');
+          enterApp();
+        } else {
+          showAuthErr(data.error || 'Reset failed.');
+        }
+      } finally { btn.disabled = false; btn.textContent = 'Update Password & Login'; }
+    }
+
+    async function sendQuickOtp() {
+      const ident = document.getElementById('tgIdentInput').value.trim();
+      const btn = document.getElementById('sendOtpBtn');
+      showAuthErr(''); showAuthOk('');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/auth/send-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tg_identifier: ident })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          if (data.tg_id) document.getElementById('tgIdentInput').value = data.tg_id;
+          showAuthOk(data.message);
+          startCooldownBtn('sendOtpBtn', data.cooldown || 15, 'Resend OTP');
+          startBadgeTimer('otpExpiryBadge');
+          quickOtpGroup.setVal('');
+          quickOtpGroup.boxes[0].focus();
+        } else {
+          showAuthErr(data.error || 'Failed to send OTP');
+          if (data.retry_after) startCooldownBtn('sendOtpBtn', data.retry_after, 'Send OTP');
+          else { btn.disabled = false; btn.textContent = 'Send OTP'; }
+        }
+      } catch {
+        btn.disabled = false; btn.textContent = 'Send OTP';
+        showAuthErr('Network error.');
+      }
+    }
+
+    async function verifyQuickOtp() {
+      const ident = document.getElementById('tgIdentInput').value.trim();
+      const otp = quickOtpGroup.getVal();
+      if (otp.length !== 6) { showAuthErr('Please enter all 6 digits of your OTP.'); return; }
+      const btn = document.getElementById('verifyOtpBtn');
+      btn.disabled = true; btn.textContent = 'Verifying...';
+      showAuthErr('');
+      try {
+        const res = await fetch('/api/auth/verify-otp', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ tg_identifier: ident, otp })
+        });
+        const data = await res.json();
+        if (data.ok) {
+          if (nonceTimer) clearInterval(nonceTimer);
+          showToast('Verified! Opening workspace...');
+          enterApp();
+        } else {
+          showAuthErr(data.error || 'Invalid OTP');
+        }
+      } finally { btn.disabled = false; btn.textContent = 'Verify & Open Workspace'; }
+    }
+
+    async function logoutAccount() {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      if (es) { es.close(); es = null; }
+      if (fallbackPollTimer) { clearInterval(fallbackPollTimer); fallbackPollTimer = null; }
+      location.reload();
+    }
+
+    function enterApp() {
+      document.getElementById('loginGate').style.display = 'none';
+      document.getElementById('engineSetupCard').style.display = 'none';
+      document.getElementById('appShell').style.display = 'grid';
+      document.getElementById('connBadge').style.display = 'inline-flex';
+      document.getElementById('drawerNavAuthed').style.display = 'grid';
+      document.getElementById('drawerNavGuest').style.display = 'none';
+      document.getElementById('drawerUserBox').style.display = 'block';
+      document.getElementById('drawerFoot').style.display = 'grid';
+      fetch('/api/status').then(r => r.json()).then(applyState).catch(() => {});
+
+      if (!isVercelProxy) {
+        connectStream();
+      } else {
+        document.getElementById('liveDot').style.background = '#16a34a';
+        document.getElementById('liveLabel').textContent = 'Live System';
+      }
+
+      if (fallbackPollTimer) clearInterval(fallbackPollTimer);
+      fallbackPollTimer = setInterval(() => {
+        fetch('/api/status').then(r => r.ok ? r.json() : null).then(d => { if (d) applyState(d); }).catch(() => {});
+      }, isVercelProxy ? 2000 : 3000);
+    }
+
+    function showPage(name) {
+      document.getElementById('pageLink').style.display = name === 'link' ? 'block' : 'none';
+      document.getElementById('pageChecker').style.display = name === 'checker' ? 'block' : 'none';
+      document.getElementById('pageApi').style.display = name === 'api' ? 'block' : 'none';
+      document.getElementById('pageLogs').style.display = name === 'logs' ? 'block' : 'none';
+      document.getElementById('pageAdmin').style.display = (name === 'admin' && isAdminUser) ? 'block' : 'none';
+
+      document.getElementById('dNavLink').classList.toggle('active', name === 'link');
+      document.getElementById('dNavCheck').classList.toggle('active', name === 'checker');
+      document.getElementById('dNavApi').classList.toggle('active', name === 'api');
+      document.getElementById('dNavLogs').classList.toggle('active', name === 'logs');
+      document.getElementById('dNavAdmin').classList.toggle('active', name === 'admin');
+
+      document.getElementById('wNavLink').classList.toggle('active', name === 'link');
+      document.getElementById('wNavCheck').classList.toggle('active', name === 'checker');
+      document.getElementById('wNavApi').classList.toggle('active', name === 'api');
+      document.getElementById('wNavLogs').classList.toggle('active', name === 'logs');
+      document.getElementById('wNavAdmin').classList.toggle('active', name === 'admin');
+
+      if (name === 'admin' && isAdminUser) loadAdminDashboard();
+    }
+
+    function switchLinkTab(tab) {
+      const isPhone = tab === 'phone';
+      document.getElementById('tabPhone').style.display = isPhone ? 'block' : 'none';
+      document.getElementById('tabQr').style.display = isPhone ? 'none' : 'block';
+      document.getElementById('tabPhoneBtn').classList.toggle('active', isPhone);
+      document.getElementById('tabQrBtn').classList.toggle('active', !isPhone);
+    }
+
+    function showSnippet(lang) {
+      currentSnip = lang;
+      ['curl', 'python', 'js', 'php'].forEach(l => {
+        const el = document.getElementById('snip' + l.charAt(0).toUpperCase() + l.slice(1) + 'Btn');
+        if (el) el.classList.toggle('active', l === lang);
+      });
+      renderSnippets();
+    }
+
+    function renderSnippets() {
+      const origin = window.location.origin;
+      const key = currentKey || 'YOUR_API_KEY';
+      const box = document.getElementById('snippetBox');
+      if (currentSnip === 'curl') {
+        box.textContent = `curl "${origin}/api/v1/check?number=01712345678&cc=880&key=${key}"\n\ncurl -X POST "${origin}/api/v1/bulk?key=${key}" \\\n  -H "Content-Type: application/json" \\\n  -d '{"cc":"880","numbers":["01712345678","01812345678"]}'`;
+      } else if (currentSnip === 'python') {
+        box.textContent = `import requests\nr = requests.post("${origin}/api/v1/bulk",\n    headers={"X-API-Key": "${key}"},\n    json={"cc": "880", "numbers": ["01712345678", "01812345678"]})\nprint(r.json())`;
+      } else if (currentSnip === 'js') {
+        box.textContent = `const res = await fetch("${origin}/api/v1/check?number=01712345678&cc=880", {\n  headers: { "X-API-Key": "${key}" }\n});\nconsole.log(await res.json());`;
+      } else {
+        box.textContent = `<?php\n$ch = curl_init("${origin}/api/v1/check?number=01712345678&cc=880&key=${key}");\ncurl_setopt($ch, CURLOPT_RETURNTRANSFER, true);\nprint_r(json_decode(curl_exec($ch), true));`;
+      }
+    }
+
+    function setFilter(f) {
+      currentFilter = f;
+      document.getElementById('fltAllBtn').classList.toggle('active', f === 'all');
+      document.getElementById('fltAvailBtn').classList.toggle('active', f === 'Available');
+      document.getElementById('fltNotBtn').classList.toggle('active', f === 'Not Available');
+      renderTable(lastResults);
+    }
+
+    function escapeHtml(s) { return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+    function renderTable(results) {
+      const tbody = document.getElementById('resBody');
+      if (!results || results.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:28px;">No numbers checked yet. Paste numbers or upload a file above to begin.</td></tr>';
+        return;
+      }
+      const q = (document.getElementById('searchBox').value || '').trim().toLowerCase();
+      const filtered = results.filter(r => {
+        if (currentFilter !== 'all' && r.status !== currentFilter) return false;
+        if (q && !String(r.raw).toLowerCase().includes(q) && !String(r.formatted).toLowerCase().includes(q)) return false;
+        return true;
+      });
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; color:var(--ink-3); padding:22px;">No matching numbers found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map((r, idx) => {
+        let cls = 'err', label = r.status;
+        if (r.status === 'Available') { cls = 'avail'; label = 'Available'; }
+        else if (r.status === 'Not Available') { cls = 'not'; label = 'Not Found'; }
+        return `<tr><td>${idx + 1}</td><td>${escapeHtml(r.raw)}</td><td style="font-family:'JetBrains Mono',monospace;">${escapeHtml(r.formatted)}</td><td><span class="pill ${cls}">${label}</span></td><td style="font-family:'JetBrains Mono',monospace;">${escapeHtml(r.jid)}</td><td>${r.cached ? 'Cache' : 'Live'}</td></tr>`;
+      }).join('');
+    }
+
+    function downloadResults(mode) {
+      if (!lastResults || lastResults.length === 0) {
+        showToast('No results available to export yet.');
+        return;
+      }
+      window.location.href = `/api/download/${mode}`;
+    }
+
+    function applyState(data) {
+      if (!data || !data.authenticated) return;
+      applySiteBranding(data.settings);
+      currentKey = data.api_key;
+      const u = data.user;
+      isAdminUser = Boolean(u.is_admin);
+
+      document.getElementById('dNavAdmin').style.display = isAdminUser ? 'flex' : 'none';
+      document.getElementById('wNavAdmin').style.display = isAdminUser ? 'inline-flex' : 'none';
+
+      const labelTxt = (u.first_name || 'User') + (u.username ? ` (@${u.username})` : ` (TG: ${u.tg_id})`);
+      document.getElementById('drawerUserBadge').textContent = labelTxt;
+      document.getElementById('drawerEmailBadge').textContent = u.email || 'No Gmail linked yet';
+      const emailChip = document.getElementById('userEmailChip');
+      if (u.email) { emailChip.style.display = 'inline-flex'; emailChip.textContent = u.email; }
+      else { emailChip.style.display = 'none'; }
+
+      document.getElementById('heroCacheCount').textContent = data.cache_count || 0;
+      document.getElementById('engineTag').textContent = data.wa.engine || 'Engine';
+      document.getElementById('statusText').textContent = data.wa.status_text;
+
+      const errBanner = document.getElementById('errBanner');
+      errBanner.style.display = data.wa.error_banner ? 'block' : 'none';
+      errBanner.textContent = data.wa.error_banner || '';
+
+      const badge = document.getElementById('connBadge');
+      const connBox = document.getElementById('connectedBox');
+      const unlinkedBox = document.getElementById('unlinkedBox');
+
+      if (data.wa.connected) {
+        badge.textContent = 'Connected'; badge.className = 'status-badge ok';
+        document.getElementById('drawerWaStatus').textContent = 'WhatsApp: ' + data.wa.me;
+        document.getElementById('drawerWaStatus').style.color = 'var(--ok)';
+        connBox.style.display = 'block'; unlinkedBox.style.display = 'none';
+        document.getElementById('connectedMe').textContent = data.wa.me;
+        if (!initialAutoNavDone) {
+          initialAutoNavDone = true;
+          showPage('checker');
+        }
+      } else {
+        initialAutoNavDone = true;
+        badge.textContent = 'Not Linked'; badge.className = 'status-badge no';
+        document.getElementById('drawerWaStatus').textContent = 'WhatsApp: Not Linked';
+        document.getElementById('drawerWaStatus').style.color = 'var(--warn)';
+        connBox.style.display = 'none'; unlinkedBox.style.display = 'block';
+
+        const pairBox = document.getElementById('pairResultBox');
+        if (data.wa.pair_code) {
+          pairBox.style.display = 'block';
+          document.getElementById('pairCodeDisplay').textContent = data.wa.pair_code;
+        } else {
+          pairBox.style.display = 'none';
+        }
+
+        document.getElementById('qrBox').innerHTML = data.wa.qr_b64
+          ? `<div class="qr-frame"><img src="data:image/png;base64,${data.wa.qr_b64}" alt="WhatsApp QR Code" /><div class="qr-scan-line"></div></div><div style="font-size:0.78rem; color:var(--ink-3); margin-top:10px;">Scan in WhatsApp &rarr; Linked Devices</div>`
+          : '<div class="spinner"></div><div style="color:var(--ink-3); font-size:0.85rem;">Connecting WhatsApp engine &amp; generating QR automatically...</div>';
+      }
+
+      document.getElementById('apiKeyInput').value = data.api_key;
+      const origin = window.location.origin;
+      document.getElementById('docHealthUrl').textContent = `${origin}/api/v1/health?key=${data.api_key}`;
+      document.getElementById('docSingleUrl').textContent = `${origin}/api/v1/check?number=01712345678&cc=880&key=${data.api_key}`;
+      renderSnippets();
+
+      const j = data.job;
+      const pct = j.total > 0 ? Math.round((j.checked / j.total) * 100) : 0;
+      document.getElementById('stTotal').textContent = j.total;
+      document.getElementById('stChecked').textContent = j.checked;
+      document.getElementById('stActive').textContent = j.active;
+      document.getElementById('stInactive').textContent = j.inactive;
+      document.getElementById('stSpeed').textContent = (j.speed_nps || 0) + '/s';
+      document.getElementById('jobMsg').textContent = j.message;
+
+      const progFill = document.getElementById('progFill');
+      progFill.style.width = pct + '%';
+      progFill.classList.toggle('running', Boolean(j.running));
+
+      const stage = document.getElementById('verifyStage');
+      const stTitle = document.getElementById('verifyStageTitle');
+      const stSub = document.getElementById('verifyStageSub');
+      const ticker = document.getElementById('liveTickerPill');
+      stage.classList.remove('is-running', 'is-done');
+      if (j.running) {
+        stage.classList.add('is-running');
+        stTitle.textContent = `Verifying Numbers Live (${j.checked}/${j.total})`;
+        const lastItem = j.results && j.results.length ? j.results[j.results.length - 1] : null;
+        stSub.textContent = lastItem
+          ? `Latest: ${lastItem.formatted} -> ${lastItem.status} (${j.speed_nps}/s)`
+          : `Dispatching parallel USync batches...`;
+        ticker.textContent = `${pct}%`;
+      } else if (j.total > 0 && j.checked > 0) {
+        stage.classList.add('is-done');
+        stTitle.textContent = `Verification Complete (${j.active} Active Found)`;
+        stSub.textContent = `Processed ${j.checked} numbers in ${(j.elapsed_ms / 1000).toFixed(2)}s (${j.cached_hits} cache hits)`;
+        ticker.textContent = '100%';
+      } else {
+        stTitle.textContent = 'Verification Engine Idle';
+        stSub.textContent = 'Paste numbers or upload a file to begin real-time WhatsApp USync verification.';
+        ticker.textContent = '0%';
+      }
+
+      document.getElementById('startBtn').disabled = j.running || !data.wa.connected;
+      document.getElementById('stopBtn').disabled = !j.running;
+
+      lastResults = j.results || [];
+      renderTable(lastResults);
+
+      const logBox = document.getElementById('logBox');
+      if (data.logs && data.logs.length) { logBox.textContent = data.logs.join('\n'); logBox.scrollTop = logBox.scrollHeight; }
+    }
+
+    // ==================== WEB ADMIN CONTROL CENTER LOGIC ====================
+    function switchAdminTab(tab) {
+      ['users', 'activity', 'settings', 'tools'].forEach(t => {
+        document.getElementById('admTab' + t.charAt(0).toUpperCase() + t.slice(1)).style.display = (t === tab) ? 'block' : 'none';
+        document.getElementById('admSub' + t.charAt(0).toUpperCase() + t.slice(1) + 'Btn').classList.toggle('active', t === tab);
+      });
+    }
+
+    async function loadAdminDashboard() {
+      try {
+        const res = await fetch('/api/admin/overview');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data.ok) return;
+
+        document.getElementById('admTotalUsers').textContent = data.stats.total_users;
+        document.getElementById('admLinkedWa').textContent = data.stats.linked_wa;
+        document.getElementById('admActiveJobs').textContent = data.stats.running_jobs;
+        document.getElementById('admTotalChecks').textContent = data.stats.total_checks;
+        document.getElementById('admCacheCount').textContent = data.stats.cache_count;
+
+        adminUsersCache = data.users || [];
+        renderAdminUsersTable();
+
+        const actBody = document.getElementById('admActivityBody');
+        const logs = data.activity || [];
+        actBody.innerHTML = logs.length ? logs.map(l => {
+          const dt = new Date(l.ts * 1000).toLocaleTimeString();
+          const who = l.email || (l.username ? '@' + l.username : l.tg_id);
+          return `<tr><td>${escapeHtml(dt)}</td><td>${escapeHtml(who)}</td><td><span class="pill avail">${escapeHtml(l.action)}</span></td><td>${escapeHtml(l.details)}</td></tr>`;
+        }).join('') : '<tr><td colspan="4" style="text-align:center; color:var(--ink-3); padding:20px;">No activity yet.</td></tr>';
+
+        const s = data.settings || {};
+        document.getElementById('admSetSiteName').value = s.site_name || '';
+        document.getElementById('admSetDevTg').value = s.dev_tg || '';
+        document.getElementById('admSetFooter').value = s.footer_text || '';
+        document.getElementById('admSetHeroSub').value = s.hero_subtitle || '';
+        document.getElementById('admSetMaint').value = s.maintenance_mode || '0';
+        document.getElementById('admSetSignup').value = s.allow_registration || '1';
+
+        document.getElementById('admTunnelStatus').textContent = data.tunnel?.status || 'Disabled (Direct Mode)';
+        document.getElementById('admTunnelUrl').textContent = data.tunnel?.url || 'Not active';
+      } catch {}
+    }
+
+    function renderAdminUsersTable() {
+      const q = (document.getElementById('admUserSearch').value || '').trim().toLowerCase();
+      const tbody = document.getElementById('admUsersBody');
+      const filtered = adminUsersCache.filter(u => {
+        if (!q) return true;
+        return [u.first_name, u.email, u.tg_id, u.username, u.wa_me].some(v => String(v || '').toLowerCase().includes(q));
+      });
+      if (!filtered.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--ink-3); padding:22px;">No matching users found.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = filtered.map(u => {
+        const tgLbl = (u.username ? '@' + u.username + ' ' : '') + `(${u.tg_id})`;
+        const waPill = u.wa_connected ? `<span class="pill avail">${escapeHtml(u.wa_me || 'Linked')}</span>` : '<span class="pill err">Not Linked</span>';
+        const stPill = u.is_banned ? '<span class="pill not">BANNED</span>' : '<span class="pill avail">ACTIVE</span>';
+        return `<tr>
+          <td><strong>${escapeHtml(u.first_name || 'User')}</strong></td>
+          <td>${escapeHtml(u.email || '-')}</td>
+          <td style="font-family:'JetBrains Mono',monospace;">${escapeHtml(tgLbl)}</td>
+          <td>${waPill}</td>
+          <td>${u.total_checks}</td>
+          <td>${stPill}</td>
+          <td><button type="button" class="btn-secondary" onclick="inspectUser('${escapeHtml(u.tg_id)}')" style="min-height:30px; padding:4px 10px; font-size:0.76rem;">Manage</button></td>
+        </tr>`;
+      }).join('');
+    }
+
+    async function inspectUser(tgId) {
+      document.getElementById('userInspectModal').classList.add('open');
+      const body = document.getElementById('inspectBody');
+      body.innerHTML = 'Loading user details...';
+      try {
+        const res = await fetch(`/api/admin/user/${encodeURIComponent(tgId)}`);
+        const data = await res.json();
+        if (!data.ok) { body.textContent = data.error || 'Failed to load'; return; }
+        const u = data.user;
+        body.innerHTML = `
+          <div class="code-light" style="margin-bottom:12px; color:var(--ink);">
+            <strong>Name:</strong> ${escapeHtml(u.first_name)}<br/>
+            <strong>Gmail:</strong> ${escapeHtml(u.email || 'Not set')}<br/>
+            <strong>Telegram ID:</strong> ${escapeHtml(u.tg_id)} (${u.username ? '@' + escapeHtml(u.username) : 'No username'})<br/>
+            <strong>Status:</strong> ${u.is_banned ? 'BANNED' : 'ACTIVE'}<br/>
+            <strong>WhatsApp:</strong> ${u.wa_connected ? escapeHtml(u.wa_me) : 'Not Linked'}<br/>
+            <strong>Total Checks:</strong> ${u.total_checks}<br/>
+            <strong>Current Job:</strong> ${escapeHtml(u.job_message || 'Idle')}<br/>
+            <strong>API Key:</strong> ${escapeHtml(u.api_key)}
+          </div>
+          <label for="admNewUserPw">Set New Password for User</label>
+          <div class="flex-row" style="margin-bottom:12px;">
+            <input type="text" id="admNewUserPw" placeholder="New password (min 6 chars)" />
+            <button type="button" class="btn-primary" onclick="adminSetUserPw('${escapeHtml(u.tg_id)}')">Update PW</button>
+          </div>
+          <div class="btn-row" style="margin-top:0;">
+            ${u.is_banned
+              ? `<button type="button" class="btn-primary" onclick="adminUserAction('${escapeHtml(u.tg_id)}','unban')">Unban User</button>`
+              : `<button type="button" class="btn-danger" onclick="adminUserAction('${escapeHtml(u.tg_id)}','ban')">Ban User</button>`}
+            <button type="button" class="btn-secondary" onclick="adminUserAction('${escapeHtml(u.tg_id)}','unlink_wa')">Unlink WA</button>
+            <button type="button" class="btn-ghost" onclick="adminUserAction('${escapeHtml(u.tg_id)}','unblock_otp')">Clear OTP Block</button>
+            <button type="button" class="btn-ghost" onclick="adminUserAction('${escapeHtml(u.tg_id)}','reset_key')">Reset API Key</button>
+            <button type="button" class="btn-danger" onclick="if(confirm('Delete this user permanently?')) adminUserAction('${escapeHtml(u.tg_id)}','delete')">Delete User</button>
+          </div>
+          <label style="margin-top:14px;">Recent User Logs</label>
+          <pre class="code-dark" style="max-height:140px; overflow:auto; margin:4px 0 0;">${escapeHtml((u.logs || []).join('\n') || 'No recent runtime logs.')}</pre>
+        `;
+      } catch {
+        body.textContent = 'Error loading user details.';
+      }
+    }
+
+    async function adminUserAction(tgId, action) {
+      const res = await fetch('/api/admin/user-action', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tg_id: tgId, action })
+      });
+      const data = await res.json();
+      if (data.ok) {
+        showToast(data.message || 'Action completed');
+        if (action === 'delete') closeInspectModal();
+        else inspectUser(tgId);
+        loadAdminDashboard();
+      } else {
+        showToast(data.error || 'Action failed');
+      }
+    }
+
+    async function adminSetUserPw(tgId) {
+      const pw = document.getElementById('admNewUserPw').value;
+      if (!pw || pw.length < 6) { showToast('Password must be at least 6 characters'); return; }
+      const res = await fetch('/api/admin/user-action', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tg_id: tgId, action: 'set_password', password: pw })
+      });
+      const data = await res.json();
+      showToast(data.ok ? 'Password updated!' : (data.error || 'Failed'));
+    }
+
+    async function saveAdminSettings() {
+      const payload = {
+        site_name: document.getElementById('admSetSiteName').value,
+        dev_tg: document.getElementById('admSetDevTg').value,
+        footer_text: document.getElementById('admSetFooter').value,
+        hero_subtitle: document.getElementById('admSetHeroSub').value,
+        maintenance_mode: document.getElementById('admSetMaint').value,
+        allow_registration: document.getElementById('admSetSignup').value,
+      };
+      const res = await fetch('/api/admin/settings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.ok) { showToast('Website settings saved & applied live!'); loadAdminDashboard(); }
+      else showToast(data.error || 'Failed to save');
+    }
+
+    async function adminClearCache() {
+      const res = await fetch('/api/admin/clear-cache', { method: 'POST' });
+      const data = await res.json();
+      showToast(data.ok ? 'Global number cache cleared!' : (data.error || 'Failed'));
+      loadAdminDashboard();
+    }
+
+    async function sendAdminBroadcast() {
+      const msg = document.getElementById('admBroadcastMsg').value.trim();
+      if (!msg) { showToast('Write a message first'); return; }
+      const btn = document.getElementById('admBroadcastBtn');
+      btn.disabled = true; btn.textContent = 'Sending...';
+      try {
+        const res = await fetch('/api/admin/broadcast', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: msg })
+        });
+        const data = await res.json();
+        showToast(data.ok ? `Broadcast sent to ${data.sent} users` : (data.error || 'Failed'));
+        if (data.ok) document.getElementById('admBroadcastMsg').value = '';
+      } finally { btn.disabled = false; btn.textContent = 'Send Broadcast'; }
+    }
+
+    async function adminTunnelAction(action) {
+      const res = await fetch('/api/admin/tunnel', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action })
+      });
+      const data = await res.json();
+      showToast(data.ok ? `Tunnel ${action} triggered` : (data.error || 'Failed'));
+      setTimeout(loadAdminDashboard, 1500);
+    }
+
+    function connectStream() {
+      if (es) es.close();
+      const dot = document.getElementById('liveDot'); const lbl = document.getElementById('liveLabel');
+      es = new EventSource('/api/stream');
+      es.onopen = () => { dot.style.background = '#16a34a'; lbl.textContent = 'Live System'; };
+      es.onmessage = (ev) => { try { applyState(JSON.parse(ev.data)); } catch {} };
+      es.onerror = () => { dot.style.background = '#d97706'; lbl.textContent = 'Reconnecting...'; };
+    }
+
+    function copyCode() { safeCopy(document.getElementById('pairCodeDisplay').textContent, 'Pairing code copied'); }
+
+    async function requestPair() {
+      const btn = document.getElementById('pairBtn');
+      const phone = document.getElementById('pairPhone').value;
+      const cc = document.getElementById('pairCc').value;
+      btn.disabled = true; btn.textContent = 'Generating...';
+      try {
+        const res = await fetch('/api/pair', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ phone, cc }) });
+        const data = await res.json();
+        if (data.ok) showToast('8-digit pairing code generated!');
+        else showToast(data.error || 'Failed to generate code');
+      } catch {
+        showToast('Network error while generating pairing code');
+      } finally { btn.disabled = false; btn.textContent = 'Get Link Code'; }
+    }
+
+    async function regenKey() { await fetch('/api/regen-key', { method: 'POST' }); showToast('New API key generated'); }
+
+    async function testApi() {
+      const num = document.getElementById('testApiNum').value;
+      const out = document.getElementById('apiTestOut');
+      out.style.display = 'block'; out.textContent = 'Calling API...';
+      const res = await fetch(`/api/v1/check?number=${encodeURIComponent(num)}&cc=880&key=${encodeURIComponent(currentKey)}`);
+      out.textContent = JSON.stringify(await res.json(), null, 2);
+    }
+
+    function copyText(id) { safeCopy(document.getElementById(id).value, 'Copied to clipboard'); }
+    function copyEl(id) { safeCopy(document.getElementById(id).textContent, 'Snippet copied to clipboard'); }
+
+    async function startCheck(e) {
+      e.preventDefault();
+      const res = await fetch('/api/check', { method: 'POST', body: new FormData(document.getElementById('checkForm')) });
+      const data = await res.json();
+      if (data.ok) showToast(`Verification started for ${data.total} numbers`);
+      else showToast(data.error || 'Unable to start verification');
+    }
+    async function stopCheck() { await fetch('/api/stop', { method: 'POST' }); showToast('Stopping verification...'); }
+    async function logoutWa() {
+      const res = await fetch('/api/logout-wa', { method: 'POST' });
+      const data = await res.json();
+      showToast(data.ok ? 'WhatsApp session reset — generating fresh QR' : (data.error || 'Error'));
+    }
+
+    initAuth();
+  </script>
+</body>
+</html>
