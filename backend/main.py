@@ -94,7 +94,6 @@ TG_BOT_TOKEN = os.environ.get(
     "9293811704:AAGYIsW-8YYJsIoQOattafyAh-U79FFTF9E",
 )
 SERVER_PORT = int(os.environ.get("PORT", "5000"))
-# Default disabled so backend runs cleanly without Cloudflare Tunnel
 ENABLE_TUNNEL = os.environ.get("ENABLE_TUNNEL", "0") == "1"
 
 DEFAULT_SETTINGS = {
@@ -1433,7 +1432,7 @@ def start_tunnel(notify_admin: bool = True):
                     with tunnel_lock:
                         tunnel_state["url"] = url
                         tunnel_state["status"] = "Online"
-                    print(f"[+] Public Cloudflare Tunnel URL (use in Vercel BACKEND_URL): {url}")
+                    print(f"[+] Public Cloudflare Tunnel URL: {url}")
                     if notify_admin and not notified:
                         notified = True
                         send_tunnel_to_admin(url)
@@ -1456,8 +1455,7 @@ def send_tunnel_to_admin(url: str):
         f"{ce('rocket')} <b>ENGINE TUNNEL LINK READY</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"{ce('globe')} <b>Website:</b> {html_mod.escape(cfg['site_name'])}\n"
-        f"{ce('map')} <b>Engine URL (for Vercel BACKEND_URL):</b>\n<code>{url}</code>\n\n"
-        f"<i>Paste this HTTPS URL in Vercel Environment Variables (BACKEND_URL) or directly on your Vercel site!</i>"
+        f"{ce('map')} <b>Engine URL:</b>\n<code>{url}</code>"
     )
     markup = {"inline_keyboard": [
         [btn("Open Engine Direct", url=url, style="primary", emoji="up_right")],
@@ -1466,7 +1464,7 @@ def send_tunnel_to_admin(url: str):
     tg_send(ADMIN_TG_ID, txt, reply_markup=markup)
 
 
-# ---------- Telegram Admin Panel ----------
+# ---------- Full Telegram Bot Admin Control Panel ----------
 def admin_reply_keyboard() -> dict:
     return {
         "keyboard": [
@@ -1481,9 +1479,10 @@ def admin_reply_keyboard() -> dict:
 
 def render_admin_home() -> tuple[str, dict]:
     cfg = get_settings()
-    _, total_users = list_all_users(0, 1)
+    users_list, total_users = list_all_users(0, 250)
     linked_wa = sum(1 for rt in user_runtimes.values() if rt.get("connected"))
     running_jobs = sum(1 for rt in user_runtimes.values() if rt["job"].get("running"))
+    total_checks = sum(int(u.get("total_checks") or 0) for u in users_list)
     with cache_lock:
         c_size = len(mem_cache)
 
@@ -1499,6 +1498,7 @@ def render_admin_home() -> tuple[str, dict]:
         f"Users      : {total_users}\n"
         f"Linked WA  : {linked_wa}\n"
         f"Active Jobs: {running_jobs}\n"
+        f"Total Chks : {total_checks}\n"
         f"Cache Size : {c_size} numbers\n"
         f"WA Engine  : {active_engine_mode}\n"
         f"Uptime     : {up_h}h {up_m}m\n"
@@ -1507,15 +1507,15 @@ def render_admin_home() -> tuple[str, dict]:
     )
 
     text = (
-        f"{ce('shield')} <b>MINO ADMIN CONTROL PANEL</b>\n"
+        f"{ce('shield')} <b>MINO TELEGRAM ADMIN CENTER</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"{ce('globe')} <b>Site:</b> {html_mod.escape(cfg['site_name'])}\n"
         f"{ce('tools')} <b>Dev:</b> {html_mod.escape(cfg['dev_tg'])}\n"
         f"{ce('map')} <b>Tunnel:</b> <code>{html_mod.escape(t_url)}</code>\n\n"
         f"{ce('chart')} <b>System Overview</b>\n"
         f"<pre>{table_block}</pre>\n"
-        f"<blockquote expandable>{ce('bulb')} <b>Web Admin Control</b>\n"
-        f"Log in on your website using Telegram ID <code>{ADMIN_TG_ID}</code> (or register your Gmail on it) to use the full Web Admin Control Center directly in browser!</blockquote>"
+        f"<blockquote expandable>{ce('bulb')} <b>Full Telegram Control</b>\n"
+        f"100% of website settings, user management, passwords, WhatsApp sessions, cache, and broadcasts are controlled directly here in Telegram.</blockquote>"
     )
 
     markup = {"inline_keyboard": [
@@ -1524,11 +1524,11 @@ def render_admin_home() -> tuple[str, dict]:
             btn("Live Activity", callback_data="adm:activity", style="primary", emoji="receipt"),
         ],
         [
-            btn("Cloudflare Tunnel", callback_data="adm:tunnel", style="success", emoji="rocket"),
             btn("Edit Website", callback_data="adm:edit", style="primary", emoji="edit"),
+            btn("Broadcast All", callback_data="adm:broadcast", style="danger", emoji="outbox"),
         ],
         [
-            btn("Broadcast All", callback_data="adm:broadcast", style="danger", emoji="outbox"),
+            btn("Tunnel Manager", callback_data="adm:tunnel", style="success", emoji="rocket"),
             btn("Refresh", callback_data="adm:home", style="success", emoji="swap"),
         ],
     ]}
@@ -1553,7 +1553,7 @@ def render_admin_users(page: int = 0) -> tuple[str, dict]:
         f"{ce('directory')} <b>REGISTERED USERS ({total})</b>\n"
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"<pre>{html_mod.escape(table_str)}</pre>\n"
-        f"<i>Tap a user below to view details or control their account:</i>"
+        f"<i>Tap a user below to inspect or manage their account:</i>"
     )
 
     nav_row = []
@@ -1606,22 +1606,28 @@ def render_admin_user_detail(tg_id: str) -> tuple[str, dict]:
         else btn("Ban User", callback_data=f"adm:ban:{u['tg_id']}", style="danger", emoji="chart_down")
     )
 
-    markup = {"inline_keyboard": [
+    rows = [
         [ban_btn, btn("Unlink WhatsApp", callback_data=f"adm:unlink_wa:{u['tg_id']}", style="danger", emoji="laptop")],
         [
-            btn("Clear OTP Block", callback_data=f"adm:unblock_otp:{u['tg_id']}", style="primary", emoji="key"),
+            btn("Set Password", callback_data=f"adm:set_pw:{u['tg_id']}", style="primary", emoji="key"),
             btn("Reset API Key", callback_data=f"adm:reset_key:{u['tg_id']}", style="primary", emoji="swap"),
         ],
         [
-            btn("Users List", callback_data="adm:users:0", style="primary", emoji="directory"),
-            btn("Admin Home", callback_data="adm:home", style="success", emoji="shield"),
+            btn("Clear OTP Block", callback_data=f"adm:unblock_otp:{u['tg_id']}", style="primary", emoji="timer"),
+            btn("User Logs", callback_data=f"adm:user_logs:{u['tg_id']}", style="primary", emoji="receipt"),
         ],
-    ]}
-    return text, markup
+    ]
+    if u["tg_id"] != ADMIN_TG_ID:
+        rows.append([btn("Delete User", callback_data=f"adm:delete_user:{u['tg_id']}", style="danger", emoji="warn")])
+    rows.append([
+        btn("Users List", callback_data="adm:users:0", style="primary", emoji="directory"),
+        btn("Admin Home", callback_data="adm:home", style="success", emoji="shield"),
+    ])
+    return text, {"inline_keyboard": rows}
 
 
 def render_admin_activity() -> tuple[str, dict]:
-    logs = get_recent_activity(15)
+    logs = get_recent_activity(20)
     lines = [f"{'Time':<8} {'TG ID':<11} {'Action':<14} {'Info'}", "-" * 46]
     for row in logs:
         t_str = time.strftime("%H:%M:%S", time.localtime(row["ts"]))
@@ -1651,7 +1657,7 @@ def render_admin_tunnel() -> tuple[str, dict]:
         f"━━━━━━━━━━━━━━━━━━━━━━\n"
         f"{ce('laptop')} <b>Status:</b> {html_mod.escape(status)}\n"
         f"{ce('globe')} <b>Engine HTTPS URL:</b>\n<code>{html_mod.escape(url or 'Not active (Direct Hosting Mode)')}</code>\n\n"
-        f"<i>Exposes port {SERVER_PORT} if you don't have a direct HTTPS server URL.</i>"
+        f"<i>Optional tunnel for port {SERVER_PORT}. Direct Render/VPS hosting works without it.</i>"
     )
     rows = []
     if url:
@@ -1729,6 +1735,9 @@ def handle_admin_callback(cq: dict):
         tg_edit(chat_id, msg_id, txt, mk)
     elif data.startswith("adm:ban:"):
         uid = data.split(":")[-1]
+        if uid == ADMIN_TG_ID:
+            tg_send(chat_id, f"{ce('warn')} Cannot ban Admin account.")
+            return
         set_user_banned(uid, True)
         txt, mk = render_admin_user_detail(uid)
         tg_edit(chat_id, msg_id, txt, mk)
@@ -1758,6 +1767,47 @@ def handle_admin_callback(cq: dict):
         regenerate_user_apikey(uid)
         log_activity(ADMIN_TG_ID, "ADMIN_RESET_KEY", f"Reset API key for {uid}")
         txt, mk = render_admin_user_detail(uid)
+        tg_edit(chat_id, msg_id, txt, mk)
+    elif data.startswith("adm:set_pw:"):
+        uid = data.split(":")[-1]
+        admin_pending_input = {"action": "set_user_pw", "tg_id": uid}
+        tg_send(chat_id, f"{ce('key')} Send the new password (min 6 characters) for user <code>{uid}</code> (or send /cancel):")
+    elif data.startswith("adm:user_logs:"):
+        uid = data.split(":")[-1]
+        rt = user_runtimes.get(f"tg_{uid}")
+        logs = list(rt["logs"][-20:]) if rt and rt.get("logs") else ["No runtime logs yet for this user."]
+        log_txt = "\n".join(logs)
+        tg_send(
+            chat_id,
+            f"{ce('receipt')} <b>USER LOGS (<code>{uid}</code>)</b>\n"
+            f"━━━━━━━━━━━━━━━━━━━━━━\n"
+            f"<blockquote expandable><pre>{html_mod.escape(log_txt)}</pre></blockquote>",
+            reply_markup={"inline_keyboard": [[btn("Back to User", callback_data=f"adm:user:{uid}", style="primary")]]},
+        )
+    elif data.startswith("adm:delete_user:"):
+        uid = data.split(":")[-1]
+        if uid == ADMIN_TG_ID:
+            tg_send(chat_id, f"{ce('warn')} Cannot delete the Admin account.")
+            return
+        tg_edit(
+            chat_id,
+            msg_id,
+            f"{ce('warn')} <b>CONFIRM USER DELETION</b>\n"
+            f"━━━━━━━━━━━━━━━━━━━━━━\n"
+            f"Are you sure you want to permanently delete user <code>{uid}</code> and wipe their sessions?",
+            {"inline_keyboard": [
+                [btn("Yes, Delete Permanently", callback_data=f"adm:confirm_del:{uid}", style="danger", emoji="warn")],
+                [btn("Cancel", callback_data=f"adm:user:{uid}", style="primary")],
+            ]},
+        )
+    elif data.startswith("adm:confirm_del:"):
+        uid = data.split(":")[-1]
+        if uid == ADMIN_TG_ID:
+            tg_send(chat_id, f"{ce('warn')} Cannot delete the Admin account.")
+            return
+        delete_user_record(uid)
+        tg_send(chat_id, f"{ce('heart')} User <code>{uid}</code> deleted permanently.")
+        txt, mk = render_admin_users(0)
         tg_edit(chat_id, msg_id, txt, mk)
     elif data == "adm:activity":
         txt, mk = render_admin_activity()
@@ -1851,6 +1901,18 @@ def process_admin_text_input(chat_id: str, text: str) -> bool:
             tg_send(chat_id, f"{ce('heart')} Updated <b>{key}</b>!")
             tg_send(chat_id, txt, reply_markup=mk)
             return True
+        if act == "set_user_pw":
+            uid = admin_pending_input["tg_id"]
+            if len(text) < 6:
+                tg_send(chat_id, f"{ce('warn')} Password must be at least 6 characters. Try again or send /cancel:")
+                return True
+            admin_pending_input = None
+            update_user_password(uid, text)
+            log_activity(ADMIN_TG_ID, "ADMIN_SET_PW", f"Updated password for {uid}")
+            txt, mk = render_admin_user_detail(uid)
+            tg_send(chat_id, f"{ce('heart')} Password updated for user <code>{uid}</code>!")
+            tg_send(chat_id, txt, reply_markup=mk)
+            return True
         if act == "search_user":
             admin_pending_input = None
             u = get_tg_user_by_identifier(text)
@@ -1929,7 +1991,7 @@ def tg_poller_loop():
                 if tg_id == ADMIN_TG_ID:
                     if text == "/start":
                         txt, mk = render_admin_home()
-                        tg_send(tg_id, f"{ce('shield')} <b>Welcome Admin!</b> Keyboard menu enabled below.", reply_markup=admin_reply_keyboard())
+                        tg_send(tg_id, f"{ce('shield')} <b>Welcome Admin!</b> Full site control keyboard enabled below.", reply_markup=admin_reply_keyboard())
                         tg_send(tg_id, txt, reply_markup=mk)
                         continue
                     if process_admin_text_input(tg_id, text):
@@ -2419,7 +2481,6 @@ def build_user_payload(user: dict) -> dict:
             "username": user["username"],
             "first_name": user["first_name"],
             "email": user.get("email", ""),
-            "is_admin": tg_id == ADMIN_TG_ID,
         },
         "api_key": rt["api_key"],
         "cache_count": c_size,
@@ -2894,198 +2955,6 @@ def api_download(mode: str):
         w.writerow([r["raw"], r["formatted"], r["status"], r["jid"], r.get("cached", False)])
     return Response(buf.getvalue(), mimetype="text/csv",
                     headers={"Content-Disposition": "attachment; filename=mino_whatsapp_results.csv"})
-
-
-# ---------- Web Admin Control Center API Routes (Owner Only) ----------
-def require_web_admin() -> dict | None:
-    user = current_auth_user()
-    if not user or user["tg_id"] != ADMIN_TG_ID:
-        return None
-    return user
-
-
-@app.route("/api/admin/overview", methods=["GET"])
-def api_admin_overview():
-    if not require_web_admin():
-        return jsonify({"ok": False, "error": "Forbidden: Admin Only"}), 403
-
-    users, total_users = list_all_users(0, 250)
-    enriched = []
-    linked_wa = 0
-    running_jobs = 0
-    total_checks = 0
-    for u in users:
-        rt = user_runtimes.get(f"tg_{u['tg_id']}")
-        wa_conn = bool(rt and rt.get("connected"))
-        wa_me = rt["me"] if wa_conn else ""
-        if wa_conn:
-            linked_wa += 1
-        if rt and rt["job"].get("running"):
-            running_jobs += 1
-        total_checks += int(u.get("total_checks") or 0)
-        enriched.append({**u, "wa_connected": wa_conn, "wa_me": wa_me})
-
-    with cache_lock:
-        c_size = len(mem_cache)
-    with tunnel_lock:
-        t_info = {"running": tunnel_state["running"], "url": tunnel_state["url"], "status": tunnel_state["status"]}
-
-    return jsonify({
-        "ok": True,
-        "stats": {
-            "total_users": total_users,
-            "linked_wa": linked_wa,
-            "running_jobs": running_jobs,
-            "total_checks": total_checks,
-            "cache_count": c_size,
-        },
-        "users": enriched,
-        "activity": get_recent_activity(60),
-        "settings": get_settings(),
-        "tunnel": t_info,
-    })
-
-
-@app.route("/api/admin/user/<tg_id>", methods=["GET"])
-def api_admin_user_detail(tg_id: str):
-    if not require_web_admin():
-        return jsonify({"ok": False, "error": "Forbidden"}), 403
-    u = get_tg_user_by_identifier(tg_id)
-    if not u:
-        return jsonify({"ok": False, "error": "User not found"}), 404
-    rt = user_runtimes.get(f"tg_{u['tg_id']}")
-    return jsonify({
-        "ok": True,
-        "user": {
-            "tg_id": u["tg_id"],
-            "username": u["username"],
-            "first_name": u["first_name"],
-            "email": u["email"],
-            "is_banned": u["is_banned"],
-            "total_checks": u["total_checks"],
-            "api_key": u["api_key"],
-            "wa_connected": bool(rt and rt.get("connected")),
-            "wa_me": rt["me"] if (rt and rt.get("connected")) else "",
-            "job_message": rt["job"]["message"] if rt else "Idle",
-            "logs": list(rt["logs"][-25:]) if rt else [],
-        },
-    })
-
-
-@app.route("/api/admin/user-action", methods=["POST"])
-def api_admin_user_action():
-    if not require_web_admin():
-        return jsonify({"ok": False, "error": "Forbidden"}), 403
-    body = request.get_json(silent=True) or {}
-    tg_id = str(body.get("tg_id", "")).strip()
-    action = str(body.get("action", "")).strip()
-    if not tg_id:
-        return jsonify({"ok": False, "error": "Missing tg_id"}), 400
-
-    if action == "ban":
-        if tg_id == ADMIN_TG_ID:
-            return jsonify({"ok": False, "error": "Cannot ban Admin account."}), 400
-        set_user_banned(tg_id, True)
-        return jsonify({"ok": True, "message": f"User {tg_id} banned"})
-    if action == "unban":
-        set_user_banned(tg_id, False)
-        return jsonify({"ok": True, "message": f"User {tg_id} unbanned"})
-    if action == "unlink_wa":
-        ws_id = f"tg_{tg_id}"
-        rt = get_runtime(ws_id, tg_id)
-        rt["connected"] = False
-        rt["me"] = ""
-        if active_engine_mode == "baileys":
-            send_node_cmd({"cmd": "reset", "ws_id": ws_id}, wait_resp=False)
-        log_activity(ADMIN_TG_ID, "ADMIN_UNLINK_WA", f"Unlinked WA for {tg_id}")
-        notify_ws(ws_id)
-        return jsonify({"ok": True, "message": "WhatsApp unlinked"})
-    if action == "unblock_otp":
-        clear_user_otp_block(tg_id)
-        return jsonify({"ok": True, "message": "OTP block cleared"})
-    if action == "reset_key":
-        regenerate_user_apikey(tg_id)
-        log_activity(ADMIN_TG_ID, "ADMIN_RESET_KEY", f"Reset API key for {tg_id}")
-        return jsonify({"ok": True, "message": "API Key regenerated"})
-    if action == "set_password":
-        pw = str(body.get("password", ""))
-        if len(pw) < 6:
-            return jsonify({"ok": False, "error": "Password must be at least 6 characters"}), 400
-        update_user_password(tg_id, pw)
-        log_activity(ADMIN_TG_ID, "ADMIN_SET_PW", f"Updated password for {tg_id}")
-        return jsonify({"ok": True, "message": "Password updated"})
-    if action == "delete":
-        if tg_id == ADMIN_TG_ID:
-            return jsonify({"ok": False, "error": "Cannot delete Admin account."}), 400
-        delete_user_record(tg_id)
-        return jsonify({"ok": True, "message": f"User {tg_id} deleted"})
-
-    return jsonify({"ok": False, "error": "Unknown action"}), 400
-
-
-@app.route("/api/admin/settings", methods=["POST"])
-def api_admin_settings():
-    if not require_web_admin():
-        return jsonify({"ok": False, "error": "Forbidden"}), 403
-    body = request.get_json(silent=True) or {}
-    allowed_keys = ("site_name", "dev_tg", "footer_text", "hero_subtitle", "maintenance_mode", "allow_registration")
-    for k in allowed_keys:
-        if k in body:
-            update_setting(k, str(body[k]))
-    log_activity(ADMIN_TG_ID, "ADMIN_SETTINGS", "Updated website settings via Web Admin")
-    return jsonify({"ok": True})
-
-
-@app.route("/api/admin/clear-cache", methods=["POST"])
-def api_admin_clear_cache():
-    if not require_web_admin():
-        return jsonify({"ok": False, "error": "Forbidden"}), 403
-    with cache_lock:
-        mem_cache.clear()
-    with db_lock:
-        conn = sqlite3.connect(PLATFORM_DB)
-        conn.execute("DELETE FROM number_cache")
-        conn.commit()
-        conn.close()
-    log_activity(ADMIN_TG_ID, "ADMIN_CLEAR_CACHE", "Cleared all cached numbers via Web Admin")
-    return jsonify({"ok": True})
-
-
-@app.route("/api/admin/broadcast", methods=["POST"])
-def api_admin_broadcast():
-    if not require_web_admin():
-        return jsonify({"ok": False, "error": "Forbidden"}), 403
-    body = request.get_json(silent=True) or {}
-    msg = str(body.get("message", "")).strip()
-    if not msg:
-        return jsonify({"ok": False, "error": "Message cannot be empty"}), 400
-
-    uids = get_all_user_ids()
-    sent, fail = 0, 0
-    for uid in uids:
-        res = tg_send(uid, f"{ce('chat')} <b>MINO ANNOUNCEMENT</b>\n━━━━━━━━━━━━━━━━━━━━━━\n{msg}")
-        if res.get("ok"):
-            sent += 1
-        else:
-            fail += 1
-        time.sleep(0.05)
-    log_activity(ADMIN_TG_ID, "ADMIN_BROADCAST", f"Web Broadcast: Sent={sent}, Failed={fail}")
-    return jsonify({"ok": True, "sent": sent, "fail": fail})
-
-
-@app.route("/api/admin/tunnel", methods=["POST"])
-def api_admin_tunnel():
-    if not require_web_admin():
-        return jsonify({"ok": False, "error": "Forbidden"}), 403
-    body = request.get_json(silent=True) or {}
-    act = str(body.get("action", "")).strip()
-    if act == "start":
-        start_tunnel(notify_admin=True)
-        return jsonify({"ok": True})
-    if act == "stop":
-        stop_tunnel()
-        return jsonify({"ok": True})
-    return jsonify({"ok": False, "error": "Invalid action"}), 400
 
 
 # ---------- Public REST API v1 ----------
